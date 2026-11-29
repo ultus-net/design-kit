@@ -1160,3 +1160,14 @@ the feature commit was amended and before the fresh-eyes review returned.
 - keep/revert: keep.
 - next hypothesis: no gate pins the playbook's numeric anchors, so the next edit that changes the suite size silently invalidates them again. A gate that reads the playbook's measured-date bullet and compares its counts with the suite is the same instrument change type as n=23 and a different axis from ARIA references.
 - prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block, same link as the preregistration; recomputed after this append and unchanged).
+
+### campaign 7 close-out
+
+- iterations run: n=22 `fix` (PR #55), n=23 `instrument` (PR #56, stacked on #55), n=24 `docs` (PR #57, stacked on #56).
+- diversity brake: no two consecutive iterations share a change-type (`fix`, `instrument`, `docs`), and no iteration was a no-gain: n=22 moved the suite 196 -> 202 and closed three dangling-reference defects, n=23 added the gate that fails on the pre-fix tree for all three components, and n=24 replaced the only stale numeric anchor with two dated baselines. The brake never fired.
+- stop reason: N=3 reached.
+- candidate set: five candidates built before iterating (two ARIA fixes, an anchors refresh, a vitest pool change, a docs-coverage gate). The screener shortlisted the two ARIA fixes and denied the other three; the anchors refresh was reinstated after the source showed the screener's denial rested on a nonexistent `anchors.json`, and the vitest pool change and the docs-coverage gate stayed denied.
+- subagent fan-out: one screener, one ARIA audit and one docs audit ran in parallel, all read-only. Both audits delivered at least one wrong claim that was checked against the source before acting (the ARIA audit called `Combobox`'s `aria-controls` safe; the docs audit asserted a README claim that does not exist and proposed a correction of "37 files, 74 tests").
+- review rounds: five secondary-review rounds across the three iterations, each returning REQUEST_CHANGES at least once (the Tabs proof at n=22, the containment check at n=23, the campaign count at n=24). Every finding was answered by strengthening an assertion or a record, never by weakening one.
+- final gate run after the last code mutation: `npm test` 38 files / 205 tests passed, plus check 0/0, contrast 186/0 and a clean build. Final gate run after the last docs mutation: the same suite, unchanged, plus `validate-ledger.cjs` 0 errors over 46 records.
+- operator items left open: branch protection on `main` (campaign 5 item, still unprotected; the GitHub API returns 404), the `Input`/`Select`/`Textarea` composition of `Field` (needs a visual gate the repo does not have), and the merge order for this campaign's three stacked PRs (#55, then #56, then #57).
