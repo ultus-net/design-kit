@@ -45,3 +45,4 @@ carrying its id in the bullet and registered below.
 - L020 — Read the file a review cites before acting; a finding's stated facts can be wrong while its criticism is right. (evidence: `2026-11-27T225200Z-check-a-reviews-claims-against-the-source.md`)
 - L021 — Sabotage an extraction to prove the tests reach it; a green suite proves it passes, not that it exercises the moved lines. (evidence: `2026-11-27T230000Z-sabotage-the-extraction-to-prove-the-tests-reach-it.md`)
 - L022 — Gate an ARIA reference on the render condition, not on a defined id; a defined id string is not a rendered element. (evidence: `2026-11-30T124500Z-gate-aria-references-on-render-state.md`)
+- L023 — Resolve an IDREF inside the component's own tree; a document-wide lookup accepts a duplicate id from another instance and reports success. (evidence: `2026-11-30T132500Z-resolve-idrefs-inside-the-own-tree.md`)
