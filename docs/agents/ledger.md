@@ -1081,3 +1081,25 @@ the feature commit was amended and before the fresh-eyes review returned.
 - keep/revert: keep.
 - next hypothesis: no suite currently pins the ARIA reference invariant across the popup components, so a later edit can reintroduce a dangling `aria-controls` without failing a test; a cross-component gate that renders each popup closed, open and empty is the next lever.
 - prev-chain: sha256:664af153c9b12b795808be1d6008f600c64561048faf4d8e49ad015b320914aa (same link as the preregistration, restated for the gate).
+
+### n=23 (preregistration, schema v2)
+
+- date (UTC): 2026-11-30T13:20Z
+- change-type: instrument
+- hypothesis (falsifiable): a cross-component gate that renders `Combobox`, `CommandPalette` and `Tabs` through the closed, open, empty-result and two-instance states, then asserts that every `aria-controls`, `aria-activedescendant`, `aria-labelledby` and `aria-describedby` token on a rendered element names an element in the document, passes on the fixed tree and fails on the pre-fix tree. The suite moves 202 -> 205 (one test per component), exports stay 29, no component markup changes, and the four gates stay green.
+- candidate source: ledger n=22 `next hypothesis` ("no suite currently pins the ARIA reference invariant across the popup components, so a later edit can reintroduce a dangling `aria-controls` without failing a test; a cross-component gate that renders each popup closed, open and empty is the next lever"); the n=22 defect class; the existing gates' pattern (`src/lib/count-claims.test.ts`, `src/lib/workflow-gates.test.ts`, `src/lib/tested-exports.test.ts`) that pin an invariant rather than a single case.
+- defect statement: the six n=22 assertions name one attribute in one state each. They cannot catch a new IDREF attribute, a fourth component on the same axis, or a token added to an existing attribute. Nothing in the suite states the invariant itself.
+- design decision: the gate is generic over the four IDREF attributes rather than over the three components' individual expressions, so a new `aria-describedby` on the same input is covered without a new test. Each component contributes one test that walks its states; the sweep helper reads `container.querySelectorAll` and resolves tokens with `document.getElementById`, so a reference that resolves to an element in another container is still accepted, matching how the DOM resolves ids.
+- selection score (3 items): one `Combobox` test (closed, open with matches, empty result), one `CommandPalette` test (closed dialog, open with matches, empty result), and one `Tabs` test (default state and a second instance).
+- held-out score: 202/202 (202 items, never used for selection): the 202 tests that pass on the n=22 tree, plus the unchanged contrast, check and build gates.
+- accept rule: `npm test` 205 passed, svelte-check 0/0, 186 contrast pairs 0 failures, build succeeds, exports 29, no existing test or component edited, and reverting the n=22 `Combobox` gate makes the new gate fail.
+- reject rule: any gate red, any existing test edited, any component markup change, any new export, or the gate passing on the pre-fix tree (which would prove it does not reach the defect).
+- non-goals: extending the sweep to `Menu`, `Accordion`, `Tooltip`, `Dialog`, `Drawer` or `AppShell`; the `Toast` nested-live-region question; `AppShell`'s fixed `fw-main` id; and any CSS or token change.
+- at-risk regressions: none in shipped code, because no component file is edited. The risk is a false-positive gate, that is, an assertion that fails on a legitimate external id reference. The sweep only asserts that tokens resolve, never that a specific attribute is present.
+- honest limit: jsdom proves the referenced element exists, not that a screen reader announces the widget. A resolved reference is necessary, not sufficient, for usable announcement.
+- router decision: authored in-session. One test file, one causal axis.
+- matched-budget test-time-scaling control: not applicable. The verifier is deterministic.
+- answer-rescue audit: not applicable, the verifier is deterministic.
+- incumbent-vs-revision: the incumbent has six per-state assertions and no statement of the invariant; the revision adds one generic sweep per component. No public API change.
+- citations used: campaign 7 prompt mechanisms AHE (2604.25850) self-declared prediction, Cline Kimi-K3 prompt (one causal axis, minimum effect), HarnessLens (2608.27311) attributable evidence, Huang et al. (2310.01798) external verifier, winner's curse (2610.09239) selection/held-out split, hash-chained admission (2610.10629). Repo files: `Combobox.svelte`, `CommandPalette.svelte`, `Tabs.svelte`, their three test files, `src/lib/count-claims.test.ts`.
+- prev-chain: sha256:5386b6b29d34de05956a8f50ac05dcf0ea9d4e506b583aecc295ebfc3b79e322 (the n=22 block as the parser sees it after this append; computed with `validate-ledger.cjs` `parseRecords`/`sha256`).
