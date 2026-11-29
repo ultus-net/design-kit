@@ -55,6 +55,7 @@
   }
 
   const filtered = $derived(filterOptions(options, value));
+  const listboxOpen = $derived(open && filtered.length > 0);
 
   function openList(query: string) {
     queryAtOpen = query;
@@ -160,9 +161,9 @@
       type="text"
       role="combobox"
       aria-autocomplete="list"
-      aria-expanded={open}
-      aria-controls={listId}
-      aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+      aria-expanded={listboxOpen}
+      aria-controls={listboxOpen ? listId : undefined}
+      aria-activedescendant={listboxOpen && active >= 0 ? optionId(active) : undefined}
       autocomplete="off"
       {placeholder}
       {disabled}
@@ -173,7 +174,7 @@
       aria-describedby={describedBy}
       {...rest}
     />
-    {#if open && filtered.length > 0}
+    {#if listboxOpen}
       <ul id={listId} class="fw-combobox__list" role="listbox">
         {#each filtered as option, index (option.value)}
           <li

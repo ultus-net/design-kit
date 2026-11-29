@@ -38,6 +38,43 @@ describe('Tabs', () => {
     expect(container.querySelector('.fw-tabs__panel')?.textContent?.trim()).toBe('Panel overview');
   });
 
+  it('scopes tab and panel ids per instance and resolves every reference', () => {
+    const first = renderTabs().container;
+    const second = renderTabs().container;
+
+    const allIds = [
+      ...first.querySelectorAll('[role="tab"], [role="tabpanel"]'),
+      ...second.querySelectorAll('[role="tab"], [role="tabpanel"]')
+    ].map((element) => element.id);
+
+    expect(new Set(allIds).size).toBe(allIds.length);
+
+    for (const container of [first, second]) {
+      const renderedTabs = Array.from(container.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+      expect(panels).toHaveLength(renderedTabs.length);
+      for (const tab of renderedTabs) {
+        const panel = document.getElementById(tab.getAttribute('aria-controls') ?? '');
+        expect(panel).toBeTruthy();
+        expect(panel?.getAttribute('aria-labelledby')).toBe(tab.id);
+      }
+      expect(panels.filter((panel) => !panel.hasAttribute('hidden'))).toHaveLength(1);
+    }
+  });
+
+  it('renders a panel for every tab and hides the inactive ones', () => {
+    const { container } = renderTabs();
+    const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+    expect(panels).toHaveLength(tabs.length);
+    expect(panels.filter((panel) => !panel.hasAttribute('hidden'))).toHaveLength(1);
+
+    const active = selectedTab();
+    expect(panels[0].id).toBe(active?.getAttribute('aria-controls'));
+    expect(panels[0].getAttribute('aria-labelledby')).toBe(active?.id);
+  });
+
   it('selects a tab on click and swaps the panel', async () => {
     const { container } = renderTabs();
 

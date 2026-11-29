@@ -56,6 +56,33 @@ describe('CommandPalette', () => {
     expect(document.activeElement).toBe(input);
   });
 
+  it('does not advertise a listbox when closed', async () => {
+    renderPalette();
+    await tick();
+
+    const input = screen.getByRole('combobox', { name: 'Search' });
+    await fireEvent.keyDown(input, { key: 'Escape' });
+    await tick();
+
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.getAttribute('aria-controls')).toBeNull();
+    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+  });
+
+  it('does not advertise a listbox when the query matches nothing', async () => {
+    renderPalette();
+    await tick();
+
+    const input = screen.getByRole('combobox', { name: 'Search' });
+    await fireEvent.input(input, { target: { value: 'zzz' } });
+    await tick();
+
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.getAttribute('aria-controls')).toBeNull();
+    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
   it('opens once through showModal', async () => {
     const showModal = vi.spyOn(HTMLDialogElement.prototype, 'showModal');
 

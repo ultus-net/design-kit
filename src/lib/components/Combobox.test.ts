@@ -36,6 +36,28 @@ describe('Combobox', () => {
     expect(listbox?.getAttribute('role')).toBe('listbox');
   });
 
+  it('does not advertise a listbox when closed', () => {
+    renderCombobox();
+    const input = combobox();
+
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.getAttribute('aria-controls')).toBeNull();
+    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+  });
+
+  it('does not advertise a listbox when the query matches nothing', async () => {
+    renderCombobox();
+    const input = combobox();
+
+    await fireEvent.input(input, { target: { value: 'zzz' } });
+    await tick();
+
+    expect(input.getAttribute('aria-expanded')).toBe('false');
+    expect(input.getAttribute('aria-controls')).toBeNull();
+    expect(input.getAttribute('aria-activedescendant')).toBeNull();
+    expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
   it('moves the active option with ArrowDown and wraps', async () => {
     renderCombobox();
     const input = combobox();

@@ -28,6 +28,7 @@
   let active = $state(0);
 
   const filtered = $derived(filterOptions(items, query));
+  const listboxOpen = $derived(open && filtered.length > 0);
   // Each entry keeps its index in the flat filtered list, so the option id and
   // aria-activedescendant agree even when two entries share a group.
   const groups = $derived.by(() => {
@@ -130,9 +131,9 @@
       type="text"
       role="combobox"
       aria-autocomplete="list"
-      aria-expanded={open}
-      aria-controls={`${id}-list`}
-      aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
+      aria-expanded={listboxOpen}
+      aria-controls={listboxOpen ? `${id}-list` : undefined}
+      aria-activedescendant={listboxOpen && active >= 0 ? optionId(active) : undefined}
       aria-label={label}
       autocomplete="off"
       bind:value={query}
@@ -140,7 +141,7 @@
       onkeydown={handleKeydown}
     />
   </div>
-  {#if open && filtered.length > 0}
+  {#if listboxOpen}
     <ul id={`${id}-list`} class="fw-palette__list" role="listbox" aria-label={title}>
       {#each groups as group (group.name ?? '')}
         {#if group.name}
