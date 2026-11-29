@@ -1120,3 +1120,25 @@ the feature commit was amended and before the fresh-eyes review returned.
 - keep/revert: keep.
 - next hypothesis: the campaign's own anchors are stale. `docs/agents/rsi-loop-playbook.md` states the frozen ruler as HEAD `bfcdf42` with 14 test files and 74 tests, while the tree is at 38 files and 205 tests, so a reader of the anchors starts from a base that no longer exists.
 - prev-chain: sha256:5386b6b29d34de05956a8f50ac05dcf0ea9d4e506b583aecc295ebfc3b79e322 (the n=22 block, same link as the preregistration; recomputed after this append and unchanged).
+
+### n=24 (preregistration, schema v2)
+
+- date (UTC): 2026-11-30T14:05Z
+- change-type: docs
+- hypothesis (falsifiable): the only stale load-bearing claim in the campaign's own anchors is the frozen-ruler bullet in `docs/agents/rsi-loop-playbook.md`, which states HEAD `bfcdf42` with 14 test files and 74 tests while `1373d33` (the campaign 7 entry point) carries 37 test files and 196 tests and this branch carries 38 and 205. Replacing that bullet with the measured baseline, and marking the older figures as history, leaves no stale numeric claim in the playbook: `npm test` stays 205, the four gates stay green, exports stay 29, and no source file changes.
+- candidate source: ledger n=23 `next hypothesis`; the read-only docs audit's frozen-ruler finding (`docs/agents/rsi-loop-playbook.md:86-90`), with its two errors discarded (it claimed the file should read "37 files, 74 tests", and it looked for a nonexistent `anchors.json`); the campaign's own iteration records.
+- defect statement: a reader who starts at the playbook's anchors would reconstruct a 14-file, 74-test ruler that has not existed since campaign 3. The metric bullet also pins its audit at 2026-11-27 and does not record that n=22 and n=23 added no export.
+- design decision: state the entry-point baseline (`1373d33`, 37 files, 196 tests) and the campaign-end baseline (38 files, 205 tests) separately, because they are different trees and the campaign is what changed between them. Keep the `bfcdf42` and iteration 2/3 figures in the same bullet but label them as history, so the record of how the ruler moved survives without reading as current.
+- selection score (2 items): the frozen-ruler bullet (entry-point and campaign-end baselines) and the metric bullet's audit date and export count.
+- held-out score: 205/205 (205 items, never used for selection): every test on this branch, plus the 186 contrast pairs, svelte-check 0/0 and the static build.
+- accept rule: `npm test` 205 passed, svelte-check 0/0, 186 contrast pairs 0 failures, build succeeds, exports 29, every number in the edited bullets measured in this session, and no source or test file changed.
+- reject rule: any gate red, any number in the edited text not measured, any source or test file touched, or a new numeric claim that no command in the record supports.
+- non-goals: the `docs/design/2026-11-26-*` acceptance items, `docs/publishing.md`, the README, and every route page. The audit found nothing load-bearing and stale there beyond what earlier iterations already corrected.
+- at-risk regressions: a docs-only diff cannot regress the suite. The risk is a plausible but unmeasured number, so each figure is taken from a command run in this session.
+- honest limit: this iteration changes what a reader is told, not what the suite enforces. Nothing stops the bullet going stale again; only a gate could, and that is a separate change type.
+- router decision: authored in-session. Two bullets in one file.
+- matched-budget test-time-scaling control: not applicable. The verifier is deterministic.
+- answer-rescue audit: not applicable, the verifier is deterministic.
+- incumbent-vs-revision: the incumbent reports a `bfcdf42` ruler with no date and no supersession note; the revision reports the two measured baselines and labels the older figures as history. No public API change.
+- citations used: campaign 7 prompt mechanisms AHE (2604.25850) self-declared prediction, HarnessLens (2608.27311) attributable evidence, Huang et al. (2310.01798) external verifier, winner's curse (2610.09239) selection/held-out split, hash-chained admission (2610.10629). Repo files: `docs/agents/rsi-loop-playbook.md`, `docs/agents/ledger.md`.
+- prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block as the parser sees it after this append; computed with `validate-ledger.cjs` `parseRecords`/`sha256`).
