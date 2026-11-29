@@ -1142,3 +1142,20 @@ the feature commit was amended and before the fresh-eyes review returned.
 - incumbent-vs-revision: the incumbent reports a `bfcdf42` ruler with no date and no supersession note; the revision reports the two measured baselines and labels the older figures as history. No public API change.
 - citations used: campaign 7 prompt mechanisms AHE (2604.25850) self-declared prediction, HarnessLens (2608.27311) attributable evidence, Huang et al. (2310.01798) external verifier, winner's curse (2610.09239) selection/held-out split, hash-chained admission (2610.10629). Repo files: `docs/agents/rsi-loop-playbook.md`, `docs/agents/ledger.md`.
 - prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block as the parser sees it after this append; computed with `validate-ledger.cjs` `parseRecords`/`sha256`).
+
+- code change: two bullets in `docs/agents/rsi-loop-playbook.md`. The frozen-ruler bullet replaces the `bfcdf42` baseline with the measured campaign 7 entry point (`1373d33`, 37 test files, 196 tests) and the campaign end (38 files, 205 tests), and labels the older figures as history. The metric bullet moves its audit date to 2026-11-30 and records that n=22 and n=23 added no export. No source or test file changed.
+- commit SHA + git tree: `db94ccde6fca` + `d73822cba6a568287e1d37aaf2c141102d8a8bac`.
+- artifact name + checksum: not a packaging iteration; `build/` is gitignored and not checksummed.
+- exact command/config: `npm test`, `npm run check`, `npm run contrast`, `npm run build` on Node v22.22.3, vitest 5.1.1, npm 10.9.8; `git ls-tree -r --name-only 1373d33 | grep -c '\.test\.ts$'` for the entry-point file count; `grep -c 'export { default as' src/lib/index.ts` for the export count.
+- test results: 38 files, 205 tests passed (unchanged). svelte-check 0 errors and 0 warnings. Contrast 186 pairs, 0 failures. Static build clean. Exports 29.
+- eval job path: none. The anchors define the verifier as the local gate run.
+- selection score: 2/2 edited claims measured: the frozen-ruler baselines (37/196 at `1373d33`, 38/205 at this branch) and the metric audit (29 of 29 exports on 2026-11-30, no export added at n=22 or n=23).
+- held-out score: 205/205 (205 items, never used for selection): every test on this branch, plus the 186 contrast pairs, svelte-check 0/0 and the static build.
+- gains: the playbook's anchors now describe the tree a reader can actually check out, and the history of the ruler survives without reading as current. The stale claim was the only one the read-only audit found; the audit's two errors (a proposed "37 files, 74 tests" correction and a nonexistent `anchors.json`) were discarded before the edit.
+- losses: none. The old figures remain, labelled as history.
+- exceptions: one. The record review raised a P2: the lesson claimed "three campaigns of iterations" read the stale bullet, a count the record did not derive. The lesson now cites the scaffold commit `29a8879`, which `git log -S 'bfcdf42' -- docs/agents/rsi-loop-playbook.md` returns as the only commit that ever touched the figure, and states that every iteration from n=1 to n=23 read it.
+- token/cost/duration: tokens not captured; one session, one reviewer round.
+- interpretation: a measurement without a date reads as current forever. The bullet had three numbers and no date, so nothing in it announced its own age. Dating the measurement is what turns a stale claim into a historical one, and that is cheaper than a gate over prose.
+- keep/revert: keep.
+- next hypothesis: no gate pins the playbook's numeric anchors, so the next edit that changes the suite size silently invalidates them again. A gate that reads the playbook's measured-date bullet and compares its counts with the suite is the same instrument change type as n=23 and a different axis from ARIA references.
+- prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block, same link as the preregistration; recomputed after this append and unchanged).
