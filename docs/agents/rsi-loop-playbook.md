@@ -70,10 +70,10 @@ date claims no sweep happened.
   fatal, and that each named script exists in `package.json`. The test reads the
   workflow text, so `actionlint` is the YAML check, not the test.
 - **metric** — exported components that carry a sibling `*.test.ts` of their
-  own. **Audited 2026-11-27:** 29 of 29 exports have one. n=11 added the seven
+  own. **Audited 2026-11-30:** 29 of 29 exports have one. n=11 added the seven
   that were missing (`Alert`, `AppShell`, `Badge`, `Card`, `Input`, `Select`,
   `Stat`); n=12's `Avatar`, n=14's `Drawer` and n=17's `CommandPalette` shipped
-  with their test files in the same diff.
+  with their test files in the same diff, and n=22 and n=23 added none.
   `src/lib/tested-exports.test.ts` pins that set with an empty allowlist, so a
   new export without a sibling test fails the suite.
   **The measured property is a sibling file, not coverage depth**, which is why
@@ -83,10 +83,13 @@ date claims no sweep happened.
   history (19 -> 24) counted exports, not tested exports, and n=7's audit
   corrected that overstatement. The candidate is one component from
   `docs/design/2026-11-26-design-kit-shape-and-components.md` section 3.
-- **frozen ruler** — the HEAD `bfcdf42` baseline: 14 test files, 74 tests
-  passing, 186 contrast pairs with 0 failures, svelte-check 0/0, clean build.
-  The ruler is the suite and the gates, not a stored score. Iteration 2 was
-  entered from the `7223388` merge of PR #12 (15 files, 79 tests). Iteration 3
-  was entered from the `bd38316` merge of PR #14 (16 files, 84 tests).
+- **frozen ruler** — measured 2026-11-30. Campaign 7 entered from the `1373d33`
+  merge of PR #53: 37 test files, 196 tests passing, 186 contrast pairs with 0
+  failures, svelte-check 0/0, clean build, 29 exported components. The campaign
+  ends at 38 files and 205 tests: n=22 added six ARIA reference tests and n=23
+  added the `aria-references` gate. The ruler is the suite and the gates, not a
+  stored score. Older figures are history: the `bfcdf42` anchor read 14 files
+  and 74 tests, iteration 2 entered from the `7223388` merge of PR #12 (15
+  files, 79 tests), and iteration 3 from `bd38316` (16 files, 84 tests).
 - **target tier** — the operator's default executor tier. Record whether an
   accepted change was measured there.

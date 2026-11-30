@@ -1120,3 +1120,54 @@ the feature commit was amended and before the fresh-eyes review returned.
 - keep/revert: keep.
 - next hypothesis: the campaign's own anchors are stale. `docs/agents/rsi-loop-playbook.md` states the frozen ruler as HEAD `bfcdf42` with 14 test files and 74 tests, while the tree is at 38 files and 205 tests, so a reader of the anchors starts from a base that no longer exists.
 - prev-chain: sha256:5386b6b29d34de05956a8f50ac05dcf0ea9d4e506b583aecc295ebfc3b79e322 (the n=22 block, same link as the preregistration; recomputed after this append and unchanged).
+
+### n=24 (preregistration, schema v2)
+
+- date (UTC): 2026-11-30T14:05Z
+- change-type: docs
+- hypothesis (falsifiable): the only stale load-bearing claim in the campaign's own anchors is the frozen-ruler bullet in `docs/agents/rsi-loop-playbook.md`, which states HEAD `bfcdf42` with 14 test files and 74 tests while `1373d33` (the campaign 7 entry point) carries 37 test files and 196 tests and this branch carries 38 and 205. Replacing that bullet with the measured baseline, and marking the older figures as history, leaves no stale numeric claim in the playbook: `npm test` stays 205, the four gates stay green, exports stay 29, and no source file changes.
+- candidate source: ledger n=23 `next hypothesis`; the read-only docs audit's frozen-ruler finding (`docs/agents/rsi-loop-playbook.md:86-90`), with its two errors discarded (it claimed the file should read "37 files, 74 tests", and it looked for a nonexistent `anchors.json`); the campaign's own iteration records.
+- defect statement: a reader who starts at the playbook's anchors would reconstruct a 14-file, 74-test ruler that has not existed since campaign 3. The metric bullet also pins its audit at 2026-11-27 and does not record that n=22 and n=23 added no export.
+- design decision: state the entry-point baseline (`1373d33`, 37 files, 196 tests) and the campaign-end baseline (38 files, 205 tests) separately, because they are different trees and the campaign is what changed between them. Keep the `bfcdf42` and iteration 2/3 figures in the same bullet but label them as history, so the record of how the ruler moved survives without reading as current.
+- selection score (2 items): the frozen-ruler bullet (entry-point and campaign-end baselines) and the metric bullet's audit date and export count.
+- held-out score: 205/205 (205 items, never used for selection): every test on this branch, plus the 186 contrast pairs, svelte-check 0/0 and the static build.
+- accept rule: `npm test` 205 passed, svelte-check 0/0, 186 contrast pairs 0 failures, build succeeds, exports 29, every number in the edited bullets measured in this session, and no source or test file changed.
+- reject rule: any gate red, any number in the edited text not measured, any source or test file touched, or a new numeric claim that no command in the record supports.
+- non-goals: the `docs/design/2026-11-26-*` acceptance items, `docs/publishing.md`, the README, and every route page. The audit found nothing load-bearing and stale there beyond what earlier iterations already corrected.
+- at-risk regressions: a docs-only diff cannot regress the suite. The risk is a plausible but unmeasured number, so each figure is taken from a command run in this session.
+- honest limit: this iteration changes what a reader is told, not what the suite enforces. Nothing stops the bullet going stale again; only a gate could, and that is a separate change type.
+- router decision: authored in-session. Two bullets in one file.
+- matched-budget test-time-scaling control: not applicable. The verifier is deterministic.
+- answer-rescue audit: not applicable, the verifier is deterministic.
+- incumbent-vs-revision: the incumbent reports a `bfcdf42` ruler with no date and no supersession note; the revision reports the two measured baselines and labels the older figures as history. No public API change.
+- citations used: campaign 7 prompt mechanisms AHE (2604.25850) self-declared prediction, HarnessLens (2608.27311) attributable evidence, Huang et al. (2310.01798) external verifier, winner's curse (2610.09239) selection/held-out split, hash-chained admission (2610.10629). Repo files: `docs/agents/rsi-loop-playbook.md`, `docs/agents/ledger.md`.
+- prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block as the parser sees it after this append; computed with `validate-ledger.cjs` `parseRecords`/`sha256`).
+
+- code change: two bullets in `docs/agents/rsi-loop-playbook.md`. The frozen-ruler bullet replaces the `bfcdf42` baseline with the measured campaign 7 entry point (`1373d33`, 37 test files, 196 tests) and the campaign end (38 files, 205 tests), and labels the older figures as history. The metric bullet moves its audit date to 2026-11-30 and records that n=22 and n=23 added no export. No source or test file changed.
+- commit SHA + git tree: `db94ccde6fca` + `d73822cba6a568287e1d37aaf2c141102d8a8bac`.
+- artifact name + checksum: not a packaging iteration; `build/` is gitignored and not checksummed.
+- exact command/config: `npm test`, `npm run check`, `npm run contrast`, `npm run build` on Node v22.22.3, vitest 5.1.1, npm 10.9.8; `git ls-tree -r --name-only 1373d33 | grep -c '\.test\.ts$'` for the entry-point file count; `grep -c 'export { default as' src/lib/index.ts` for the export count.
+- test results: 38 files, 205 tests passed (unchanged). svelte-check 0 errors and 0 warnings. Contrast 186 pairs, 0 failures. Static build clean. Exports 29.
+- eval job path: none. The anchors define the verifier as the local gate run.
+- selection score: 2/2 edited claims measured: the frozen-ruler baselines (37/196 at `1373d33`, 38/205 at this branch) and the metric audit (29 of 29 exports on 2026-11-30, no export added at n=22 or n=23).
+- held-out score: 205/205 (205 items, never used for selection): every test on this branch, plus the 186 contrast pairs, svelte-check 0/0 and the static build.
+- gains: the playbook's anchors now describe the tree a reader can actually check out, and the history of the ruler survives without reading as current. The stale claim was the only one the read-only audit found; the audit's two errors (a proposed "37 files, 74 tests" correction and a nonexistent `anchors.json`) were discarded before the edit.
+- losses: none. The old figures remain, labelled as history.
+- exceptions: one. The record review raised a P2: the lesson claimed "three campaigns of iterations" read the stale bullet, a count the record did not derive. The lesson now cites the scaffold commit `29a8879`, which `git log -S 'bfcdf42' -- docs/agents/rsi-loop-playbook.md` returns as the only commit that ever touched the figure, and states that every iteration from n=1 to n=23 read it.
+- correction: the preregistration's defect statement says the ruler "has not existed since campaign 3". That understates it. This ledger's n=2 result records 15 test files and 79 tests (74 baseline plus five), so the bullet was already stale at n=2, and stale for every iteration after n=1. The preregistration line stands as written; this line corrects it.
+- token/cost/duration: tokens not captured; one session, one reviewer round.
+- interpretation: a measurement without a date reads as current forever. The bullet had three numbers and no date, so nothing in it announced its own age. Dating the measurement is what turns a stale claim into a historical one, and that is cheaper than a gate over prose.
+- keep/revert: keep.
+- next hypothesis: no gate pins the playbook's numeric anchors, so the next edit that changes the suite size silently invalidates them again. A gate that reads the playbook's measured-date bullet and compares its counts with the suite is the same instrument change type as n=23 and a different axis from ARIA references.
+- prev-chain: sha256:1cc3c9a43cea3d5ccc0e9aa99b7e6b350fab882e6ee44d55542071a1879f2976 (the n=23 block, same link as the preregistration; recomputed after this append and unchanged).
+
+### campaign 7 close-out
+
+- iterations run: n=22 `fix` (PR #55), n=23 `instrument` (PR #56, stacked on #55), n=24 `docs` (PR #57, stacked on #56).
+- diversity brake: no two consecutive iterations share a change-type (`fix`, `instrument`, `docs`), and no iteration was a no-gain: n=22 moved the suite 196 -> 202 and closed three dangling-reference defects, n=23 added the gate that fails on the pre-fix tree for all three components, and n=24 replaced the only stale numeric anchor with two dated baselines. The brake never fired.
+- stop reason: N=3 reached.
+- candidate set: five candidates built before iterating (two ARIA fixes, an anchors refresh, a vitest pool change, a docs-coverage gate). The screener shortlisted the two ARIA fixes and denied the other three; the anchors refresh was reinstated after the source showed the screener's denial rested on a nonexistent `anchors.json`, and the vitest pool change and the docs-coverage gate stayed denied.
+- subagent fan-out: one screener, one ARIA audit and one docs audit ran in parallel, all read-only. Both audits delivered at least one wrong claim that was checked against the source before acting (the ARIA audit called `Combobox`'s `aria-controls` safe; the docs audit asserted a README claim that does not exist and proposed a correction of "37 files, 74 tests").
+- review rounds: every iteration's code or record change went to a fresh secondary reviewer. Each iteration drew at least one non-approving finding: n=22's first round returned REQUEST_CHANGES on the Tabs proof, n=23's first round returned REQUEST_CHANGES on the document-wide id lookup, and n=24 drew a P2 on an unevidenced campaign count. Every finding was answered by strengthening an assertion or a record, never by weakening one.
+- final gate run after the last code mutation: `npm test` 38 files / 205 tests passed, plus check 0/0, contrast 186/0 and a clean build. Final gate run after the last docs mutation: the same suite, unchanged, plus `validate-ledger.cjs` 0 errors over 46 records.
+- operator items left open: branch protection on `main` (campaign 5 item, still unprotected; the GitHub API returns 404), the `Input`/`Select`/`Textarea` composition of `Field` (needs a visual gate the repo does not have), and the merge order for this campaign's three stacked PRs (#55, then #56, then #57).
