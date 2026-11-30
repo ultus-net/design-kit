@@ -17,6 +17,14 @@
 
   let list: HTMLDivElement;
 
+  const uid = $props.id();
+  const tabId = (id: string) => `${uid}-tab-${id}`;
+  const panelId = (id: string) => `${uid}-panel-${id}`;
+  const orderedTabs = $derived.by(() => {
+    const active = tabs.find((tab) => tab.id === value);
+    return active ? [active, ...tabs.filter((tab) => tab.id !== value)] : tabs;
+  });
+
   function select(index: number) {
     const tab = tabs[index];
     if (!tab) return;
@@ -67,9 +75,9 @@
         type="button"
         role="tab"
         class="fw-tabs__tab"
-        id={`fw-tab-${tab.id}`}
+        id={tabId(tab.id)}
         aria-selected={tab.id === value}
-        aria-controls={`fw-panel-${tab.id}`}
+        aria-controls={panelId(tab.id)}
         tabindex={tab.id === value ? 0 : -1}
         onclick={() => select(index)}
       >
@@ -78,17 +86,22 @@
     {/each}
   </div>
 
-  <div
-    class="fw-tabs__panel"
-    role="tabpanel"
-    id={`fw-panel-${value}`}
-    aria-labelledby={`fw-tab-${value}`}
-    tabindex="0"
-  >
-    {#key value}
-      {@render children({ id: value })}
-    {/key}
-  </div>
+  {#each orderedTabs as tab (tab.id)}
+    <div
+      class="fw-tabs__panel"
+      role="tabpanel"
+      id={panelId(tab.id)}
+      aria-labelledby={tabId(tab.id)}
+      tabindex="0"
+      hidden={tab.id !== value}
+    >
+      {#if tab.id === value}
+        {#key value}
+          {@render children({ id: tab.id })}
+        {/key}
+      {/if}
+    </div>
+  {/each}
 </div>
 
 <style>

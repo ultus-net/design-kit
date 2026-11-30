@@ -44,3 +44,4 @@ carrying its id in the bullet and registered below.
 - L019 — Delete the artifact, then let the tool build it; a gate that prepares its own input proves the input, not the hook. (evidence: `2026-11-27T223500Z-delete-the-artifact-then-let-the-tool-build-it.md`)
 - L020 — Read the file a review cites before acting; a finding's stated facts can be wrong while its criticism is right. (evidence: `2026-11-27T225200Z-check-a-reviews-claims-against-the-source.md`)
 - L021 — Sabotage an extraction to prove the tests reach it; a green suite proves it passes, not that it exercises the moved lines. (evidence: `2026-11-27T230000Z-sabotage-the-extraction-to-prove-the-tests-reach-it.md`)
+- L022 — Gate an ARIA reference on the render condition, not on a defined id; a defined id string is not a rendered element. (evidence: `2026-11-30T124500Z-gate-aria-references-on-render-state.md`)

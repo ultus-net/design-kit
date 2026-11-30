@@ -8,6 +8,8 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 - A publish now ships the library: `prepack` runs the package build, so `npm pack` and `npm publish` include `dist/` instead of three metadata files. A `package-contents` gate pins the tarball, the export targets and the `svelte` peer range, and `docs/publishing.md` records the release procedure.
 - `Field`: the hint now follows the control and the error modifier is `fw-field--error`, matching `Input`, `Select` and `Textarea`, so the same class names resolve to one layout.
+- `Combobox` and `CommandPalette` advertise a listbox only while it is rendered: `aria-expanded` is false and `aria-controls` and `aria-activedescendant` are absent when the list is closed or has no matches, so assistive technology no longer follows a dangling id.
+- `Tabs` scopes tab and panel ids per instance and renders a panel for every tab, so two tab sets can share a page and no tab's `aria-controls` points at a missing panel.
 
 ### Changed
 
