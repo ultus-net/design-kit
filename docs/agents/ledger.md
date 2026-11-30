@@ -1081,3 +1081,42 @@ the feature commit was amended and before the fresh-eyes review returned.
 - keep/revert: keep.
 - next hypothesis: no suite currently pins the ARIA reference invariant across the popup components, so a later edit can reintroduce a dangling `aria-controls` without failing a test; a cross-component gate that renders each popup closed, open and empty is the next lever.
 - prev-chain: sha256:664af153c9b12b795808be1d6008f600c64561048faf4d8e49ad015b320914aa (same link as the preregistration, restated for the gate).
+
+### n=23 (preregistration, schema v2)
+
+- date (UTC): 2026-11-30T13:20Z
+- change-type: instrument
+- hypothesis (falsifiable): a cross-component gate that renders `Combobox`, `CommandPalette` and `Tabs` through the closed, open, empty-result and two-instance states, then asserts that every `aria-controls`, `aria-activedescendant`, `aria-labelledby` and `aria-describedby` token on a rendered element names an element in the document, passes on the fixed tree and fails on the pre-fix tree. The suite moves 202 -> 205 (one test per component), exports stay 29, no component markup changes, and the four gates stay green.
+- candidate source: ledger n=22 `next hypothesis` ("no suite currently pins the ARIA reference invariant across the popup components, so a later edit can reintroduce a dangling `aria-controls` without failing a test; a cross-component gate that renders each popup closed, open and empty is the next lever"); the n=22 defect class; the existing gates' pattern (`src/lib/count-claims.test.ts`, `src/lib/workflow-gates.test.ts`, `src/lib/tested-exports.test.ts`) that pin an invariant rather than a single case.
+- defect statement: the six n=22 assertions name one attribute in one state each. They cannot catch a new IDREF attribute, a fourth component on the same axis, or a token added to an existing attribute. Nothing in the suite states the invariant itself.
+- design decision: the gate is generic over the four IDREF attributes rather than over the three components' individual expressions, so a new `aria-describedby` on the same input is covered without a new test. Each component contributes one test that walks its states; the sweep helper reads `container.querySelectorAll` and resolves tokens with `document.getElementById`, so a reference that resolves to an element in another container is still accepted, matching how the DOM resolves ids.
+- selection score (3 items): one `Combobox` test (closed, open with matches, empty result), one `CommandPalette` test (closed dialog, open with matches, empty result), and one `Tabs` test (default state and a second instance).
+- held-out score: 202/202 (202 items, never used for selection): the 202 tests that pass on the n=22 tree, plus the unchanged contrast, check and build gates.
+- accept rule: `npm test` 205 passed, svelte-check 0/0, 186 contrast pairs 0 failures, build succeeds, exports 29, no existing test or component edited, and reverting the n=22 `Combobox` gate makes the new gate fail.
+- reject rule: any gate red, any existing test edited, any component markup change, any new export, or the gate passing on the pre-fix tree (which would prove it does not reach the defect).
+- non-goals: extending the sweep to `Menu`, `Accordion`, `Tooltip`, `Dialog`, `Drawer` or `AppShell`; the `Toast` nested-live-region question; `AppShell`'s fixed `fw-main` id; and any CSS or token change.
+- at-risk regressions: none in shipped code, because no component file is edited. The risk is a false-positive gate, that is, an assertion that fails on a legitimate external id reference. The sweep only asserts that tokens resolve, never that a specific attribute is present.
+- honest limit: jsdom proves the referenced element exists, not that a screen reader announces the widget. A resolved reference is necessary, not sufficient, for usable announcement.
+- router decision: authored in-session. One test file, one causal axis.
+- matched-budget test-time-scaling control: not applicable. The verifier is deterministic.
+- answer-rescue audit: not applicable, the verifier is deterministic.
+- incumbent-vs-revision: the incumbent has six per-state assertions and no statement of the invariant; the revision adds one generic sweep per component. No public API change.
+- citations used: campaign 7 prompt mechanisms AHE (2604.25850) self-declared prediction, Cline Kimi-K3 prompt (one causal axis, minimum effect), HarnessLens (2608.27311) attributable evidence, Huang et al. (2310.01798) external verifier, winner's curse (2610.09239) selection/held-out split, hash-chained admission (2610.10629). Repo files: `Combobox.svelte`, `CommandPalette.svelte`, `Tabs.svelte`, their three test files, `src/lib/count-claims.test.ts`.
+- prev-chain: sha256:5386b6b29d34de05956a8f50ac05dcf0ea9d4e506b583aecc295ebfc3b79e322 (the n=22 block as the parser sees it after this append; computed with `validate-ledger.cjs` `parseRecords`/`sha256`).
+
+- code change: new `src/lib/components/aria-references.test.ts` with three tests and one `danglingIdRefs(root)` helper that walks `[aria-controls]`, `[aria-activedescendant]`, `[aria-labelledby]` and `[aria-describedby]`, resolves each token with `document.getElementById` and requires `root.contains(target)`. One `[Unreleased] ### Changed` bullet names the file. No component file, existing test or export changed; `git diff --stat add0057..HEAD` is three files, +154 lines.
+- commit SHA + git tree: `6c91697b12dd` + `b2c868a3b8b6c572a72c846a75e41fe819d34c63`.
+- artifact name + checksum: not a packaging iteration; `build/` is gitignored and not checksummed.
+- exact command/config: `npm test`, `npm run check`, `npm run contrast`, `npm run build` on Node v22.22.3, vitest 5.1.1, npm 10.9.8.
+- test results: 38 files, 205 tests passed (202 baseline plus three). svelte-check 0 errors and 0 warnings. Contrast 186 pairs, 0 failures. Static build clean. Exports 29.
+- eval job path: none. The anchors define the verifier as the local gate run.
+- selection score: 3/3 new tests passed: Combobox closed, open and empty; CommandPalette closed, open and empty; Tabs two instances plus a selection.
+- held-out score: 202/202 (202 items, never used for selection): the 202 tests that passed on the n=22 tree, plus the unchanged contrast, check and build gates.
+- gains: the invariant is now stated once and enforced generically. Reverting any one of the three n=22 fixes fails exactly that component's gate test: the Combobox revert names `input aria-controls="<uid>-listbox"`, the CommandPalette revert names `input aria-controls="gate-palette-closed-list"`, and the Tabs revert fails the one-panel-per-tab assertion (expected 2 panels, got 1). Before this record no test would have caught a fourth IDREF attribute or a token added to an existing one.
+- losses: none. No shipped code changed, so the only cost is three renders per `npm test` run.
+- exceptions: one, recorded against the preregistered design decision. The prereg said the helper would resolve tokens with `document.getElementById`, which accepts a target anywhere in the document. The review found that a shared id in another container could then mask a dangling reference, so the helper also requires `root.contains(target)`. The prereg line is left as written; this entry records the deviation. The first review round also asked the Tabs test to bind each tab's `aria-controls` to a panel whose `aria-labelledby` is that tab, which was added, and asked the CHANGELOG bullet to name the test file, which it now does.
+- token/cost/duration: tokens not captured; one session, two reviewer rounds.
+- interpretation: the gate is worth more than the three assertions it replaces in kind. The n=22 tests named the defect; this one names the property. It fails loudly with the offending token, so a future regression reports the exact attribute and id rather than a missing panel count.
+- keep/revert: keep.
+- next hypothesis: the campaign's own anchors are stale. `docs/agents/rsi-loop-playbook.md` states the frozen ruler as HEAD `bfcdf42` with 14 test files and 74 tests, while the tree is at 38 files and 205 tests, so a reader of the anchors starts from a base that no longer exists.
+- prev-chain: sha256:5386b6b29d34de05956a8f50ac05dcf0ea9d4e506b583aecc295ebfc3b79e322 (the n=22 block, same link as the preregistration; recomputed after this append and unchanged).

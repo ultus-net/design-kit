@@ -14,6 +14,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 ### Changed
 
 - `Dialog`, `Drawer` and `CommandPalette` call one modal guard, `dialog-modal.ts`, instead of holding three byte-identical copies of it. The guard's behaviour is unchanged and the three component suites are unedited.
+- `src/lib/components/aria-references.test.ts` gates IDREF integrity across components: it renders `Combobox`, `CommandPalette` and `Tabs` through their closed, open, empty-result and two-instance states, then fails when any `aria-controls`, `aria-activedescendant`, `aria-labelledby` or `aria-describedby` token names an element outside that component's own tree.
 
 ## [0.7.0] - 2026-11-27
 
