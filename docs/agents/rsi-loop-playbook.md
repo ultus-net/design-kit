@@ -61,8 +61,9 @@ date claims no sweep happened.
 ## Anchors for this repo
 
 - **verifier** — `npm test` (vitest, behavioural), plus `npm run check`
-  (svelte-check, zero errors and warnings) and `npm run contrast` (186 colour
-  pairs, non-zero exit on a miss). `npm run build` proves the static site.
+  (svelte-check, zero errors and warnings) and `npm run contrast` (every profile
+  in both modes, non-zero exit on a miss). `npm run build` proves the static
+  site.
   `.github/workflows/gates.yml` mirrors all four on push to `main` and on every
   pull request, added at n=9. The workflow is advisory: `main` has no branch
   protection, so its checks report on the PR and do not block a merge.
@@ -70,7 +71,7 @@ date claims no sweep happened.
   fatal, and that each named script exists in `package.json`. The test reads the
   workflow text, so `actionlint` is the YAML check, not the test.
 - **metric** — exported components that carry a sibling `*.test.ts` of their
-  own. **Audited 2026-11-30:** 29 of 29 exports have one. n=11 added the seven
+  own. Every export has one today. n=11 added the seven
   that were missing (`Alert`, `AppShell`, `Badge`, `Card`, `Input`, `Select`,
   `Stat`); n=12's `Avatar`, n=14's `Drawer` and n=17's `CommandPalette` shipped
   with their test files in the same diff, and n=22 and n=23 added none.
@@ -83,13 +84,14 @@ date claims no sweep happened.
   history (19 -> 24) counted exports, not tested exports, and n=7's audit
   corrected that overstatement. The candidate is one component from
   `docs/design/2026-11-26-design-kit-shape-and-components.md` section 3.
-- **frozen ruler** — measured 2026-11-30. Campaign 7 entered from the `1373d33`
-  merge of PR #53: 37 test files, 196 tests passing, 186 contrast pairs with 0
-  failures, svelte-check 0/0, clean build, 29 exported components. The campaign
-  ends at 38 files and 205 tests: n=22 added six ARIA reference tests and n=23
-  added the `aria-references` gate. The ruler is the suite and the gates, not a
-  stored score. Older figures are history: the `bfcdf42` anchor read 14 files
-  and 74 tests, iteration 2 entered from the `7223388` merge of PR #12 (15
-  files, 79 tests), and iteration 3 from `bd38316` (16 files, 84 tests).
+- **frozen ruler** — the suite and the gates are the ruler, not a stored score.
+  Do not restate a file or test total here. A total in this bullet duplicates
+  what `npm test` prints and what `docs/agents/ledger.md` already records with a
+  date and a commit, and the duplicated figure went stale within one iteration
+  and stayed wrong until n=24. Read the newest iteration record or close-out
+  block in the ledger for the baseline you are entering from, and run the gate
+  for the current totals. The anchors kept here are commits, because `git`
+  verifies them: campaign 7 entered from the `1373d33` merge of PR #53 and
+  closed at the `a472c2d` merge of PR #57.
 - **target tier** — the operator's default executor tier. Record whether an
   accepted change was measured there.
