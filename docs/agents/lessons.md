@@ -47,3 +47,4 @@ carrying its id in the bullet and registered below.
 - L022 — Gate an ARIA reference on the render condition, not on a defined id; a defined id string is not a rendered element. (evidence: `2026-11-30T124500Z-gate-aria-references-on-render-state.md`)
 - L023 — Resolve an IDREF inside the component's own tree; a document-wide lookup accepts a duplicate id from another instance and reports success. (evidence: `2026-11-30T132500Z-resolve-idrefs-inside-the-own-tree.md`)
 - L024 — Date a numeric claim and name the tree it was measured on; an undated count reads as current forever. (evidence: `2026-11-30T140500Z-date-a-measurement-or-it-reads-as-current.md`)
+- L025 — A count in prose is a copy of a command's output; delete the copy and point at the source, or gate the number. (evidence: `2026-12-02T093000Z-a-count-in-prose-is-a-copy.md`)
