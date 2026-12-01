@@ -49,3 +49,4 @@ carrying its id in the bullet and registered below.
 - L024 — Date a numeric claim and name the tree it was measured on; an undated count reads as current forever. (evidence: `2026-11-30T140500Z-date-a-measurement-or-it-reads-as-current.md`)
 - L025 — A count in prose is a copy of a command's output; delete the copy and point at the source, or gate the number. (evidence: `2026-12-02T093000Z-a-count-in-prose-is-a-copy.md`)
 - L026 — Gate a restated count against the data source that computes it, never against a second hardcoded number. (evidence: `2026-12-01T224600Z-gate-a-count-against-its-source.md`)
+- L027 — Delete only the restated counts no gate already pins; a gated count is not a drift surface. (evidence: `2026-12-01T230500Z-delete-only-ungated-copies.md`)
