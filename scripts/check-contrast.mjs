@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { contrastPairs } from './contrast-pairs.mjs';
 
 const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const tokens = JSON.parse(await readFile(join(root, 'src/lib/tokens/tokens.json'), 'utf8'));
@@ -39,40 +40,6 @@ const compare = (label, foreground, background, minimum) => {
   return row;
 };
 
-const themePairs = [
-  ['text', 'page', 4.5],
-  ['text', 'raised', 4.5],
-  ['text', 'sunken', 4.5],
-  ['text-muted', 'page', 4.5],
-  ['text-muted', 'raised', 4.5],
-  ['link', 'page', 4.5],
-  ['on-accent', 'accent', 4.5],
-  ['on-accent', 'accent-hover', 4.5],
-  ['on-danger', 'danger', 4.5],
-  ['chrome-text', 'chrome', 4.5],
-  ['accent-strong', 'page', 3],
-  ['border', 'page', 3],
-  ['border', 'raised', 3],
-  ['border', 'sunken', 3],
-  ['focus', 'page', 3],
-  ['text', 'accent-tint', 4.5],
-  ['success', 'page', 4.5],
-  ['success', 'raised', 4.5],
-  ['success', 'success-tint', 4.5],
-  ['warning', 'page', 4.5],
-  ['warning', 'raised', 4.5],
-  ['warning', 'warning-tint', 4.5],
-  ['danger', 'page', 4.5],
-  ['danger', 'raised', 4.5],
-  ['danger', 'danger-tint', 4.5],
-  ['info', 'page', 4.5],
-  ['info', 'raised', 4.5],
-  ['info', 'info-tint', 4.5],
-  ['review', 'page', 4.5],
-  ['review', 'raised', 4.5],
-  ['review', 'review-tint', 4.5]
-];
-
 const defaultId = tokens.meta.defaultProfile;
 const defaultNames = Object.keys(tokens.profiles[defaultId]?.modes?.light?.tokens ?? {});
 
@@ -106,24 +73,24 @@ for (const [id, profile] of Object.entries(tokens.profiles)) {
 }
 
 const profileStats = new Map();
-for (const [id, profile] of Object.entries(tokens.profiles)) {
-  const stats = { pairs: 0, failures: 0, min: { light: Infinity, dark: Infinity } };
-  profileStats.set(id, stats);
-  for (const mode of ['light', 'dark']) {
-    const values = profile.modes?.[mode]?.tokens ?? {};
-    for (const [foregroundName, backgroundName, minimum] of themePairs) {
-      const foreground = values[foregroundName]?.value;
-      const background = values[backgroundName]?.value;
-      if (!foreground || !background) {
-        failures.push(`${id} ${mode}: missing ${foregroundName} or ${backgroundName}`);
-        continue;
-      }
-      const row = compare(`${id} ${mode} ${foregroundName}/${backgroundName}`, foreground, background, minimum);
-      stats.pairs += 1;
-      if (!row.pass) stats.failures += 1;
-      if (row.ratio < stats.min[mode]) stats.min[mode] = row.ratio;
-    }
-  }
+for (const id of Object.keys(tokens.profiles)) {
+  profileStats.set(id, { pairs: 0, failures: 0, min: { light: Infinity, dark: Infinity } });
+}
+
+const { pairs, missing } = contrastPairs(tokens);
+failures.push(...missing);
+
+for (const pair of pairs) {
+  const row = compare(
+    `${pair.profile} ${pair.mode} ${pair.foreground}/${pair.background}`,
+    pair.foregroundValue,
+    pair.backgroundValue,
+    pair.minimum
+  );
+  const stats = profileStats.get(pair.profile);
+  stats.pairs += 1;
+  if (!row.pass) stats.failures += 1;
+  if (row.ratio < stats.min[pair.mode]) stats.min[pair.mode] = row.ratio;
 }
 
 for (const row of rows) {
