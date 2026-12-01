@@ -5,7 +5,7 @@
     ['Token', 'A named value, such as a colour, a radius or a spacing step', 'src/lib/tokens/tokens.json'],
     ['CSS custom property', 'A CSS variable. It starts with two dashes and holds one value', '--fw-text'],
     ['Primitives', 'The blueprint ramp values this kit authors', 'tokens.primitives'],
-    ['Profiles', 'Three palette families, each with light and dark', 'tokens.profiles'],
+    ['Profiles', 'Palette families, each with light and dark', 'tokens.profiles'],
     ['Corners', 'Sharp, soft and round presets over one radius scale', 'tokens.corners'],
     ['Derived value', 'A value computed in this kit from a measured base', 'marked derived'],
     ['Data attribute', 'An extra word on an HTML element that switches styling', 'data-mode="dark"'],

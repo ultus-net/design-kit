@@ -13,6 +13,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Changed
 
+- The profile, mode and corner-preset counts are gone from `README.md` and the six route pages, seven files in all. `src/lib/tokens/tokens.json` owns those numbers, no gate read the restatements, and the prose now points at the source instead of copying it.
 - The contrast-pair counts in `README.md` and the three route pages are now checked against the pair list. `scripts/contrast-pairs.mjs` holds the list that `npm run contrast` measures, and `src/lib/count-claims.test.ts` fails when a restated total, per-mode count or text/structural split disagrees with it.
 - `Dialog`, `Drawer` and `CommandPalette` call one modal guard, `dialog-modal.ts`, instead of holding three byte-identical copies of it. The guard's behaviour is unchanged and the three component suites are unedited.
 - `src/lib/components/aria-references.test.ts` gates IDREF integrity across components: it renders `Combobox`, `CommandPalette` and `Tabs` through their closed, open, empty-result and two-instance states, then fails when any `aria-controls`, `aria-activedescendant`, `aria-labelledby` or `aria-describedby` token names an element outside that component's own tree.
