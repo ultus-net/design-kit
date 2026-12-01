@@ -41,7 +41,7 @@
         </tr>
         <tr>
           <td data-label="Rule">A profile changes colour, shape changes radius</td>
-          <td data-label="Enforced by">The three axes compose: three profiles, two modes, three presets</td>
+          <td data-label="Enforced by">The three axes compose: profiles, modes and presets</td>
         </tr>
         <tr>
           <td data-label="Rule">Radius comes from the active corner preset</td>
@@ -105,7 +105,7 @@
 
   <h2>Profiles</h2>
   <p>
-    The kit ships three palette families: <code>blueprint</code>, <code>oxide</code> and
+    The kit ships these palette families: <code>blueprint</code>, <code>oxide</code> and
     <code>ledger</code>. <code>blueprint</code> is the default, and the light mode is the reading
     surface in every family.
   </p>

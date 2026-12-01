@@ -24,7 +24,7 @@
 
 <PageHeader
   title="Corners"
-  lede="Three presets, one radius scale. Sharp is the default; soft and round soften the same components without touching borders, shadows or density."
+  lede="Every corner preset on one radius scale. Sharp is the default; soft and round soften the same components without touching borders, shadows or density."
 />
 
 <section class="block">

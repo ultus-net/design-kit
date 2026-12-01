@@ -6,7 +6,7 @@
   import PageHeader from './_PageHeader.svelte';
 
   const routes = [
-    { href: '/colours', title: 'Colours', body: 'Three palette families, each with light and dark, and every measured pair.' },
+    { href: '/colours', title: 'Colours', body: 'Palette families, each with light and dark, and every measured pair.' },
     { href: '/typography', title: 'Typography', body: 'Bricolage Grotesque and JetBrains Mono, self-hosted variable faces.' },
     { href: '/spacing', title: 'Spacing', body: 'The 4px rhythm, corner presets, breakpoints and motion.' },
     { href: '/components', title: 'Components', body: 'Twenty-nine Svelte 5 components built on tokens only.' },
@@ -23,7 +23,7 @@
 <div class="hero">
   <div class="hero__copy">
     <Badge variant="success">Version {tokens.meta.version}</Badge>
-    <h2>Three profiles, two modes, three corner presets</h2>
+    <h2>Every profile, both modes, every corner preset</h2>
     <p>
       Blueprint, oxide and ledger are hand-authored in both modes. The contrast gate measures all 186
       pairs and refuses a regression in any of them.
@@ -58,13 +58,13 @@
 <section class="notes">
   <h2>What ships</h2>
   <ul>
-    <li><code>tokens.css</code> with one primitive set, three colour profiles and two modes per profile.</li>
+    <li><code>tokens.css</code> with one primitive set, every colour profile in both modes.</li>
     <li><code>fonts.css</code> with two self-hosted variable faces under the SIL Open Font License.</li>
     <li><code>tailwind.css</code> as an opt-in Tailwind v4 bridge.</li>
-    <li>Three profiles in one <code>tokens.css</code>, selected with the <code>data-profile</code> attribute.</li>
-    <li>Three corner presets, switchable with the <code>data-corners</code> attribute.</li>
+    <li>Every profile in one <code>tokens.css</code>, selected with the <code>data-profile</code> attribute.</li>
+    <li>Every corner preset, switchable with the <code>data-corners</code> attribute.</li>
     <li>Twenty-nine Svelte 5 components, including a dense table and a native dialog.</li>
-    <li><code>npm run contrast</code> asserting 186 pairs across three profiles and exiting non-zero on a failure.</li>
+    <li><code>npm run contrast</code> asserting 186 pairs across every profile and exiting non-zero on a failure.</li>
     <li><code>npm test</code> covering the token schema and the interactive components.</li>
   </ul>
 </section>
