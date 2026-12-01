@@ -8,3 +8,5 @@ dist
 *.log
 .scratch
 .tmp
+# svelte-package emits this for the contrast list imported by a test.
+scripts/contrast-pairs.d.mts
