@@ -29,6 +29,7 @@ Profiles select a palette family, modes select light or dark inside that family,
 | `src/routes/corners/` | The corner presets and live samples. |
 | `src/lib/assets/fonts/` | Bricolage Grotesque and JetBrains Mono, latin subsets. |
 | `src/routes/guidelines/` | The rulebook: invariants, surfaces, type, colour, tells. |
+| `docs/roadmap.md` | The batch queue, what ships next and in what order. |
 
 Release and publish procedure: `docs/publishing.md`.
 
