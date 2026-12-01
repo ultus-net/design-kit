@@ -62,9 +62,9 @@ This batch adds those five and opens the next roadmap in `docs/roadmap.md`.
 - `multiple` and `accept` forwarded, `label`, `hint`, optional `error`.
 - Selected names listed below the control, with a clear action that resets the
   input. No drag-and-drop, no upload, no file reading.
-- Test: the label opens the native input, `multiple` and `accept` reach it, the
-  list shows the chosen names, clear empties the list, a disabled input cannot
-  be cleared into a fake selection.
+- Test: the label names the input, `multiple` and `accept` reach it, the
+  list shows the chosen names, clear empties the list and the input, and a
+  disabled control disables both the picker button and the native input.
 
 ### SegmentedControl
 
@@ -83,9 +83,10 @@ This batch adds those five and opens the next roadmap in `docs/roadmap.md`.
 - `$bindable open`, `placement` of `top`, `bottom`, `start` or `end`, and an
   optional `label` for the content region.
 - The trigger owns `aria-expanded` and `aria-controls`, the content is a
-  labelled region, Escape and an outside pointerdown close, and Escape returns
-  focus to the trigger. Positioning uses `getBoundingClientRect` and fixed CSS
-  custom properties, with a flip when the preferred side has no room.
+  non-modal `role="dialog"` with the trigger label as its accessible name,
+  Escape and an outside pointerdown close, and Escape returns focus to the
+  trigger. Positioning uses `getBoundingClientRect` and absolute CSS offsets,
+  with a flip when the preferred side has no room.
 - Non-modal: the content manages its own focus, and the component never traps
   it.
 - Test: the trigger opens and closes, Escape closes and restores focus, an
