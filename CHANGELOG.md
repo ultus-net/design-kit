@@ -4,6 +4,14 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+### Added
+
+- `Slider`: a native range input with a label, hint, bound value, min, max and step, plus optional value readout and formatter.
+- `NumberInput`: a number input with stepped buttons that clamp at each bound, and a clamp on a typed value.
+- `FileInput`: the native file picker behind a label button, the chosen file names, and a clear action. No upload.
+- `SegmentedControl`: a radiogroup of buttons with roving tabindex, arrow, Home and End keys, and an optional form value.
+- `Popover`: an anchored, non-modal dialog with flip on four sides, Escape to close and return focus, and outside-pointer dismissal.
+
 ### Fixed
 
 - A publish now ships the library: `prepack` runs the package build, so `npm pack` and `npm publish` include `dist/` instead of three metadata files. A `package-contents` gate pins the tarball, the export targets and the `svelte` peer range, and `docs/publishing.md` records the release procedure.

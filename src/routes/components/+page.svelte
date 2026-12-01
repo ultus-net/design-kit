@@ -18,11 +18,16 @@
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
   import EmptyStateDemo from '../_demos/EmptyStateDemo.svelte';
   import FieldDemo from '../_demos/FieldDemo.svelte';
+  import FileInputDemo from '../_demos/FileInputDemo.svelte';
   import MenuDemo from '../_demos/MenuDemo.svelte';
+  import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
   import PaginationDemo from '../_demos/PaginationDemo.svelte';
+  import PopoverDemo from '../_demos/PopoverDemo.svelte';
   import ProgressDemo from '../_demos/ProgressDemo.svelte';
   import RadioGroupDemo from '../_demos/RadioGroupDemo.svelte';
+  import SegmentedControlDemo from '../_demos/SegmentedControlDemo.svelte';
   import SkeletonDemo from '../_demos/SkeletonDemo.svelte';
+  import SliderDemo from '../_demos/SliderDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
   import TableDemo from '../_demos/TableDemo.svelte';
   import TabsDemo from '../_demos/TabsDemo.svelte';
@@ -42,7 +47,7 @@
 
 <PageHeader
   title="Components"
-  lede="Twenty-nine Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Thirty-four Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -122,6 +127,30 @@
   <h2>Textarea</h2>
   <p class="note">A native textarea with typed rows, label, hint and error wiring.</p>
   <TextareaDemo />
+</section>
+
+<section class="block">
+  <h2>Slider</h2>
+  <p class="note">A native range input with a bound value, min, max, step, an optional readout and a formatter.</p>
+  <SliderDemo />
+</section>
+
+<section class="block">
+  <h2>NumberInput</h2>
+  <p class="note">A number input with stepped buttons that clamp at the bounds, plus a clamp on a typed value.</p>
+  <NumberInputDemo />
+</section>
+
+<section class="block">
+  <h2>FileInput</h2>
+  <p class="note">The native file picker behind a label button, the chosen names, and a clear action. No upload.</p>
+  <FileInputDemo />
+</section>
+
+<section class="block">
+  <h2>SegmentedControl</h2>
+  <p class="note">A radiogroup of buttons with roving tabindex, arrow, Home and End keys, and an optional form value.</p>
+  <SegmentedControlDemo />
 </section>
 
 <section class="block">
@@ -239,6 +268,12 @@
   <h2>Menu</h2>
   <p class="note">A trigger button with a <code>role="menu"</code> popup, arrow and Home/End navigation, Enter or click to select, and Escape or Tab to close with focus back on the trigger.</p>
   <MenuDemo />
+</section>
+
+<section class="block">
+  <h2>Popover</h2>
+  <p class="note">An anchored, non-modal dialog with flip on four sides, Escape to close and return focus, and outside-pointer dismissal.</p>
+  <PopoverDemo />
 </section>
 
 <section class="block">

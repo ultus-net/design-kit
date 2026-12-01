@@ -41,8 +41,9 @@ This batch adds those five and opens the next roadmap in `docs/roadmap.md`.
   `showValue` readout and `formatValue`.
 - Track and thumb styled for WebKit and Firefox from tokens; focus ring matches
   the other form controls.
-- Test: ArrowRight moves by one step, Home and End reach the bounds, the label
-  names the control, the readout tracks the value, disabled blocks the change.
+- Test: label association, the min/max/step attributes, the readout tracking the
+  value, a formatter, and disabled forwarding. Arrow, Home and End behaviour is
+  native and is checked in the browser pass.
 
 ### NumberInput
 
