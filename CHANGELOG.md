@@ -4,6 +4,8 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-01
+
 ### Added
 
 - `Slider`: a native range input with a label, hint, bound value, min, max and step, plus optional value readout and formatter.
