@@ -42,9 +42,10 @@
   let group = $state<HTMLDivElement>();
 
   const enabled = $derived(options.filter((option) => !option.disabled));
-  // A value that matches no option must not leave the group with no tab stop.
+  // A value that matches no enabled option must not leave the group with no
+  // tab stop, and a disabled option must never take the roving tab stop.
   const tabbable = $derived(
-    options.some((option) => option.value === value) ? value : (enabled[0]?.value ?? '')
+    enabled.some((option) => option.value === value) ? value : (enabled[0]?.value ?? '')
   );
 
   function select(next: string, event?: Event) {

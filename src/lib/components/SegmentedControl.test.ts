@@ -77,8 +77,7 @@ describe('SegmentedControl', () => {
     expect(hidden?.value).toBe('roomy');
   });
 
-  it('skips a disabled option when moving', async () => {
-    const withDisabled = [
+  it('skips a disabled option when moving', async () => {    const withDisabled = [
       { value: 'compact', label: 'Compact' },
       { value: 'default', label: 'Default', disabled: true },
       { value: 'roomy', label: 'Roomy' }
@@ -94,6 +93,24 @@ describe('SegmentedControl', () => {
 
     expect(screen.getByRole('radio', { name: 'Roomy' }).getAttribute('aria-checked')).toBe('true');
     expect(screen.getByRole('radio', { name: 'Default' })).toHaveProperty('disabled', true);
+  });
+
+  it('never gives the roving tab stop to a disabled selected value', () => {
+    const withDisabled = [
+      { value: 'compact', label: 'Compact' },
+      { value: 'default', label: 'Default', disabled: true },
+      { value: 'roomy', label: 'Roomy' }
+    ];
+
+    render(SegmentedControl, {
+      props: { label: 'Density', options: withDisabled, value: 'default' }
+    });
+
+    const disabled = screen.getByRole('radio', { name: 'Default' });
+    const firstEnabled = screen.getByRole('radio', { name: 'Compact' });
+
+    expect(disabled.getAttribute('tabindex')).toBe('-1');
+    expect(firstEnabled.getAttribute('tabindex')).toBe('0');
   });
 
   it('selects on click and reports the change', async () => {
