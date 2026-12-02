@@ -10,34 +10,26 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | Version | Scope |
 | --- | --- |
 | 0.7.0 | 29 components: form controls, chrome and advanced pieces, plus the contrast and count gates. |
+| 0.8.0 | 34 components: `Slider`, `NumberInput`, `FileInput`, `SegmentedControl` and `Popover`. |
 
 ## In flight
 
-### 0.8.0: forms and inputs
+### 0.9.0: overlays and foundations
 
-Design: `docs/design/2026-12-01-forms-and-inputs-batch.md`.
+Design: `docs/design/2026-12-02-overlays-batch.md`.
 
-- `Slider`: native range input with label, hint, step and value readout.
-- `NumberInput`: number input with stepped buttons that clamp at the bounds.
-- `FileInput`: native file picker behind a label button, selected names, clear.
-- `SegmentedControl`: radiogroup of buttons with roving tabindex and form value.
-- `Popover`: anchored, non-modal overlay primitive with flip and Escape return.
+- `ContextMenu`: pointer and keyboard context menu over a region snippet.
+- `HoverCard`: delayed hover and focus card, non-interactive, with flip.
+- `ScrollArea`: named scroll region with a token-styled scrollbar.
+- `Separator`: horizontal and vertical rule with the correct ARIA role.
+
+`Popover`'s flip logic moves to `placement.ts` in this batch, so `Popover` and
+`HoverCard` share one anchored-position contract.
 
 ## Next
 
 Order is a proposal, not a commitment. Each batch starts with its own design
 doc and may reorder if a consumer needs one piece earlier.
-
-### Overlays and foundations
-
-- `ContextMenu`: `Menu` geometry triggered by `contextmenu`, with the same
-  keyboard contract.
-- `HoverCard`: focus and hover card built on `Popover`, never interactive.
-- `ScrollArea`: token-styled scroll container with a visible keyboard focus ring.
-- `Separator`: horizontal and vertical rule with the correct ARIA role.
-
-`Popover` from 0.8.0 is the dependency for `HoverCard` and later anchored
-surfaces, which is why it lands first.
 
 ### Data display
 

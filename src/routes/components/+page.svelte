@@ -14,18 +14,22 @@
   import CheckboxDemo from '../_demos/CheckboxDemo.svelte';
   import ComboboxDemo from '../_demos/ComboboxDemo.svelte';
   import CommandPaletteDemo from '../_demos/CommandPaletteDemo.svelte';
+  import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
   import EmptyStateDemo from '../_demos/EmptyStateDemo.svelte';
   import FieldDemo from '../_demos/FieldDemo.svelte';
   import FileInputDemo from '../_demos/FileInputDemo.svelte';
+  import HoverCardDemo from '../_demos/HoverCardDemo.svelte';
   import MenuDemo from '../_demos/MenuDemo.svelte';
   import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
   import PaginationDemo from '../_demos/PaginationDemo.svelte';
   import PopoverDemo from '../_demos/PopoverDemo.svelte';
   import ProgressDemo from '../_demos/ProgressDemo.svelte';
   import RadioGroupDemo from '../_demos/RadioGroupDemo.svelte';
+  import ScrollAreaDemo from '../_demos/ScrollAreaDemo.svelte';
   import SegmentedControlDemo from '../_demos/SegmentedControlDemo.svelte';
+  import SeparatorDemo from '../_demos/SeparatorDemo.svelte';
   import SkeletonDemo from '../_demos/SkeletonDemo.svelte';
   import SliderDemo from '../_demos/SliderDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
@@ -47,7 +51,7 @@
 
 <PageHeader
   title="Components"
-  lede="Thirty-four Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Thirty-eight Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -223,6 +227,18 @@
 </section>
 
 <section class="block">
+  <h2>ScrollArea</h2>
+  <p class="note">A named <code>role="region"</code> with a keyboard tab stop, an optional max height, and token-styled scrollbars in both engines.</p>
+  <ScrollAreaDemo />
+</section>
+
+<section class="block">
+  <h2>Separator</h2>
+  <p class="note">A horizontal or vertical rule that keeps its separator role by default, or hides from assistive technology in decorative mode.</p>
+  <SeparatorDemo />
+</section>
+
+<section class="block">
   <h2>Field</h2>
   <p class="note">Label, hint and error wired through aria-describedby and aria-invalid.</p>
   <FieldDemo />
@@ -265,9 +281,21 @@
 </section>
 
 <section class="block">
+  <h2>HoverCard</h2>
+  <p class="note">A delayed hover and focus card with non-interactive content, a <code>role="tooltip"</code> name, flip on four sides, and Escape to close at once.</p>
+  <HoverCardDemo />
+</section>
+
+<section class="block">
   <h2>Menu</h2>
   <p class="note">A trigger button with a <code>role="menu"</code> popup, arrow and Home/End navigation, Enter or click to select, and Escape or Tab to close with focus back on the trigger.</p>
   <MenuDemo />
+</section>
+
+<section class="block">
+  <h2>ContextMenu</h2>
+  <p class="note">A region that opens a <code>role="menu"</code> on right-click or Shift+F10, clamps to the viewport, and moves with the arrow, Home and End keys.</p>
+  <ContextMenuDemo />
 </section>
 
 <section class="block">

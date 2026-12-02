@@ -1,7 +1,6 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
-
-  type Placement = 'top' | 'bottom' | 'start' | 'end';
+  import { resolvePlacement, type Placement } from './placement';
 
   interface Props {
     label: string;
@@ -43,20 +42,10 @@
     const rect = content?.getBoundingClientRect();
     if (!rect) return;
 
-    const viewportHeight = window.innerHeight;
-    const viewportWidth = window.innerWidth;
-
-    if (placement === 'bottom' && rect.bottom > viewportHeight) {
-      resolved = 'top';
-    } else if (placement === 'top' && rect.top < 0) {
-      resolved = 'bottom';
-    } else if (placement === 'end' && rect.right > viewportWidth) {
-      resolved = 'start';
-    } else if (placement === 'start' && rect.left < 0) {
-      resolved = 'end';
-    } else {
-      resolved = placement;
-    }
+    resolved = resolvePlacement(placement, rect, {
+      width: window.innerWidth,
+      height: window.innerHeight
+    });
   }
 
   function handleWindowPointerDown(event: PointerEvent) {

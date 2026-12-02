@@ -4,6 +4,19 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
+### Added
+
+- `ContextMenu`: a region that opens a `role="menu"` on right-click or Shift+F10, clamps to the viewport, moves with the arrow, Home and End keys, selects with Enter, and returns focus on Escape.
+- `HoverCard`: a delayed hover and focus card with non-interactive `role="tooltip"` content, flip on four sides, and Escape to close at once.
+- `ScrollArea`: a named `role="region"` with a keyboard tab stop, an optional max height, and token-styled scrollbars in both engines.
+- `Separator`: a horizontal or vertical rule that keeps its separator role by default, or hides from assistive technology in decorative mode.
+
+### Changed
+
+- The `Popover` flip rule moved to `placement.ts` as `resolvePlacement`, so `Popover` and `HoverCard` share one anchored-position contract. `Popover`'s behaviour is unchanged.
+
 ## [0.8.0] - 2026-12-01
 
 ### Added
