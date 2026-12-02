@@ -102,10 +102,13 @@ describe('ContextMenu', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('does not open when every item is disabled', async () => {
+  it('opens with only disabled items, all marked disabled', async () => {
     render(ContextMenu, {
       props: {
-        items: [{ id: 'archive', label: 'Archive', disabled: true }],
+        items: [
+          { id: 'archive', label: 'Archive', disabled: true },
+          { id: 'delete', label: 'Delete', disabled: true }
+        ],
         children: region
       }
     });
@@ -115,6 +118,11 @@ describe('ContextMenu', () => {
     await tick();
 
     expect(screen.getByRole('menu')).toBeTruthy();
-    expect(screen.queryByRole('menuitem', { name: 'Archive' })).toHaveProperty('disabled', true);
+    expect((screen.getByRole('menuitem', { name: 'Archive' }) as HTMLButtonElement).disabled).toBe(
+      true
+    );
+    expect((screen.getByRole('menuitem', { name: 'Delete' }) as HTMLButtonElement).disabled).toBe(
+      true
+    );
   });
 });
