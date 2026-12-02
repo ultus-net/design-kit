@@ -4,6 +4,16 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.10.0] - 2026-12-03
+
+### Added
+
+- `Tag`: a neutral label chip with an optional dismiss button named `Remove {label}` that calls a caller callback.
+- `Timeline`: an ordered list of events with a decorative marker, a title, an optional `time` stamp and an optional body.
+- `DescriptionList`: grouped `dt` and `dd` pairs in a `dl` with stacked and inline layouts.
+- `Meter`: a `role="meter"` bar with ARIA values and a fill that follows the HTML gauge rule for the low, high and optimum thresholds, coloured with the success, warning and danger tokens.
+- `Kbd`: a key cap on the mono face with a sunken fill and a small radius, not focusable.
+
 ## [0.9.0] - 2026-12-03
 
 ### Added

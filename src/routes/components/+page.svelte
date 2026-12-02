@@ -15,13 +15,16 @@
   import ComboboxDemo from '../_demos/ComboboxDemo.svelte';
   import CommandPaletteDemo from '../_demos/CommandPaletteDemo.svelte';
   import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
+  import DescriptionListDemo from '../_demos/DescriptionListDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
   import EmptyStateDemo from '../_demos/EmptyStateDemo.svelte';
   import FieldDemo from '../_demos/FieldDemo.svelte';
   import FileInputDemo from '../_demos/FileInputDemo.svelte';
   import HoverCardDemo from '../_demos/HoverCardDemo.svelte';
+  import KbdDemo from '../_demos/KbdDemo.svelte';
   import MenuDemo from '../_demos/MenuDemo.svelte';
+  import MeterDemo from '../_demos/MeterDemo.svelte';
   import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
   import PaginationDemo from '../_demos/PaginationDemo.svelte';
   import PopoverDemo from '../_demos/PopoverDemo.svelte';
@@ -35,7 +38,9 @@
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
   import TableDemo from '../_demos/TableDemo.svelte';
   import TabsDemo from '../_demos/TabsDemo.svelte';
+  import TagDemo from '../_demos/TagDemo.svelte';
   import TextareaDemo from '../_demos/TextareaDemo.svelte';
+  import TimelineDemo from '../_demos/TimelineDemo.svelte';
   import ToastDemo from '../_demos/ToastDemo.svelte';
   import TooltipDemo from '../_demos/TooltipDemo.svelte';
 
@@ -51,7 +56,7 @@
 
 <PageHeader
   title="Components"
-  lede="Thirty-eight Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Forty-three Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -320,6 +325,36 @@
   <h2>Progress</h2>
   <p class="note">A <code>role="progressbar"</code> bar with ARIA values, a custom max and an indeterminate state that omits <code>aria-valuenow</code>, <code>aria-valuemin</code> and <code>aria-valuemax</code>.</p>
   <ProgressDemo />
+</section>
+
+<section class="block">
+  <h2>Tag</h2>
+  <p class="note">A neutral chip with a label and an optional dismiss button named <code>{'Remove {label}'}</code>. Dismissing a tag calls the caller's callback.</p>
+  <TagDemo />
+</section>
+
+<section class="block">
+  <h2>Timeline</h2>
+  <p class="note">An ordered list of events with a decorative marker, a title, an optional <code>time</code> stamp and an optional body.</p>
+  <TimelineDemo />
+</section>
+
+<section class="block">
+  <h2>DescriptionList</h2>
+  <p class="note">Grouped <code>dt</code> and <code>dd</code> pairs in a <code>dl</code>, with a stacked or inline layout.</p>
+  <DescriptionListDemo />
+</section>
+
+<section class="block">
+  <h2>Meter</h2>
+  <p class="note">A <code>role="meter"</code> bar whose fill follows the HTML gauge rule for low, high and optimum thresholds, using the success, warning and danger tokens.</p>
+  <MeterDemo />
+</section>
+
+<section class="block">
+  <h2>Kbd</h2>
+  <p class="note">A key cap on the mono face with a sunken fill and a small radius. It is not focusable.</p>
+  <KbdDemo />
 </section>
 
 <section class="block">
