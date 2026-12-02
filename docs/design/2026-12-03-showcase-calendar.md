@@ -56,6 +56,8 @@ builds on it.
 - Exactly one day button has `tabindex="0"`; the rest are `-1`.
 - Days from the adjacent months render muted and stay selectable. Selecting one
   moves the view to that month.
+- The grid always renders six weeks, forty-two cells, so paging months does not
+  change its height.
 
 ### Semantics
 
