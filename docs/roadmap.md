@@ -11,33 +11,24 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | --- | --- |
 | 0.7.0 | 29 components: form controls, chrome and advanced pieces, plus the contrast and count gates. |
 | 0.8.0 | 34 components: `Slider`, `NumberInput`, `FileInput`, `SegmentedControl` and `Popover`. |
+| 0.9.0 | 38 components: `ContextMenu`, `HoverCard`, `ScrollArea` and `Separator`, plus the shared `resolvePlacement` helper. |
 
 ## In flight
 
-### 0.9.0: overlays and foundations
+### 0.10.0: data display
 
-Design: `docs/design/2026-12-02-overlays-batch.md`.
-
-- `ContextMenu`: pointer and keyboard context menu over a region snippet.
-- `HoverCard`: delayed hover and focus card, non-interactive, with flip.
-- `ScrollArea`: named scroll region with a token-styled scrollbar.
-- `Separator`: horizontal and vertical rule with the correct ARIA role.
-
-`Popover`'s flip logic moves to `placement.ts` in this batch, so `Popover` and
-`HoverCard` share one anchored-position contract.
-
-## Next
-
-Order is a proposal, not a commitment. Each batch starts with its own design
-doc and may reorder if a consumer needs one piece earlier.
-
-### Data display
+Design: `docs/design/2026-12-03-data-display-batch.md`.
 
 - `Tag`: removable label chip with an optional dismiss button.
 - `Timeline`: ordered events with a marker, title, time and body.
 - `DescriptionList`: key and value pairs for record summaries.
 - `Meter`: `role="meter"` bar with low, high and optimum thresholds.
 - `Kbd`: keyboard key cap that reads from the same type scale as body text.
+
+## Next
+
+Order is a proposal, not a commitment. Each batch starts with its own design
+doc and may reorder if a consumer needs one piece earlier.
 
 ### Showcase
 
