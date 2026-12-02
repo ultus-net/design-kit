@@ -11,6 +11,7 @@
   import AccordionDemo from '../_demos/AccordionDemo.svelte';
   import AvatarDemo from '../_demos/AvatarDemo.svelte';
   import BreadcrumbsDemo from '../_demos/BreadcrumbsDemo.svelte';
+  import CalendarDemo from '../_demos/CalendarDemo.svelte';
   import CheckboxDemo from '../_demos/CheckboxDemo.svelte';
   import ComboboxDemo from '../_demos/ComboboxDemo.svelte';
   import CommandPaletteDemo from '../_demos/CommandPaletteDemo.svelte';
@@ -56,7 +57,7 @@
 
 <PageHeader
   title="Components"
-  lede="Forty-three Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Forty-four Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -355,6 +356,12 @@
   <h2>Kbd</h2>
   <p class="note">A key cap on the mono face with a sunken fill and a small radius. It is not focusable.</p>
   <KbdDemo />
+</section>
+
+<section class="block">
+  <h2>Calendar</h2>
+  <p class="note">A six-week month grid with roving focus, arrow and page keys, Home and End, a live month heading and one selectable day. Dates are plain <code>YYYY-MM-DD</code> strings and the component adds no date library.</p>
+  <CalendarDemo />
 </section>
 
 <section class="block">
