@@ -64,6 +64,30 @@ describe('Meter', () => {
     expect(stateOf(bad.container)).toBe('bad');
   });
 
+  it('treats the band edges as inside the middle band', () => {
+    const onLow = render(Meter, {
+      props: { label: 'On low', value: 20, low: 20, high: 60, optimum: 0 }
+    });
+    expect(stateOf(onLow.container)).toBe('mid');
+
+    const onHigh = render(Meter, {
+      props: { label: 'On high', value: 60, low: 20, high: 60, optimum: 0 }
+    });
+    expect(stateOf(onHigh.container)).toBe('mid');
+  });
+
+  it('marks a value equal to the optimum as good at both ends', () => {
+    const atLow = render(Meter, {
+      props: { label: 'At low optimum', value: 0, low: 20, high: 60, optimum: 0 }
+    });
+    expect(stateOf(atLow.container)).toBe('good');
+
+    const atHigh = render(Meter, {
+      props: { label: 'At high optimum', value: 100, low: 20, high: 60, optimum: 100 }
+    });
+    expect(stateOf(atHigh.container)).toBe('good');
+  });
+
   it('treats the whole low-to-high band as good for a middle optimum', () => {
     const good = render(Meter, {
       props: { label: 'Temperature', value: 40, low: 20, high: 60, optimum: 40 }

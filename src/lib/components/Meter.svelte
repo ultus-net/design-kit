@@ -37,8 +37,7 @@
   const clamped = $derived(clampNumber(value, min, safeMax));
   const percent = $derived(((clamped - min) / (safeMax - min)) * 100);
 
-  // The HTML gauge rule: the value is good when it and the optimum sit in the
-  // same band, bad when it leaves the low/high band, and mid otherwise.
+  // HTML gauge rule (meter element): value and optimum must share a band.
   const state = $derived.by(() => {
     if (clamped < safeLow && optimumValue < safeLow) return 'good';
     if (clamped > safeHigh && optimumValue > safeHigh) return 'good';

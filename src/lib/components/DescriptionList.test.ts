@@ -27,6 +27,18 @@ describe('DescriptionList', () => {
     expect(firstRow?.querySelector('dd')?.textContent).toBe('10428');
   });
 
+  it('wraps each pair in its own row holding one term and one description', () => {
+    const { container } = render(DescriptionList, { props: { items } });
+
+    const rows = container.querySelectorAll('dl > div');
+
+    expect(rows).toHaveLength(3);
+    for (const row of Array.from(rows)) {
+      expect(row.querySelectorAll('dt')).toHaveLength(1);
+      expect(row.querySelectorAll('dd')).toHaveLength(1);
+    }
+  });
+
   it('defaults to the stacked layout', () => {
     const { container } = render(DescriptionList, { props: { items } });
 
