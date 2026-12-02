@@ -3,16 +3,9 @@
 </script>
 
 <div class="demo-stack">
-  <Meter label="Battery" value={82} low={20} high={60} optimum={100} valueText="82 percent" />
-  <Meter
-    label="Temperature"
-    value={40}
-    low={20}
-    high={60}
-    optimum={40}
-    valueText="40 degrees"
-  />
-  <Meter label="Latency" value={84} low={20} high={60} optimum={0} valueText="84 milliseconds" />
+  <Meter label="System disk" value={18} low={20} high={80} optimum={0} valueText="18 percent used" />
+  <Meter label="Data disk" value={52} low={20} high={80} optimum={0} valueText="52 percent used" />
+  <Meter label="Scratch disk" value={93} low={20} high={80} optimum={0} valueText="93 percent used" />
 </div>
 
 <style>
