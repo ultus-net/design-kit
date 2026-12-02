@@ -26,9 +26,18 @@ describe('Calendar', () => {
     expect(screen.getByText('December 2026')).toBeTruthy();
   });
 
+  it('follows a value set by the parent after mount', async () => {
+    const { container, rerender } = renderCalendar();
+
+    await rerender({ value: '2027-02-10' });
+    await tick();
+
+    expect(screen.getByText('February 2027')).toBeTruthy();
+    expect(tabStop(container)?.getAttribute('data-iso')).toBe('2027-02-10');
+  });
+
   it('names the weekday column headers', () => {
     const { container } = renderCalendar();
-
     const headers = container.querySelectorAll('th[scope="col"]');
 
     expect(headers).toHaveLength(7);

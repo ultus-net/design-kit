@@ -360,7 +360,7 @@
 
 <section class="block">
   <h2>Calendar</h2>
-  <p class="note">A six-week month grid with roving focus, arrow and page keys, Home and End, a live month heading and one selectable day. Dates are plain <code>YYYY-MM-DD</code> strings and the component adds no date library.</p>
+  <p class="note">A six-week month grid with roving focus, arrow and page keys, Home and End, a live month heading and one selectable day. Enter or Space selects the focused day. Dates are plain <code>YYYY-MM-DD</code> strings and the component adds no date library.</p>
   <CalendarDemo />
 </section>
 

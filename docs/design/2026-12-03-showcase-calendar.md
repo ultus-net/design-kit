@@ -53,6 +53,8 @@ builds on it.
 - Enter and Space select the focused day through the native button click: set
   `value` and call `onSelect`.
 - Clicking a day selects it and moves focus there.
+- When a parent changes `value` after mount, the view moves to that month
+  without moving DOM focus, so controlled usage stays in sync.
 - Exactly one day button has `tabindex="0"`; the rest are `-1`.
 - Days from the adjacent months render muted and stay selectable. Selecting one
   moves the view to that month.

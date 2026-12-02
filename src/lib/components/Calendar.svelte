@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import {
     addDays,
     addMonthsClamped,
@@ -29,6 +29,22 @@
   })();
 
   let focused = $state<CivilDate>(parseIsoDate(value) ?? today);
+
+  // A controlled parent can set value after mount. Follow it without moving DOM
+  // focus, and leave the view alone while the user navigates unselected days.
+  $effect(() => {
+    const parsed = parseIsoDate(value);
+    if (!parsed) return;
+    const current = untrack(() => focused);
+    if (
+      parsed.year === current.year &&
+      parsed.month === current.month &&
+      parsed.day === current.day
+    ) {
+      return;
+    }
+    focused = parsed;
+  });
 
   const focusedIso = $derived(toIsoDate(focused.year, focused.month, focused.day));
   const heading = $derived(monthLabel(focused.year, focused.month));

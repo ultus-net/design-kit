@@ -14,7 +14,7 @@
   <p class="readout">Selected: <strong>{selected}</strong></p>
   <p class="note">
     Arrow keys move by day or week. Home and End move to the week edges. PageUp and PageDown change
-    the month. Enter selects the focused day.
+    the month. Enter or Space selects the focused day.
   </p>
 </div>
 

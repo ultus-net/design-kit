@@ -67,6 +67,7 @@ describe('calendar-model', () => {
     expect(mondayGrid).toHaveLength(42);
     expect(mondayGrid[0]).toMatchObject({ iso: '2026-11-30', inMonth: false });
     expect(mondayGrid[1]).toMatchObject({ iso: '2026-12-01', inMonth: true });
+    expect(mondayGrid[41]).toMatchObject({ iso: '2027-01-10', inMonth: false });
     expect(mondayGrid.filter((day) => day.inMonth)).toHaveLength(31);
 
     const sundayGrid = buildMonthGrid(2026, 12, 0);
