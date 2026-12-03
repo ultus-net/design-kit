@@ -110,4 +110,37 @@ describe('Calendar', () => {
 
     expect(headers[0].querySelector('abbr')?.getAttribute('title')).toBe('Sunday');
   });
+
+  it('disables days outside the min and max bounds', () => {
+    const { container } = renderCalendar({ min: '2026-12-10', max: '2026-12-20' });
+
+    const day = (iso: string) =>
+      container.querySelector<HTMLButtonElement>(`.fw-calendar__day[data-iso="${iso}"]`);
+
+    expect(day('2026-12-09')?.disabled).toBe(true);
+    expect(day('2026-12-10')?.disabled).toBe(false);
+    expect(day('2026-12-20')?.disabled).toBe(false);
+    expect(day('2026-12-21')?.disabled).toBe(true);
+  });
+
+  it('clamps keyboard movement to the bounds', async () => {
+    const { container } = renderCalendar({ value: '2026-12-10', min: '2026-12-10' });
+    const grid = screen.getByRole('grid', { name: 'Delivery date' });
+
+    await fireEvent.keyDown(grid, { key: 'ArrowLeft' });
+    await tick();
+
+    expect(tabStop(container)?.getAttribute('data-iso')).toBe('2026-12-10');
+    expect(screen.getByText('December 2026')).toBeTruthy();
+  });
+
+  it('disables the month buttons at the bounds', () => {
+    renderCalendar({ value: '2026-12-15', min: '2026-12-01', max: '2026-12-31' });
+
+    const previous = screen.getByRole('button', { name: 'Previous month' }) as HTMLButtonElement;
+    const next = screen.getByRole('button', { name: 'Next month' }) as HTMLButtonElement;
+
+    expect(previous.disabled).toBe(true);
+    expect(next.disabled).toBe(true);
+  });
 });

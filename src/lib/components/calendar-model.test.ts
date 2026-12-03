@@ -3,6 +3,8 @@ import {
   addDays,
   addMonthsClamped,
   buildMonthGrid,
+  clampIsoDate,
+  compareIsoDates,
   dayLabel,
   daysInMonth,
   isLeapYear,
@@ -40,6 +42,17 @@ describe('calendar-model', () => {
   it('formats zero-padded ISO dates', () => {
     expect(toIsoDate(2026, 1, 5)).toBe('2026-01-05');
     expect(toIsoDate(999, 12, 31)).toBe('0999-12-31');
+  });
+
+  it('compares and clamps ISO dates', () => {
+    expect(compareIsoDates('2026-12-03', '2026-12-03')).toBe(0);
+    expect(compareIsoDates('2026-12-02', '2026-12-03')).toBe(-1);
+    expect(compareIsoDates('2027-01-01', '2026-12-31')).toBe(1);
+
+    expect(clampIsoDate('2026-12-15', '2026-12-10', '2026-12-20')).toBe('2026-12-15');
+    expect(clampIsoDate('2026-12-05', '2026-12-10', '2026-12-20')).toBe('2026-12-10');
+    expect(clampIsoDate('2026-12-25', '2026-12-10', '2026-12-20')).toBe('2026-12-20');
+    expect(clampIsoDate('2026-12-15')).toBe('2026-12-15');
   });
 
   it('resolves weekdays with Sunday as zero', () => {

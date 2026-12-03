@@ -4,7 +4,10 @@
     addDays,
     addMonthsClamped,
     buildMonthGrid,
+    clampIsoDate,
+    compareIsoDates,
     dayLabel,
+    daysInMonth,
     monthLabel,
     parseIsoDate,
     toIsoDate,
@@ -18,17 +21,43 @@
     label: string;
     value?: string;
     weekStartsOn?: 0 | 1;
+    min?: string;
+    max?: string;
     onSelect?: (iso: string) => void;
   }
 
-  let { label, value = $bindable(''), weekStartsOn = 1, onSelect }: Props = $props();
+  let { label, value = $bindable(''), weekStartsOn = 1, min, max, onSelect }: Props = $props();
 
   const today: CivilDate = (() => {
     const now = new Date();
     return { year: now.getFullYear(), month: now.getMonth() + 1, day: now.getDate() };
   })();
 
-  let focused = $state<CivilDate>(parseIsoDate(value) ?? today);
+  function normaliseIso(candidate?: string): string | undefined {
+    const parsed = candidate ? parseIsoDate(candidate) : null;
+    return parsed ? toIsoDate(parsed.year, parsed.month, parsed.day) : undefined;
+  }
+
+  const minIso = $derived(normaliseIso(min));
+  const maxIso = $derived(normaliseIso(max));
+
+  function isoOf(date: CivilDate): string {
+    return toIsoDate(date.year, date.month, date.day);
+  }
+
+  function inRange(date: CivilDate): boolean {
+    const iso = isoOf(date);
+    if (minIso && compareIsoDates(iso, minIso) < 0) return false;
+    if (maxIso && compareIsoDates(iso, maxIso) > 0) return false;
+    return true;
+  }
+
+  function clampDate(date: CivilDate): CivilDate {
+    const clamped = clampIsoDate(isoOf(date), minIso, maxIso);
+    return parseIsoDate(clamped) ?? date;
+  }
+
+  let focused = $state<CivilDate>(clampDate(parseIsoDate(value) ?? today));
 
   // A controlled parent can set value after mount. Follow it without moving DOM
   // focus, and leave the view alone while the user navigates unselected days.
@@ -43,13 +72,19 @@
     ) {
       return;
     }
-    focused = parsed;
+    focused = clampDate(parsed);
   });
 
   const focusedIso = $derived(toIsoDate(focused.year, focused.month, focused.day));
   const heading = $derived(monthLabel(focused.year, focused.month));
   const headers = $derived(weekdayHeaders(weekStartsOn));
   const todayIso = toIsoDate(today.year, today.month, today.day);
+  const monthStartIso = $derived(toIsoDate(focused.year, focused.month, 1));
+  const monthEndIso = $derived(
+    toIsoDate(focused.year, focused.month, daysInMonth(focused.year, focused.month))
+  );
+  const prevDisabled = $derived(minIso ? compareIsoDates(monthStartIso, minIso) <= 0 : false);
+  const nextDisabled = $derived(maxIso ? compareIsoDates(monthEndIso, maxIso) >= 0 : false);
   const weeks = $derived.by(() => {
     const cells = buildMonthGrid(focused.year, focused.month, weekStartsOn);
     const rows: CalendarDay[][] = [];
@@ -60,9 +95,10 @@
   let grid: HTMLTableElement;
 
   async function moveTo(next: CivilDate) {
-    focused = next;
+    const target = clampDate(next);
+    focused = target;
     await tick();
-    const iso = toIsoDate(next.year, next.month, next.day);
+    const iso = isoOf(target);
     grid?.querySelector<HTMLButtonElement>(`[data-iso="${iso}"]`)?.focus();
   }
 
@@ -125,6 +161,7 @@
       type="button"
       class="fw-calendar__nav"
       aria-label="Previous month"
+      disabled={prevDisabled}
       onclick={() => shiftMonth(-1)}
     >
       <span aria-hidden="true">‹</span>
@@ -134,6 +171,7 @@
       type="button"
       class="fw-calendar__nav"
       aria-label="Next month"
+      disabled={nextDisabled}
       onclick={() => shiftMonth(1)}
     >
       <span aria-hidden="true">›</span>
@@ -166,10 +204,12 @@
                 class="fw-calendar__day"
                 class:fw-calendar__day--outside={!day.inMonth}
                 class:fw-calendar__day--today={day.iso === todayIso}
+                class:fw-calendar__day--disabled={!inRange(day)}
                 data-iso={day.iso}
                 aria-label={dayLabel(day)}
                 aria-current={day.iso === todayIso ? 'date' : undefined}
                 tabindex={day.iso === focusedIso ? 0 : -1}
+                disabled={!inRange(day)}
                 onclick={() => selectDay(day)}
               >
                 {day.day}
@@ -226,8 +266,13 @@
     cursor: pointer;
   }
 
-  .fw-calendar__nav:hover {
+  .fw-calendar__nav:hover:not(:disabled) {
     background: var(--fw-sunken);
+  }
+
+  .fw-calendar__nav:disabled {
+    color: var(--fw-text-muted);
+    cursor: default;
   }
 
   .fw-calendar__grid {
@@ -269,8 +314,13 @@
     cursor: pointer;
   }
 
-  .fw-calendar__day:hover {
+  .fw-calendar__day:hover:not(:disabled) {
     background: var(--fw-sunken);
+  }
+
+  .fw-calendar__day:disabled {
+    color: var(--fw-text-muted);
+    cursor: default;
   }
 
   .fw-calendar__day--outside {

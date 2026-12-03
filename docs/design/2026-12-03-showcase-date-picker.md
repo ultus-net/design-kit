@@ -50,8 +50,8 @@ pick is mostly composition plus a strict parse and focus contract.
 - The text input shows the current `value`, or an empty field.
 - Typing an ISO date that parses and falls inside `[min, max]` sets `value` and
   calls `onSelect`. An empty field clears `value`.
-- Typing a non-empty value that fails to parse, or falls outside the bounds,
-  shows an error and does not change `value`.
+- On blur or Enter, a non-empty value that fails to parse, or falls outside the
+  bounds, shows an error and does not change `value`.
 - A `Choose date` button opens the `Popover`. Selecting a day sets `value`,
   closes the popover and returns focus to the input.
 - Escape closes the popover and returns focus to the input. An outside pointer
