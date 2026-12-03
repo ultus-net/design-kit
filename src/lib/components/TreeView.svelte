@@ -52,6 +52,22 @@
     focusedId = next;
   });
 
+  // Capture whether the row about to disappear holds DOM focus, before the
+  // DOM update removes it.
+  let focusedRowWasRemoved = false;
+
+  $effect.pre(() => {
+    const ids = visibleIds;
+    const current = untrack(() => focusedId);
+    focusedRowWasRemoved =
+      !ids.includes(current) &&
+      untrack(
+        () =>
+          document.activeElement instanceof HTMLElement &&
+          document.activeElement.dataset.treeId === current
+      );
+  });
+
   // A toggle or a parent-driven expanded change can hide the focused node.
   // Fall back to the nearest visible ancestor, then the first visible row.
   $effect(() => {
@@ -59,15 +75,17 @@
     const current = untrack(() => focusedId);
     if (ids.length === 0 || ids.includes(current)) return;
 
+    let next = ids[0];
     let ancestor = parentById.get(current) ?? null;
     while (ancestor !== null) {
       if (ids.includes(ancestor)) {
-        focusedId = ancestor;
-        return;
+        next = ancestor;
+        break;
       }
       ancestor = parentById.get(ancestor) ?? null;
     }
-    focusedId = ids[0];
+    focusedId = next;
+    if (focusedRowWasRemoved) void moveFocus(next);
   });
 
   async function moveFocus(id: string) {

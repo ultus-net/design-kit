@@ -18,16 +18,16 @@
   let value = $state('calendar');
   let expanded = $state(['components', 'tokens']);
 
+  const labels = new Map<string, string>();
+  (function collect(nodes: TreeNode[]): void {
+    for (const node of nodes) {
+      labels.set(node.id, node.label);
+      if (node.children) collect(node.children);
+    }
+  })(items);
+
   function labelFor(id: string): string {
-    const findLabel = (nodes: TreeNode[], targetId: string): string | null => {
-      for (const node of nodes) {
-        if (node.id === targetId) return node.label;
-        const found = node.children ? findLabel(node.children, targetId) : null;
-        if (found !== null) return found;
-      }
-      return null;
-    };
-    return findLabel(items, id) ?? 'No selection';
+    return labels.get(id) ?? 'No selection';
   }
 </script>
 

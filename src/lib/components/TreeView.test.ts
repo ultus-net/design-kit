@@ -212,6 +212,23 @@ describe('TreeView', () => {
     expect(tabId(container)).toBe('datepicker');
   });
 
+  it('moves DOM focus to the visible ancestor when a parent-driven change hides the row', async () => {
+    const { container, rerender } = renderTree({ expanded: ['components'] });
+
+    await press(container, 'ArrowDown');
+    await tick();
+    expect(tabId(container)).toBe('calendar');
+    expect(document.activeElement).toBe(tabStop(container));
+
+    await rerender({ expanded: [] });
+    await tick();
+    await tick();
+
+    expect(screen.getAllByRole('treeitem')).toHaveLength(3);
+    expect(tabId(container)).toBe('components');
+    expect(document.activeElement).toBe(tabStop(container));
+  });
+
   it('returns the tab stop to the parent when collapsing the focused branch', async () => {
     const { container } = renderTree();
 
