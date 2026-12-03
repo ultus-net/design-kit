@@ -20,6 +20,21 @@
     </p>
     <a class="examples-card__link" href="/examples/operations">Open the Operations scene</a>
   </Card>
+  <Card title="Intake">
+    <p class="examples-card__body">
+      A receiving flow: a <code>Stepper</code> tracks the delivery, <code>NumberInput</code> counts
+      each line, and <code>AlertDialog</code> confirms the post before stock updates.
+    </p>
+    <a class="examples-card__link" href="/examples/intake">Open the Intake scene</a>
+  </Card>
+  <Card title="Settings">
+    <p class="examples-card__body">
+      A workspace settings page: <code>Tabs</code> separate general, notification and access
+      panels, with <code>Switch</code>, <code>RadioGroup</code>, a member <code>Table</code> and a
+      destructive confirmation.
+    </p>
+    <a class="examples-card__link" href="/examples/settings">Open the Settings scene</a>
+  </Card>
 </div>
 
 <style>
