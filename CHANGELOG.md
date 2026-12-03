@@ -4,6 +4,20 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-04
+
+### Added
+
+- Intake example at `/examples/intake`: a receiving flow with a `Stepper`, per-line `NumberInput` counts, `Stat` checks, a variance `Alert` and an `AlertDialog` that confirms the post and locks the count.
+- Settings example at `/examples/settings`: `Tabs` over general, notification and access panels, with `Switch`, `RadioGroup`, `Select`, a member `Table`, a local save `Toast`, reset, and a danger `AlertDialog` for deletion.
+- The examples gallery lists all three scenes: Operations, Intake and Settings.
+
+### Changed
+
+- Removed the fixed "All examples" link from the examples layout. Every scene's `Breadcrumbs` already links to the gallery, and the fixed link overlapped the Settings save bar at 1440 and 420.
+
+No component, runtime dependency, design token or colour pair was added. The component count stays 52. Both scenes are illustrative and are not exported from the package.
+
 ## [0.16.0] - 2026-12-04
 
 ### Added

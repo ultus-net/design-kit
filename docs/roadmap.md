@@ -19,6 +19,7 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.14.0 | 47 components: `DataGrid`, the fourth and last of the showcase set. |
 | 0.15.0 | Examples track: the gallery and the Operations dashboard under `src/routes/examples/`, no component change. |
 | 0.16.0 | 52 components: `Spinner`, `Link`, `VisuallyHidden`, `Stepper` and `AlertDialog`. |
+| 0.17.0 | Examples track: the Intake receiving flow and the Settings page under `src/routes/examples/`, no component change. |
 
 ## In flight
 
@@ -26,10 +27,10 @@ Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
-### 0.17.0: examples track, Intake and Settings
+### 0.18.0: components batch
 
-The second scene batch. Design pending; Intake and Settings reuse the same
-page contract and source audit as Operations, and use the 0.16.0 primitives.
+Design pending. The deferred primitives are `Toolbar`, `AspectRatio`, `CodeBlock`
+and `CopyButton`; confirm the set before the design doc.
 
 ## Rules for adding a batch
 
