@@ -53,13 +53,19 @@
     { href: '/typography', label: 'Typography' },
     { href: '/spacing', label: 'Spacing' },
     { href: '/components', label: 'Components' },
+    { href: '/examples', label: 'Examples' },
     { href: '/assets', label: 'Assets' },
     { href: '/guidelines', label: 'Guidelines' },
     { href: '/cheatsheet', label: 'Cheatsheet' }
   ];
+
+  // Scene paths render bare so a full-page example is not boxed inside the
+  // docs rail. The gallery at /examples keeps the rail.
+  const isScene = $derived(page.url.pathname.startsWith('/examples/'));
 </script>
 
-<div class="docs">
+<div class="docs" class:docs--scene={isScene}>
+  {#if !isScene}
   <aside class="docs__side">
     <a class="docs__home" href="/">Design Kit</a>
 
@@ -107,6 +113,7 @@
       {/each}
     </nav>
   </aside>
+  {/if}
 
   <div class="docs__content">
     {@render children()}
@@ -120,6 +127,14 @@
     min-height: 100vh;
     background: var(--fw-page);
     color: var(--fw-text);
+  }
+
+  .docs--scene {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .docs--scene .docs__content {
+    padding: 0;
   }
 
   .docs__side {

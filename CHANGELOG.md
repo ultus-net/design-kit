@@ -4,6 +4,12 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.15.0] - 2026-12-04
+
+### Added
+
+- Examples track: illustrative pages under `src/routes/examples/`, built only from public components and never exported from the package. The gallery links to the Operations dashboard, which composes `AppShell`, `Breadcrumbs`, `SegmentedControl`, `Stat`, `Card`, `Table`, `Badge`, `Meter`, `Progress`, `Timeline`, `Pagination` and `Button`. The root layout drops the docs rail on scene paths, and `examples.test.ts` audits imports and tokens. No new component, dependency or design token; the component count stays 47.
+
 ## [0.14.0] - 2026-12-04
 
 ### Added
