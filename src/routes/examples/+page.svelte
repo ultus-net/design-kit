@@ -1,0 +1,83 @@
+<script lang="ts">
+  import Card from '$lib/components/Card.svelte';
+</script>
+
+<header class="examples-head">
+  <p class="examples-head__eyebrow">Examples</p>
+  <h1 class="examples-head__title">Composed pages</h1>
+  <p class="examples-head__lede">
+    Illustrative scenes built from public components only. They show how the pieces fit together
+    and are not exported from the package.
+  </p>
+</header>
+
+<div class="examples-grid">
+  <Card title="Operations">
+    <p class="examples-card__body">
+      A fulfilment dashboard: live counts in <code>Stat</code>, a queue in <code>Table</code>, a
+      capacity <code>Meter</code> and a <code>Timeline</code> of recent events, all inside
+      <code>AppShell</code>.
+    </p>
+    <a class="examples-card__link" href="/examples/operations">Open the Operations scene</a>
+  </Card>
+</div>
+
+<style>
+  .examples-head {
+    display: grid;
+    gap: var(--fw-space-2);
+    max-width: 60ch;
+    margin-block-end: var(--fw-space-6);
+  }
+
+  .examples-head__eyebrow {
+    margin: 0;
+    color: var(--fw-text-muted);
+    font-family: var(--fw-font-body);
+    font-size: var(--fw-font-size-body-xxs);
+    font-weight: var(--fw-weight-semibold);
+    letter-spacing: var(--fw-tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .examples-head__title {
+    margin: 0;
+    font-family: var(--fw-font-display);
+    font-size: var(--fw-font-size-display-2);
+    line-height: var(--fw-line-height-display-2);
+  }
+
+  .examples-head__lede {
+    margin: 0;
+    color: var(--fw-text-muted);
+    font-family: var(--fw-font-body);
+    font-size: var(--fw-font-size-body-s);
+    line-height: var(--fw-line-height-body-s);
+  }
+
+  .examples-grid {
+    display: grid;
+    gap: var(--fw-space-4);
+    max-width: 48rem;
+  }
+
+  .examples-card__body {
+    margin: 0 0 var(--fw-space-3);
+    color: var(--fw-text);
+    font-family: var(--fw-font-body);
+    font-size: var(--fw-font-size-body-s);
+    line-height: var(--fw-line-height-body-s);
+  }
+
+  .examples-card__body code {
+    font-family: var(--fw-font-mono);
+    font-size: var(--fw-font-size-body-xxs);
+  }
+
+  .examples-card__link {
+    color: var(--fw-accent);
+    font-family: var(--fw-font-body);
+    font-size: var(--fw-font-size-body-xs);
+    font-weight: var(--fw-weight-semibold);
+  }
+</style>
