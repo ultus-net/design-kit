@@ -20,7 +20,16 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 
 ## In flight
 
-Nothing in flight. The next batch starts with its own design doc.
+### 0.15.0: examples track, Operations
+
+Design: `docs/design/2026-12-04-examples-track.md`.
+
+- Examples: illustrative pages under `src/routes/examples/`, built from public
+  components only and never exported from the package.
+- The gallery links to the Operations dashboard, the first scene.
+- The root layout drops the docs rail on scene paths.
+
+Second batch is Intake and Settings in 0.16.0. The component count stays 47.
 
 ## Next
 
