@@ -2,11 +2,28 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import DatePicker from './DatePicker.svelte';
+import { toIsoDate } from './calendar-model';
 
 function renderPicker(props: Record<string, unknown> = {}) {
   return render(DatePicker, {
     props: { label: 'Delivery date', value: '2026-12-03', ...props }
   });
+}
+
+async function openCalendar() {
+  await fireEvent.click(screen.getByRole('button', { name: 'Choose date' }));
+  return screen.getByRole('grid', { name: 'Delivery date calendar' });
+}
+
+function tabStopIso(): string | null {
+  return (
+    document.querySelector<HTMLButtonElement>('.fw-calendar__day[tabindex="0"]')?.dataset.iso ?? null
+  );
+}
+
+function todayIso(): string {
+  const now = new Date();
+  return toIsoDate(now.getFullYear(), now.getMonth() + 1, now.getDate());
 }
 
 describe('DatePicker', () => {
@@ -34,6 +51,14 @@ describe('DatePicker', () => {
     await fireEvent.input(input, { target: { value: '2026-12-05' } });
 
     expect(onSelect).toHaveBeenCalledWith('2026-12-05');
+
+    await openCalendar();
+    expect(tabStopIso()).toBe('2026-12-05');
+    expect(
+      document
+        .querySelector('.fw-calendar__day[data-iso="2026-12-05"]')
+        ?.parentElement?.getAttribute('aria-selected')
+    ).toBe('true');
   });
 
   it('rejects an unparseable entry on blur without changing the value', async () => {
@@ -46,6 +71,42 @@ describe('DatePicker', () => {
 
     expect(onSelect).not.toHaveBeenCalled();
     expect(screen.getByText('Enter a date as YYYY-MM-DD.')).toBeTruthy();
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+
+    await openCalendar();
+    expect(tabStopIso()).toBe('2026-12-03');
+  });
+
+  it('shows the same error on Enter and keeps the value', async () => {
+    const onSelect = vi.fn();
+    renderPicker({ onSelect });
+
+    const input = screen.getByLabelText('Delivery date');
+    await fireEvent.input(input, { target: { value: '2026-13-01' } });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+
+    expect(onSelect).not.toHaveBeenCalled();
+    expect(screen.getByText('Enter a date as YYYY-MM-DD.')).toBeTruthy();
+
+    await openCalendar();
+    expect(tabStopIso()).toBe('2026-12-03');
+  });
+
+  it('clears the value when the field is emptied', async () => {
+    const onSelect = vi.fn();
+    renderPicker({ onSelect });
+
+    const input = screen.getByLabelText('Delivery date');
+    await fireEvent.input(input, { target: { value: '2026-12-05' } });
+    await fireEvent.input(input, { target: { value: '' } });
+    await fireEvent.blur(input);
+
+    expect(onSelect).toHaveBeenCalledTimes(1);
+    expect(screen.queryByText('Enter a date as YYYY-MM-DD.')).toBeNull();
+
+    await openCalendar();
+    expect(tabStopIso()).toBe(todayIso());
+    expect(document.querySelector('[role="gridcell"][aria-selected="true"]')).toBeNull();
   });
 
   it('rejects a date outside the bounds', async () => {
