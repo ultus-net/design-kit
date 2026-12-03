@@ -167,7 +167,7 @@ Route: `/examples/settings`.
   label is meaningful, and keep the reference in the meta row.
 - `AlertDialog` needs `showModal` and `close` in jsdom. Define them in
   `examples.test.ts`, as the component test does.
-- Two dialogs on the Settings page need distinct ids and independent open flags.
+- Dialogs in the two scenes need distinct ids and independent open flags.
 - The save toast must not shift the layout. Place it in a fixed stack.
 - A `Tabs` panel is removed on switch, so tests must assert the new panel text.
 - A dirty flag computed from many fields can drift. Reset writes the whole seed
