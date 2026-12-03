@@ -23,6 +23,7 @@
     gap: var(--fw-space-1);
     padding: var(--fw-space-4) var(--fw-space-5);
     border: 1px solid var(--fw-border);
+    border-radius: var(--fw-radius-md);
     background: var(--fw-raised);
     font-family: var(--fw-font-body);
   }
