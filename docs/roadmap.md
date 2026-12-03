@@ -21,14 +21,20 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 
 ## In flight
 
-Nothing in flight. The next batch starts with its own design doc.
+### 0.16.0: flow and utility batch
+
+Design: `docs/design/2026-12-04-flow-and-utility-batch.md`.
+
+- `Spinner`, `Link`, `VisuallyHidden`, `Stepper` and `AlertDialog`.
+- Five new exports, no new dependency, token or colour pair. The count moves 47
+  to 52.
 
 ## Next
 
-### 0.16.0: examples track, Intake and Settings
+### 0.17.0: examples track, Intake and Settings
 
 The second scene batch. Design pending; Intake and Settings reuse the same
-page contract and source audit as Operations. The component count stays 47.
+page contract and source audit as Operations, and use the 0.16.0 primitives.
 
 ## Rules for adding a batch
 
