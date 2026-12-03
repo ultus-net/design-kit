@@ -16,6 +16,7 @@
   import ComboboxDemo from '../_demos/ComboboxDemo.svelte';
   import CommandPaletteDemo from '../_demos/CommandPaletteDemo.svelte';
   import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
+  import DataGridDemo from '../_demos/DataGridDemo.svelte';
   import DatePickerDemo from '../_demos/DatePickerDemo.svelte';
   import DescriptionListDemo from '../_demos/DescriptionListDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
@@ -59,7 +60,7 @@
 
 <PageHeader
   title="Components"
-  lede="Forty-six Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Forty-seven Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -378,6 +379,17 @@
     A nested tree with <code>role="tree"</code>, roving focus, Arrow and Home/End movement on the visible rows, and Right/Left expand/collapse or child/parent navigation. Enter or Space selects a node, and the twisty glyph toggles expansion without selection.
   </p>
   <TreeViewDemo />
+</section>
+
+<section class="block">
+  <h2>DataGrid</h2>
+  <p class="note">
+    A <code>role="grid"</code> table with sortable headers that cycle ascending, descending and
+    unsorted, one selected row, and a single roving tab stop across body cells. Arrows, Home and
+    End, and Ctrl with Home or End move focus, and Space selects the row. Sorting is stable and
+    caller-owned, with no table library.
+  </p>
+  <DataGridDemo />
 </section>
 
 <section class="block">

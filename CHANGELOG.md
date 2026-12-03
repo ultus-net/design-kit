@@ -4,6 +4,12 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-04
+
+### Added
+
+- `DataGrid`: a `role="grid"` table with sortable headers that cycle ascending, descending and unsorted, single-row selection, and one roving tab stop across body cells with arrow, Home/End and Ctrl+Home/End movement. `data-grid-model` adds stable `sortRows` and `compareCells`. No runtime dependency and no new token.
+
 ## [0.13.0] - 2026-12-04
 
 ### Added

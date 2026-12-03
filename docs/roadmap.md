@@ -16,19 +16,11 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.11.0 | 44 components: `Calendar`, the first of the showcase set. |
 | 0.12.0 | 45 components: `DatePicker`, the second of the showcase set. |
 | 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
+| 0.14.0 | 47 components: `DataGrid`, the fourth and last of the showcase set. |
 
 ## In flight
 
-### 0.14.0: DataGrid (showcase 4 of 4)
-
-Design: `docs/design/2026-12-04-showcase-data-grid.md`.
-
-- `DataGrid`: `role="grid"` with sortable headers, single-row selection and
-  roving focus across body cells.
-- `data-grid-model` gains `sortRows` and `compareCells`.
-
-The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff.
+Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
