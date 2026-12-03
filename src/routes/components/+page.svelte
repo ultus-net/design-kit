@@ -45,6 +45,7 @@
   import TimelineDemo from '../_demos/TimelineDemo.svelte';
   import ToastDemo from '../_demos/ToastDemo.svelte';
   import TooltipDemo from '../_demos/TooltipDemo.svelte';
+  import TreeViewDemo from '../_demos/TreeViewDemo.svelte';
 
   let email = $state('dispatch@example.com');
   let density = $state('compact');
@@ -58,7 +59,7 @@
 
 <PageHeader
   title="Components"
-  lede="Forty-five Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Forty-six Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -369,6 +370,14 @@
   <h2>DatePicker</h2>
   <p class="note">An ISO text field with a parsed date and a calendar in a popover. Days outside the <code>min</code> and <code>max</code> bounds are disabled, selecting a day returns focus to the field, and Escape closes the calendar. No date library.</p>
   <DatePickerDemo />
+</section>
+
+<section class="block">
+  <h2>TreeView</h2>
+  <p class="note">
+    A nested tree with <code>role="tree"</code>, roving focus, Arrow and Home/End movement on the visible rows, and Right/Left expand/collapse or child/parent navigation. Enter or Space selects a node, and the twisty glyph toggles expansion without selection.
+  </p>
+  <TreeViewDemo />
 </section>
 
 <section class="block">

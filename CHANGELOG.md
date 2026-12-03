@@ -4,6 +4,12 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-04
+
+### Added
+
+- `TreeView`: a nested tree with `role="tree"`, roving focus, Arrow and Home/End movement, ArrowRight and ArrowLeft expand/collapse, and Enter or Space selection. `tree-model` adds `flattenVisible`. No runtime dependency and no new token.
+
 ## [0.12.0] - 2026-12-03
 
 ### Added
