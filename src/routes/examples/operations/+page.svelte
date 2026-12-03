@@ -257,7 +257,6 @@
     display: grid;
     grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
     gap: var(--fw-space-4);
-    align-items: start;
   }
 
   .ops-ref {

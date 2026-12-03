@@ -4,6 +4,23 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.16.0] - 2026-12-04
+
+### Added
+
+- `Spinner`: a labelled `role="status"` with a decorative, token-driven ring in three sizes, slowed under `prefers-reduced-motion`.
+- `Link`: a native anchor with `default` and `subtle` variants, an `external` flag that sets `target` and `rel`, and a token focus ring.
+- `VisuallyHidden`: screen reader text as a span or a div, with no effect on focusable children.
+- `Stepper`: an ordered list that marks complete, current and upcoming steps, sets `aria-current="step"` on the current step, and supports horizontal and vertical layouts.
+- `AlertDialog`: a native `role="alertdialog"` with bindable `open`, confirm and cancel callbacks, a danger variant, and Escape treated as cancel.
+
+No runtime dependency, design token or colour pair was added. The component count moves 47 to 52.
+
+### Fixed
+
+- `Stat` now inherits the active corner preset through `--fw-radius-md`, matching `Card`.
+- The Operations example stretches the Floor capacity card to the Order queue height instead of leaving it short.
+
 ## [0.15.0] - 2026-12-04
 
 ### Added
