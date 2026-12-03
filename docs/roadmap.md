@@ -18,16 +18,11 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
 | 0.14.0 | 47 components: `DataGrid`, the fourth and last of the showcase set. |
 | 0.15.0 | Examples track: the gallery and the Operations dashboard under `src/routes/examples/`, no component change. |
+| 0.16.0 | 52 components: `Spinner`, `Link`, `VisuallyHidden`, `Stepper` and `AlertDialog`. |
 
 ## In flight
 
-### 0.16.0: flow and utility batch
-
-Design: `docs/design/2026-12-04-flow-and-utility-batch.md`.
-
-- `Spinner`, `Link`, `VisuallyHidden`, `Stepper` and `AlertDialog`.
-- Five new exports, no new dependency, token or colour pair. The count moves 47
-  to 52.
+Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 

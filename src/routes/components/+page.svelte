@@ -9,6 +9,7 @@
   import Stat from '$lib/components/Stat.svelte';
   import PageHeader from '../_PageHeader.svelte';
   import AccordionDemo from '../_demos/AccordionDemo.svelte';
+  import AlertDialogDemo from '../_demos/AlertDialogDemo.svelte';
   import AvatarDemo from '../_demos/AvatarDemo.svelte';
   import BreadcrumbsDemo from '../_demos/BreadcrumbsDemo.svelte';
   import CalendarDemo from '../_demos/CalendarDemo.svelte';
@@ -26,6 +27,7 @@
   import FileInputDemo from '../_demos/FileInputDemo.svelte';
   import HoverCardDemo from '../_demos/HoverCardDemo.svelte';
   import KbdDemo from '../_demos/KbdDemo.svelte';
+  import LinkDemo from '../_demos/LinkDemo.svelte';
   import MenuDemo from '../_demos/MenuDemo.svelte';
   import MeterDemo from '../_demos/MeterDemo.svelte';
   import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
@@ -38,6 +40,8 @@
   import SeparatorDemo from '../_demos/SeparatorDemo.svelte';
   import SkeletonDemo from '../_demos/SkeletonDemo.svelte';
   import SliderDemo from '../_demos/SliderDemo.svelte';
+  import SpinnerDemo from '../_demos/SpinnerDemo.svelte';
+  import StepperDemo from '../_demos/StepperDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
   import TableDemo from '../_demos/TableDemo.svelte';
   import TabsDemo from '../_demos/TabsDemo.svelte';
@@ -47,6 +51,7 @@
   import ToastDemo from '../_demos/ToastDemo.svelte';
   import TooltipDemo from '../_demos/TooltipDemo.svelte';
   import TreeViewDemo from '../_demos/TreeViewDemo.svelte';
+  import VisuallyHiddenDemo from '../_demos/VisuallyHiddenDemo.svelte';
 
   let email = $state('dispatch@example.com');
   let density = $state('compact');
@@ -60,7 +65,7 @@
 
 <PageHeader
   title="Components"
-  lede="Forty-seven Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Fifty-two Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -185,6 +190,12 @@
 </section>
 
 <section class="block">
+  <h2>Link</h2>
+  <p class="note">A native anchor with an accent or subtle variant, an external flag that sets <code>target</code> and <code>rel</code>, and a token focus ring.</p>
+  <LinkDemo />
+</section>
+
+<section class="block">
   <h2>Avatar</h2>
   <p class="note">An image whose alt the type requires alongside <code>src</code>, an initials fallback whose accessible name is the full name, and sm/md/lg sizes. An empty name renders a decorative placeholder.</p>
   <AvatarDemo />
@@ -272,6 +283,12 @@
 </section>
 
 <section class="block">
+  <h2>AlertDialog</h2>
+  <p class="note">A native <code>role="alertdialog"</code> with confirm and cancel callbacks, a danger variant, and Escape treated as cancel.</p>
+  <AlertDialogDemo />
+</section>
+
+<section class="block">
   <h2>Drawer</h2>
   <p class="note">A native dialog pinned to the start or end edge, reusing the Dialog guard and the native focus return.</p>
   <DrawerDemo />
@@ -332,6 +349,18 @@
 </section>
 
 <section class="block">
+  <h2>Spinner</h2>
+  <p class="note">A labelled <code>role="status"</code> with a decorative ring in three sizes, slowed under reduced motion.</p>
+  <SpinnerDemo />
+</section>
+
+<section class="block">
+  <h2>Stepper</h2>
+  <p class="note">An ordered list that marks complete, current and upcoming steps, with <code>aria-current="step"</code> and a horizontal or vertical layout.</p>
+  <StepperDemo />
+</section>
+
+<section class="block">
   <h2>Tag</h2>
   <p class="note">A neutral chip with a label and an optional dismiss button named <code>{'Remove {label}'}</code>. Dismissing a tag calls the caller's callback.</p>
   <TagDemo />
@@ -359,6 +388,12 @@
   <h2>Kbd</h2>
   <p class="note">A key cap on the mono face with a sunken fill and a small radius. It is not focusable.</p>
   <KbdDemo />
+</section>
+
+<section class="block">
+  <h2>VisuallyHidden</h2>
+  <p class="note">Screen reader text that stays in the accessibility tree, as a span or a div. It never hides a focusable child.</p>
+  <VisuallyHiddenDemo />
 </section>
 
 <section class="block">
