@@ -13,19 +13,21 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.8.0 | 34 components: `Slider`, `NumberInput`, `FileInput`, `SegmentedControl` and `Popover`. |
 | 0.9.0 | 38 components: `ContextMenu`, `HoverCard`, `ScrollArea` and `Separator`, plus the shared `resolvePlacement` helper. |
 | 0.10.0 | 43 components: `Tag`, `Timeline`, `DescriptionList`, `Meter` and `Kbd`. |
+| 0.11.0 | 44 components: `Calendar`, the first of the showcase set. |
 
 ## In flight
 
-### 0.11.0: Calendar (showcase 1 of 4)
+### 0.12.0: DatePicker (showcase 2 of 4)
 
-Design: `docs/design/2026-12-03-showcase-calendar.md`.
+Design: `docs/design/2026-12-03-showcase-date-picker.md`.
 
-- `Calendar`: month grid with roving focus, arrow and page keys, a live month
-  heading and one selectable day.
+- `DatePicker`: `Calendar` in a `Popover`, with an ISO text field and a parsed
+  date.
+- `Calendar` gains `min` and `max` bounds: out-of-range days are disabled and
+  keyboard movement clamps to the range.
 
 The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff. `DatePicker` builds on this
-component next.
+the zero runtime dependency and a reviewable diff. `TreeView` is next.
 
 ## Next
 
@@ -34,7 +36,6 @@ doc and may reorder if a consumer needs one piece earlier.
 
 ### Showcase
 
-- `DatePicker`: `Calendar` in a `Popover`, with a text input and a parsed date.
 - `TreeView`: `role="tree"` with arrow navigation, expanded state and one
   selected node.
 - `DataGrid`: table with sortable headers, row selection and keyboard cell
