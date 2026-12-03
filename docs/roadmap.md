@@ -17,23 +17,18 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.12.0 | 45 components: `DatePicker`, the second of the showcase set. |
 | 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
 | 0.14.0 | 47 components: `DataGrid`, the fourth and last of the showcase set. |
+| 0.15.0 | Examples track: the gallery and the Operations dashboard under `src/routes/examples/`, no component change. |
 
 ## In flight
 
-### 0.15.0: examples track, Operations
-
-Design: `docs/design/2026-12-04-examples-track.md`.
-
-- Examples: illustrative pages under `src/routes/examples/`, built from public
-  components only and never exported from the package.
-- The gallery links to the Operations dashboard, the first scene.
-- The root layout drops the docs rail on scene paths.
-
-Second batch is Intake and Settings in 0.16.0. The component count stays 47.
+Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
-Nothing queued. The next batch starts with its own design doc.
+### 0.16.0: examples track, Intake and Settings
+
+The second scene batch. Design pending; Intake and Settings reuse the same
+page contract and source audit as Operations. The component count stays 47.
 
 ## Rules for adding a batch
 

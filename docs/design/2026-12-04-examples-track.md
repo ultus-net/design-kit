@@ -97,7 +97,7 @@ The import audit turns a rename into a failed test rather than a stale page.
 | Step | Scope | Acceptance |
 | --- | --- | --- |
 | 1 | This design doc and the roadmap entry | Doc names the term, placement, conditional and non-goals |
-| 2 | Root conditional, examples layout, gallery | `npm run build` emits `build/examples/index.html`; gallery renders |
+| 2 | Root conditional, examples layout, gallery | `npm run build` emits `build/examples.html`; gallery renders |
 | 3 | Operations page and render/import tests | `npm test`, `npm run check`, `npm run build` pass |
 | 4 | CHANGELOG 0.15.0, version, README row, PR | `npm run contrast` still 186 pairs |
 | 5 | Intake and Settings pages, 0.16.0 | Same gates plus a browser pass per page |
@@ -118,8 +118,8 @@ The import audit turns a rename into a failed test rather than a stale page.
 ## Acceptance
 
 - `npm test`, `npm run check`, `npm run contrast` and `npm run build` pass.
-- `npm run build` emits `build/examples/index.html` and
-  `build/examples/operations/index.html`.
+- `npm run build` emits `build/examples.html` and
+  `build/examples/operations.html`.
 - The gallery renders one card that links to Operations.
 - A browser pass confirms the Operations page at 1440 and 420: no page
   overflow, the docs rail is absent, the back link is visible, the segmented
