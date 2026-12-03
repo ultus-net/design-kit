@@ -16,6 +16,7 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.11.0 | 44 components: `Calendar`, the first of the showcase set. |
 | 0.12.0 | 45 components: `DatePicker`, the second of the showcase set. |
 | 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
+| 0.14.0 | 47 components: `DataGrid`, the fourth and last of the showcase set. |
 
 ## In flight
 
@@ -23,18 +24,7 @@ Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
-Order is a proposal, not a commitment. Each batch starts with its own design
-doc and may reorder if a consumer needs one piece earlier.
-
-### Showcase
-
-- `DataGrid`: table with sortable headers, row selection and keyboard cell
-  movement. The fourth and last of the showcase set.
-
-The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff. `DataGrid` is a multi-round
-build with its own semantics; it does not ship without a browser pass on
-keyboard navigation.
+Nothing queued. The next batch starts with its own design doc.
 
 ## Rules for adding a batch
 

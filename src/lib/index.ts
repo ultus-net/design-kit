@@ -11,6 +11,7 @@ export { default as Checkbox } from './components/Checkbox.svelte';
 export { default as Combobox } from './components/Combobox.svelte';
 export { default as CommandPalette } from './components/CommandPalette.svelte';
 export { default as ContextMenu } from './components/ContextMenu.svelte';
+export { default as DataGrid } from './components/DataGrid.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
 export { default as DescriptionList } from './components/DescriptionList.svelte';
 export { default as Dialog } from './components/Dialog.svelte';
