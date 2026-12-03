@@ -43,3 +43,4 @@ export { default as Textarea } from './components/Textarea.svelte';
 export { default as Timeline } from './components/Timeline.svelte';
 export { default as Toast } from './components/Toast.svelte';
 export { default as Tooltip } from './components/Tooltip.svelte';
+export { default as TreeView } from './components/TreeView.svelte';

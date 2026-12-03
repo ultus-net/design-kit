@@ -14,20 +14,12 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.9.0 | 38 components: `ContextMenu`, `HoverCard`, `ScrollArea` and `Separator`, plus the shared `resolvePlacement` helper. |
 | 0.10.0 | 43 components: `Tag`, `Timeline`, `DescriptionList`, `Meter` and `Kbd`. |
 | 0.11.0 | 44 components: `Calendar`, the first of the showcase set. |
+| 0.12.0 | 45 components: `DatePicker`, the second of the showcase set. |
+| 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
 
 ## In flight
 
-### 0.12.0: DatePicker (showcase 2 of 4)
-
-Design: `docs/design/2026-12-03-showcase-date-picker.md`.
-
-- `DatePicker`: `Calendar` in a `Popover`, with an ISO text field and a parsed
-  date.
-- `Calendar` gains `min` and `max` bounds: out-of-range days are disabled and
-  keyboard movement clamps to the range.
-
-The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff. `TreeView` is next.
+Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
@@ -36,13 +28,13 @@ doc and may reorder if a consumer needs one piece earlier.
 
 ### Showcase
 
-- `TreeView`: `role="tree"` with arrow navigation, expanded state and one
-  selected node.
 - `DataGrid`: table with sortable headers, row selection and keyboard cell
-  movement.
+  movement. The fourth and last of the showcase set.
 
-Each remaining showcase component is a multi-round build with its own
-semantics; none ships without a browser pass on keyboard navigation.
+The showcase set is hand-rolled, one PR and one version per component, to keep
+the zero runtime dependency and a reviewable diff. `DataGrid` is a multi-round
+build with its own semantics; it does not ship without a browser pass on
+keyboard navigation.
 
 ## Rules for adding a batch
 
