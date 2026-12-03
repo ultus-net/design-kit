@@ -103,6 +103,24 @@ describe('DataGrid', () => {
     expect(rowOrder(container)).toEqual(['o1', 'o2', 'o3', 'o4']);
   });
 
+  it('sorts from a parent-driven sort prop', async () => {
+    const { container, rerender } = renderGrid();
+
+    await rerender({ sort: { key: 'qty', direction: 'asc' } });
+    await tick();
+
+    expect(rowOrder(container)).toEqual(['o3', 'o1', 'o4', 'o2']);
+    expect(screen.getByRole('columnheader', { name: /Qty/ }).getAttribute('aria-sort')).toBe(
+      'ascending'
+    );
+
+    await rerender({ sort: null });
+    await tick();
+
+    expect(rowOrder(container)).toEqual(['o1', 'o2', 'o3', 'o4']);
+    expect(screen.getByRole('columnheader', { name: /Qty/ }).getAttribute('aria-sort')).toBe(null);
+  });
+
   it('sorts numbers numerically', async () => {
     const { container } = renderGrid();
 
@@ -211,6 +229,19 @@ describe('DataGrid', () => {
     await tick();
 
     expect(tabAt(container)).toBe('o1:total');
+  });
+
+  it('falls back to the first cell when the focused row and column both disappear', async () => {
+    const { container, rerender } = renderGrid();
+
+    await press(container, 'End', { ctrlKey: true });
+    expect(tabAt(container)).toBe('o4:total');
+
+    await rerender({ rows: rows.slice(0, 2), columns: columns.slice(0, 1) });
+    await tick();
+    await tick();
+
+    expect(tabAt(container)).toBe('o1:reference');
   });
 
   it('renders a non-sortable header without a button', () => {
