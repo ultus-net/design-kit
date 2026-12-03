@@ -12,18 +12,20 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.7.0 | 29 components: form controls, chrome and advanced pieces, plus the contrast and count gates. |
 | 0.8.0 | 34 components: `Slider`, `NumberInput`, `FileInput`, `SegmentedControl` and `Popover`. |
 | 0.9.0 | 38 components: `ContextMenu`, `HoverCard`, `ScrollArea` and `Separator`, plus the shared `resolvePlacement` helper. |
+| 0.10.0 | 43 components: `Tag`, `Timeline`, `DescriptionList`, `Meter` and `Kbd`. |
 
 ## In flight
 
-### 0.10.0: data display
+### 0.11.0: Calendar (showcase 1 of 4)
 
-Design: `docs/design/2026-12-03-data-display-batch.md`.
+Design: `docs/design/2026-12-03-showcase-calendar.md`.
 
-- `Tag`: removable label chip with an optional dismiss button.
-- `Timeline`: ordered events with a marker, title, time and body.
-- `DescriptionList`: key and value pairs for record summaries.
-- `Meter`: `role="meter"` bar with low, high and optimum thresholds.
-- `Kbd`: keyboard key cap that reads from the same type scale as body text.
+- `Calendar`: month grid with roving focus, arrow and page keys, a live month
+  heading and one selectable day.
+
+The showcase set is hand-rolled, one PR and one version per component, to keep
+the zero runtime dependency and a reviewable diff. `DatePicker` builds on this
+component next.
 
 ## Next
 
@@ -32,16 +34,14 @@ doc and may reorder if a consumer needs one piece earlier.
 
 ### Showcase
 
-- `Calendar`: month grid with roving focus, selectable days and a labelled
-  heading.
 - `DatePicker`: `Calendar` in a `Popover`, with a text input and a parsed date.
 - `TreeView`: `role="tree"` with arrow navigation, expanded state and one
   selected node.
 - `DataGrid`: table with sortable headers, row selection and keyboard cell
   movement.
 
-Each showcase component is a multi-round build with its own semantics; none
-ships without a browser pass on keyboard navigation.
+Each remaining showcase component is a multi-round build with its own
+semantics; none ships without a browser pass on keyboard navigation.
 
 ## Rules for adding a batch
 

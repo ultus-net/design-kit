@@ -4,6 +4,12 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-03
+
+### Added
+
+- `Calendar`: a six-week month grid with roving focus, arrow keys by day and week, Home and End to the week edges, PageUp and PageDown by month, and Enter or Space to select. `role="grid"` with weekday column headers, `aria-selected` on the selected cell and a polite live month heading. Dates are plain `YYYY-MM-DD` strings and the component adds no date library.
+
 ## [0.10.0] - 2026-12-03
 
 ### Added

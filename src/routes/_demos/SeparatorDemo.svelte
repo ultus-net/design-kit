@@ -12,7 +12,7 @@
 
   <section class="section">
     <h3 class="section__title">Components</h3>
-    <p class="section__body">Forty-three Svelte 5 pieces, typed and token only.</p>
+    <p class="section__body">Forty-four Svelte 5 pieces, typed and token only.</p>
   </section>
 
   <Separator decorative />
