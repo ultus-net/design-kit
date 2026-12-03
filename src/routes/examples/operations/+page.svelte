@@ -128,31 +128,31 @@
       <div id="queue">
         <Card title="Order queue">
           <Table caption="Orders in flight">
-          <thead>
-            <tr>
-              <th scope="col">Reference</th>
-              <th scope="col">Item</th>
-              <th scope="col">Status</th>
-              <th scope="col" class="is-numeric">Qty</th>
-              <th scope="col" class="is-numeric">Total</th>
-            </tr>
-          </thead>
-          <tbody>
-            {#each visibleOrders as order (order.reference)}
+            <thead>
               <tr>
-                <td><span class="ops-ref">{order.reference}</span></td>
-                <td>{order.item}</td>
-                <td><Badge variant={order.tone}>{order.status}</Badge></td>
-                <td class="is-numeric">{order.qty}</td>
-                <td class="is-numeric">{order.total}</td>
+                <th scope="col">Reference</th>
+                <th scope="col">Item</th>
+                <th scope="col">Status</th>
+                <th scope="col" class="is-numeric">Qty</th>
+                <th scope="col" class="is-numeric">Total</th>
               </tr>
-            {/each}
-          </tbody>
-        </Table>
-        <div class="ops-pagination">
-          <Pagination {page} {pageCount} onPageChange={(next) => (page = next)} label="Order pages" />
-        </div>
-      </Card>
+            </thead>
+            <tbody>
+              {#each visibleOrders as order (order.reference)}
+                <tr>
+                  <td><span class="ops-ref">{order.reference}</span></td>
+                  <td>{order.item}</td>
+                  <td><Badge variant={order.tone}>{order.status}</Badge></td>
+                  <td class="is-numeric">{order.qty}</td>
+                  <td class="is-numeric">{order.total}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </Table>
+          <div class="ops-pagination">
+            <Pagination {page} {pageCount} onPageChange={(next) => (page = next)} label="Order pages" />
+          </div>
+        </Card>
       </div>
 
       <Card title="Floor capacity">
