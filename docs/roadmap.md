@@ -19,22 +19,20 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 
 ## In flight
 
-Nothing in flight. The next batch starts with its own design doc.
+### 0.14.0: DataGrid (showcase 4 of 4)
+
+Design: `docs/design/2026-12-04-showcase-data-grid.md`.
+
+- `DataGrid`: `role="grid"` with sortable headers, single-row selection and
+  roving focus across body cells.
+- `data-grid-model` gains `sortRows` and `compareCells`.
+
+The showcase set is hand-rolled, one PR and one version per component, to keep
+the zero runtime dependency and a reviewable diff.
 
 ## Next
 
-Order is a proposal, not a commitment. Each batch starts with its own design
-doc and may reorder if a consumer needs one piece earlier.
-
-### Showcase
-
-- `DataGrid`: table with sortable headers, row selection and keyboard cell
-  movement. The fourth and last of the showcase set.
-
-The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff. `DataGrid` is a multi-round
-build with its own semantics; it does not ship without a browser pass on
-keyboard navigation.
+Nothing queued. The next batch starts with its own design doc.
 
 ## Rules for adding a batch
 
