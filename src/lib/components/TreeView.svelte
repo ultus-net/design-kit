@@ -46,7 +46,8 @@
   // focus, and leave the view alone while the user navigates unselected rows.
   $effect(() => {
     const next = value;
-    if (!next || !visibleIds.includes(next)) return;
+    const ids = untrack(() => visibleIds);
+    if (!next || !ids.includes(next)) return;
     if (untrack(() => focusedId) === next) return;
     focusedId = next;
   });

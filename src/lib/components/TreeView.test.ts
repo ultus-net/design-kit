@@ -182,6 +182,22 @@ describe('TreeView', () => {
     expect(onToggle).toHaveBeenCalledTimes(2);
   });
 
+  it('keeps the tab stop on a parent when expanding it reveals the selected child', async () => {
+    const { container } = renderTree({ value: 'calendar' });
+
+    expect(tabId(container)).toBe('components');
+
+    await press(container, 'ArrowRight');
+    await tick();
+
+    expect(tabId(container)).toBe('components');
+    expect(screen.getAllByRole('treeitem')).toHaveLength(5);
+
+    await press(container, 'ArrowRight');
+    await tick();
+    expect(tabId(container)).toBe('calendar');
+  });
+
   it('follows a parent-driven value only while the node is visible', async () => {
     const { container, rerender } = renderTree({ expanded: ['components'] });
 
