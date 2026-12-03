@@ -1,11 +1,43 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { fireEvent, render, screen } from '@testing-library/svelte';
-import { describe, expect, it } from 'vitest';
+import { fireEvent, render, screen, within } from '@testing-library/svelte';
+import { tick } from 'svelte';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Gallery from './+page.svelte';
+import Intake from './intake/+page.svelte';
 import Operations from './operations/+page.svelte';
+import Settings from './settings/+page.svelte';
 import gallerySource from './+page.svelte?raw';
+import intakeSource from './intake/+page.svelte?raw';
 import operationsSource from './operations/+page.svelte?raw';
+import settingsSource from './settings/+page.svelte?raw';
+
+function defineDialogMethods() {
+  Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
+    configurable: true,
+    writable: true,
+    value(this: HTMLDialogElement) {
+      this.open = true;
+    }
+  });
+
+  Object.defineProperty(HTMLDialogElement.prototype, 'close', {
+    configurable: true,
+    writable: true,
+    value(this: HTMLDialogElement) {
+      this.open = false;
+      this.dispatchEvent(new Event('close'));
+    }
+  });
+}
+
+beforeEach(defineDialogMethods);
+
+afterEach(() => {
+  vi.restoreAllMocks();
+  delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>).showModal;
+  delete (HTMLDialogElement.prototype as Partial<HTMLDialogElement>).close;
+});
 
 const componentsDir = resolve(process.cwd(), 'src/lib/components');
 const indexSource = readFileSync(resolve(process.cwd(), 'src/lib/index.ts'), 'utf8');
@@ -21,7 +53,9 @@ const definedTokens = new Set(
 
 const pages = [
   { name: 'examples/+page.svelte', source: gallerySource },
-  { name: 'examples/operations/+page.svelte', source: operationsSource }
+  { name: 'examples/operations/+page.svelte', source: operationsSource },
+  { name: 'examples/intake/+page.svelte', source: intakeSource },
+  { name: 'examples/settings/+page.svelte', source: settingsSource }
 ];
 
 function importedSpecifiers(source: string): string[] {
@@ -41,14 +75,20 @@ function isAllowedSpecifier(specifier: string): boolean {
 }
 
 describe('examples gallery', () => {
-  it('renders the heading, the illustrative note and a link to Operations', () => {
+  it('renders the heading, the illustrative note and a link to each scene', () => {
     render(Gallery);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Composed pages' })).toBeTruthy();
     expect(screen.getByText(/not exported/)).toBeTruthy();
 
-    const link = screen.getByRole('link', { name: /Open the Operations scene/ });
-    expect(link.getAttribute('href')).toBe('/examples/operations');
+    const operations = screen.getByRole('link', { name: /Open the Operations scene/ });
+    expect(operations.getAttribute('href')).toBe('/examples/operations');
+
+    const intake = screen.getByRole('link', { name: /Open the Intake scene/ });
+    expect(intake.getAttribute('href')).toBe('/examples/intake');
+
+    const settings = screen.getByRole('link', { name: /Open the Settings scene/ });
+    expect(settings.getAttribute('href')).toBe('/examples/settings');
   });
 });
 
@@ -91,6 +131,125 @@ describe('operations example', () => {
 
     expect(screen.getByText('FW-1046')).toBeTruthy();
     expect(screen.queryByText('FW-1042')).toBeNull();
+  });
+});
+
+describe('intake example', () => {
+  it('renders the shell, the stepper, the sample lines and the checks', () => {
+    render(Intake);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Intake' })).toBeTruthy();
+    const main = screen.getByRole('main');
+    expect(main.id).toBe('fw-main');
+    expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Intake progress' })).toBeTruthy();
+    expect(screen.getByRole('spinbutton', { name: 'Blueprint grid' })).toBeTruthy();
+    expect(screen.getByText(/lines need review/)).toBeTruthy();
+  });
+
+  it('clears the discrepancy alert when every count matches', async () => {
+    render(Intake);
+
+    const graphPaper = screen.getByRole('spinbutton', { name: 'Graph paper' });
+    await fireEvent.input(graphPaper, { target: { value: '4' } });
+
+    expect(screen.getByText(/Every line matches/)).toBeTruthy();
+    expect(screen.queryByText(/lines need review/)).toBeNull();
+  });
+
+  it('confirms the post once and locks the count', async () => {
+    render(Intake);
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Post intake' }));
+    await tick();
+
+    const dialog = screen.getByRole('alertdialog', { name: 'Post this intake?' });
+    await fireEvent.click(within(dialog).getByRole('button', { name: 'Post intake' }));
+    await tick();
+
+    expect(screen.getByText('Intake posted')).toBeTruthy();
+    expect(screen.getAllByText('Posted').length).toBeGreaterThan(0);
+
+    const post = screen.getByRole('button', { name: 'Post intake' }) as HTMLButtonElement;
+    expect(post.disabled).toBe(true);
+  });
+});
+
+describe('settings example', () => {
+  it('renders the shell, the tabs and the save bar', () => {
+    render(Settings);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toBeTruthy();
+    expect(screen.getByRole('main').id).toBe('fw-main');
+    expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
+    expect(screen.getByRole('tablist', { name: 'Settings sections' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'General' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Notifications' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Access' })).toBeTruthy();
+    expect(screen.getByText('All changes saved.')).toBeTruthy();
+  });
+
+  it('switches the panel when a tab is selected', async () => {
+    render(Settings);
+
+    expect(screen.getByRole('textbox', { name: 'Workspace name' })).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('tab', { name: 'Notifications' }));
+
+    expect(screen.getByText('Daily digest')).toBeTruthy();
+    expect(screen.queryByRole('textbox', { name: 'Workspace name' })).toBeNull();
+  });
+
+  it('marks changes dirty, saves with a toast and resets the seed', async () => {
+    render(Settings);
+
+    const save = screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement;
+    expect(save.disabled).toBe(true);
+
+    const name = screen.getByRole('textbox', { name: 'Workspace name' });
+    await fireEvent.input(name, { target: { value: 'Northwind' } });
+
+    expect(screen.getByText('You have unsaved changes.')).toBeTruthy();
+    expect(save.disabled).toBe(false);
+
+    await fireEvent.click(save);
+
+    expect(screen.getByText('Settings saved')).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Reset' }));
+
+    expect((name as HTMLInputElement).value).toBe('Design Kit');
+    expect(screen.queryByText('Settings saved')).toBeNull();
+  });
+
+  it('adds a pending member on invite', async () => {
+    render(Settings);
+
+    await fireEvent.click(screen.getByRole('tab', { name: 'Access' }));
+    expect(screen.getByRole('table', { name: 'Workspace members' })).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Invite member' }));
+
+    expect(screen.getByText('Pending invite')).toBeTruthy();
+    const invite = screen.getByRole('button', { name: 'Invite member' }) as HTMLButtonElement;
+    expect(invite.disabled).toBe(true);
+  });
+
+  it('confirms the delete once and shows the local result', async () => {
+    render(Settings);
+
+    await fireEvent.click(screen.getByRole('tab', { name: 'Access' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Delete workspace' }));
+    await tick();
+
+    const dialog = screen.getByRole('alertdialog', { name: 'Delete this workspace?' });
+    await fireEvent.click(within(dialog).getByRole('button', { name: 'Delete workspace' }));
+    await tick();
+
+    expect(
+      screen.getByText('This scene has hidden the workspace locally. Reloading brings it back.')
+    ).toBeTruthy();
+    expect(screen.getAllByText('Workspace deleted').length).toBeGreaterThan(0);
   });
 });
 
