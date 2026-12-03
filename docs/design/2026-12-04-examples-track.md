@@ -73,10 +73,11 @@ The cheapest enforceable gates, in order:
 2. `src/routes/examples/examples.test.ts` renders the gallery and the
    Operations page in jsdom and asserts the heading, `main` landmark, table,
    meter and progressbar.
-3. The same file audits each page source: import specifiers must be `svelte`,
-   `$app/*`, `$lib/components/*.svelte` or `$lib/tokens/*`; every imported
-   component must exist and appear in `src/lib/index.ts`; the source must not
-   contain `:global(`, `new Date(` or `Date.now(`.
+3. The same file audits each page's direct imports: import specifiers must be
+   `svelte`, `$app/*`, `$lib/components/*.svelte` or `$lib/tokens/*`; every
+   imported component must exist and appear in `src/lib/index.ts`; the source
+   must not contain `:global(`, `new Date(` or `Date.now(`. Transitive imports
+   inside a public component are out of scope; the library tests cover those.
 4. A browser pass at 1440 and 420 for layout, overflow and focus order. Human
    step, not a gate.
 
