@@ -57,11 +57,15 @@ describe('operations example', () => {
     const { container } = render(Operations);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Operations' })).toBeTruthy();
-    expect(container.querySelector('main#fw-main')).toBeTruthy();
+    const main = screen.getByRole('main');
+    expect(main.id).toBe('fw-main');
+    expect(container.querySelector('main#fw-main')).toBe(main);
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
-    expect(screen.getByRole('table')).toBeTruthy();
-    expect(container.querySelectorAll('[role="meter"]')).toHaveLength(2);
-    expect(screen.getByRole('progressbar')).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Orders in flight' })).toBeTruthy();
+    expect(screen.getByRole('region', { name: 'Orders in flight' })).toBeTruthy();
+    expect(screen.getByRole('meter', { name: 'Pick rate' })).toBeTruthy();
+    expect(screen.getByRole('meter', { name: 'Pack rate' })).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: 'Shift progress' })).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Recent operations events' })).toBeTruthy();
   });
 
@@ -107,9 +111,9 @@ describe('examples source audit', () => {
   });
 
   it.each(pages)('$name uses no private selectors and no clock', ({ name, source }) => {
-    expect(source, `${name} uses :global(`).not.toContain(':global(');
-    expect(source, `${name} uses new Date(`).not.toContain('new Date(');
-    expect(source, `${name} uses Date.now(`).not.toContain('Date.now(');
+    expect(source, `${name} uses :global(`).not.toMatch(/:global\s*\(/);
+    expect(source, `${name} uses new Date(`).not.toMatch(/new\s+Date\s*\(/);
+    expect(source, `${name} uses Date.now(`).not.toMatch(/Date\s*\.\s*now\s*\(/);
   });
 
   it.each(pages)('$name references only defined tokens', ({ name, source }) => {
