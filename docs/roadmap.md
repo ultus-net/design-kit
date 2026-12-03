@@ -15,20 +15,11 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.10.0 | 43 components: `Tag`, `Timeline`, `DescriptionList`, `Meter` and `Kbd`. |
 | 0.11.0 | 44 components: `Calendar`, the first of the showcase set. |
 | 0.12.0 | 45 components: `DatePicker`, the second of the showcase set. |
+| 0.13.0 | 46 components: `TreeView`, the third of the showcase set. |
 
 ## In flight
 
-### 0.13.0: TreeView (showcase 3 of 4)
-
-Design: `docs/design/2026-12-04-showcase-tree-view.md`.
-
-- `TreeView`: `role="tree"` with roving focus, arrow and Home/End movement,
-  expand and collapse with ArrowRight and ArrowLeft, and one selected node.
-- `tree-model` gains `flattenVisible` to project the nested data into the
-  visible rows.
-
-The showcase set is hand-rolled, one PR and one version per component, to keep
-the zero runtime dependency and a reviewable diff. `DataGrid` is next.
+Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
@@ -38,10 +29,12 @@ doc and may reorder if a consumer needs one piece earlier.
 ### Showcase
 
 - `DataGrid`: table with sortable headers, row selection and keyboard cell
-  movement.
+  movement. The fourth and last of the showcase set.
 
-Each remaining showcase component is a multi-round build with its own
-semantics; none ships without a browser pass on keyboard navigation.
+The showcase set is hand-rolled, one PR and one version per component, to keep
+the zero runtime dependency and a reviewable diff. `DataGrid` is a multi-round
+build with its own semantics; it does not ship without a browser pass on
+keyboard navigation.
 
 ## Rules for adding a batch
 
