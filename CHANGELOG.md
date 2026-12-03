@@ -4,6 +4,16 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.12.0] - 2026-12-03
+
+### Added
+
+- `DatePicker`: an ISO text field and a `Calendar` in a `Popover`. A valid typed date or a picked day sets the bound value, selecting a day returns focus to the field, and Escape closes the calendar. Invalid or out-of-range text shows an error without changing the value.
+
+### Changed
+
+- `Calendar` gains optional `min` and `max` bounds: out-of-range days are disabled, the month buttons disable at the bounds, and keyboard movement clamps to the range. The `calendar-model` gains `compareIsoDates` and `clampIsoDate`.
+
 ## [0.11.0] - 2026-12-03
 
 ### Added

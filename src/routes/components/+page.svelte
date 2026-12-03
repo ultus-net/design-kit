@@ -16,6 +16,7 @@
   import ComboboxDemo from '../_demos/ComboboxDemo.svelte';
   import CommandPaletteDemo from '../_demos/CommandPaletteDemo.svelte';
   import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
+  import DatePickerDemo from '../_demos/DatePickerDemo.svelte';
   import DescriptionListDemo from '../_demos/DescriptionListDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
@@ -57,7 +58,7 @@
 
 <PageHeader
   title="Components"
-  lede="Forty-four Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Forty-five Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -362,6 +363,12 @@
   <h2>Calendar</h2>
   <p class="note">A six-week month grid with roving focus, arrow and page keys, Home and End, a live month heading and one selectable day. Enter or Space selects the focused day. Dates are plain <code>YYYY-MM-DD</code> strings and the component adds no date library.</p>
   <CalendarDemo />
+</section>
+
+<section class="block">
+  <h2>DatePicker</h2>
+  <p class="note">An ISO text field with a parsed date and a calendar in a popover. Days outside the <code>min</code> and <code>max</code> bounds are disabled, selecting a day returns focus to the field, and Escape closes the calendar. No date library.</p>
+  <DatePickerDemo />
 </section>
 
 <section class="block">

@@ -45,6 +45,20 @@ export function toIsoDate(year: number, month: number, day: number): string {
   return `${String(year).padStart(4, '0')}-${pad(month)}-${pad(day)}`;
 }
 
+// ISO dates sort lexicographically once years are four digits, so a plain
+// string comparison is the date comparison.
+export function compareIsoDates(a: string, b: string): number {
+  if (a < b) return -1;
+  if (a > b) return 1;
+  return 0;
+}
+
+export function clampIsoDate(iso: string, min?: string, max?: string): string {
+  if (min && compareIsoDates(iso, min) < 0) return min;
+  if (max && compareIsoDates(iso, max) > 0) return max;
+  return iso;
+}
+
 export function isLeapYear(year: number): boolean {
   return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
 }
