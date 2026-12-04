@@ -20,6 +20,7 @@ shipped record is `CHANGELOG.md`, and each batch's contract lives in
 | 0.15.0 | Examples track: the gallery and the Operations dashboard under `src/routes/examples/`, no component change. |
 | 0.16.0 | 52 components: `Spinner`, `Link`, `VisuallyHidden`, `Stepper` and `AlertDialog`. |
 | 0.17.0 | Examples track: the Intake receiving flow and the Settings page under `src/routes/examples/`, no component change. |
+| 0.18.0 | Examples track: the Orders console and the Sales stats dashboard under `src/routes/examples/`, plus uniform `AppShell` padding and a cleaner `Switch`. |
 
 ## In flight
 
@@ -27,7 +28,7 @@ Nothing in flight. The next batch starts with its own design doc.
 
 ## Next
 
-### 0.18.0: components batch
+### 0.19.0: components batch
 
 Design pending. The deferred primitives are `Toolbar`, `AspectRatio`, `CodeBlock`
 and `CopyButton`; confirm the set before the design doc.

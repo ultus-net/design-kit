@@ -4,6 +4,25 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+## [0.18.0] - 2026-12-04
+
+### Added
+
+- Orders example at `/examples/orders`: `Tabs` separate a dashboard of `Stat` figures and a `Switch`-filtered runs `Table` from a run detail with `DescriptionList`, `EmptyState`, `Stepper` and an events `Accordion`.
+- Sales example at `/examples/sales`: a period `SegmentedControl` drives revenue and conversion `Stat` figures, target `Progress` bars, a top-products `Table`, channel `Meter` shares and a recent-sales `Timeline`.
+- The examples gallery lists all five scenes: Operations, Intake, Settings, Orders and Sales.
+
+### Changed
+
+- `AppShell` now owns uniform page padding on every side, so scenes and docs pages align with the shell bar without their own bottom padding.
+- `Switch` uses pill geometry and a round thumb independent of the active corner preset, and the checked thumb now reaches the track edge.
+
+### Fixed
+
+- The Intake discrepancy alert now says "1 line needs review" instead of "1 lines need review".
+
+No component, runtime dependency, design token or colour pair was added. The component count stays 52. Both new scenes are illustrative and are not exported from the package.
+
 ## [0.17.0] - 2026-12-04
 
 ### Added
