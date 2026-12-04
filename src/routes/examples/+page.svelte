@@ -35,6 +35,23 @@
     </p>
     <a class="examples-card__link" href="/examples/settings">Open the Settings scene</a>
   </Card>
+  <Card title="Orders">
+    <p class="examples-card__body">
+      An orders console: <code>Stat</code> rows for posted, failed and matched lines, a
+      <code>Switch</code>-filtered runs <code>Table</code>, and a run detail with
+      <code>DescriptionList</code>, <code>Stepper</code> and <code>Accordion</code> behind
+      <code>Tabs</code>.
+    </p>
+    <a class="examples-card__link" href="/examples/orders">Open the Orders scene</a>
+  </Card>
+  <Card title="Sales">
+    <p class="examples-card__body">
+      A sales dashboard: revenue and conversion in <code>Stat</code>, targets in
+      <code>Progress</code>, channel shares in <code>Meter</code>, top products in
+      <code>Table</code> and the latest sales in <code>Timeline</code>.
+    </p>
+    <a class="examples-card__link" href="/examples/sales">Open the Sales scene</a>
+  </Card>
 </div>
 
 <style>

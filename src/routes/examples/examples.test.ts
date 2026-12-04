@@ -6,10 +6,14 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Gallery from './+page.svelte';
 import Intake from './intake/+page.svelte';
 import Operations from './operations/+page.svelte';
+import Orders from './orders/+page.svelte';
+import Sales from './sales/+page.svelte';
 import Settings from './settings/+page.svelte';
 import gallerySource from './+page.svelte?raw';
 import intakeSource from './intake/+page.svelte?raw';
 import operationsSource from './operations/+page.svelte?raw';
+import ordersSource from './orders/+page.svelte?raw';
+import salesSource from './sales/+page.svelte?raw';
 import settingsSource from './settings/+page.svelte?raw';
 
 function defineDialogMethods() {
@@ -55,7 +59,9 @@ const pages = [
   { name: 'examples/+page.svelte', source: gallerySource },
   { name: 'examples/operations/+page.svelte', source: operationsSource },
   { name: 'examples/intake/+page.svelte', source: intakeSource },
-  { name: 'examples/settings/+page.svelte', source: settingsSource }
+  { name: 'examples/settings/+page.svelte', source: settingsSource },
+  { name: 'examples/orders/+page.svelte', source: ordersSource },
+  { name: 'examples/sales/+page.svelte', source: salesSource }
 ];
 
 function importedSpecifiers(source: string): string[] {
@@ -80,6 +86,7 @@ describe('examples gallery', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Composed pages' })).toBeTruthy();
     expect(screen.getByText(/not exported/)).toBeTruthy();
+    expect(screen.getAllByRole('link', { name: /^Open the .+ scene$/ })).toHaveLength(5);
 
     const operations = screen.getByRole('link', { name: /Open the Operations scene/ });
     expect(operations.getAttribute('href')).toBe('/examples/operations');
@@ -89,6 +96,12 @@ describe('examples gallery', () => {
 
     const settings = screen.getByRole('link', { name: /Open the Settings scene/ });
     expect(settings.getAttribute('href')).toBe('/examples/settings');
+
+    const orders = screen.getByRole('link', { name: /Open the Orders scene/ });
+    expect(orders.getAttribute('href')).toBe('/examples/orders');
+
+    const sales = screen.getByRole('link', { name: /Open the Sales scene/ });
+    expect(sales.getAttribute('href')).toBe('/examples/sales');
   });
 });
 
@@ -259,6 +272,111 @@ describe('settings example', () => {
       screen.getByText('This scene has hidden the workspace locally. Reloading brings it back.')
     ).toBeTruthy();
     expect(screen.getAllByText('Workspace deleted').length).toBeGreaterThan(0);
+  });
+});
+
+describe('orders example', () => {
+  it('renders the shell, the dashboard figures, the runs table and the filter', () => {
+    render(Orders);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Orders' })).toBeTruthy();
+    expect(screen.getByRole('main').id).toBe('fw-main');
+    expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
+    expect(screen.getByText('Attention')).toBeTruthy();
+    expect(screen.getByRole('tablist', { name: 'Orders sections' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Dashboard' })).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Run detail' })).toBeTruthy();
+    expect(screen.getByText('128')).toBeTruthy();
+    expect(screen.getByRole('table', { name: "Today's runs" })).toBeTruthy();
+    expect(screen.getByRole('switch', { name: 'Show cancelled' })).toBeTruthy();
+  });
+
+  it('changes every figure and the table note with the report window', async () => {
+    render(Orders);
+
+    expect(screen.getByText('128')).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('radio', { name: 'Week' }));
+
+    expect(screen.getByText('604')).toBeTruthy();
+    expect(screen.queryByText('128')).toBeNull();
+    expect(screen.getByRole('table', { name: "This week's runs" })).toBeTruthy();
+    expect(screen.getByText(/Showing this week/)).toBeTruthy();
+  });
+
+  it('shows the cancelled run only when the switch is on', async () => {
+    render(Orders);
+
+    expect(screen.queryByText('Cancelled by the sender six minutes after delivery.')).toBeNull();
+
+    await fireEvent.click(screen.getByRole('switch', { name: 'Show cancelled' }));
+
+    expect(
+      screen.getByText('Cancelled by the sender six minutes after delivery.')
+    ).toBeTruthy();
+  });
+
+  it('opens the run detail, the events accordion and returns to the dashboard', async () => {
+    render(Orders);
+
+    await fireEvent.click(screen.getByRole('tab', { name: 'Run detail' }));
+
+    expect(screen.getByText('Run 2046')).toBeTruthy();
+    expect(screen.getByText('TCK-88')).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Run pipeline' })).toBeTruthy();
+    expect(screen.getByText('4 lines need review')).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Product matches' })).toBeTruthy();
+
+    const matchSummary = screen.getByText('Product match');
+    expect(matchSummary.getAttribute('aria-expanded')).toBe('false');
+
+    await fireEvent.click(matchSummary);
+    await tick();
+
+    expect(matchSummary.getAttribute('aria-expanded')).toBe('true');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Back to dashboard' }));
+
+    expect(screen.getByRole('table', { name: "Today's runs" })).toBeTruthy();
+    expect(screen.queryByText('Run 2046')).toBeNull();
+  });
+});
+
+describe('sales example', () => {
+  it('renders the shell, the figures, targets, products, channels and recent sales', () => {
+    render(Sales);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Sales' })).toBeTruthy();
+    expect(screen.getByRole('main').id).toBe('fw-main');
+    expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
+    expect(screen.getByText('£48,210')).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: 'Revenue to target' })).toBeTruthy();
+    expect(screen.getByRole('progressbar', { name: 'Units to target' })).toBeTruthy();
+    expect(screen.getByRole('meter', { name: 'Direct share' })).toBeTruthy();
+    expect(screen.getByRole('meter', { name: 'Marketplace share' })).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Top products' })).toBeTruthy();
+    expect(screen.getByRole('list', { name: 'Recent sales' })).toBeTruthy();
+  });
+
+  it('changes every figure, product row, channel share and sale with the period', async () => {
+    render(Sales);
+
+    expect(screen.getByText('£48,210')).toBeTruthy();
+    expect(screen.getByText('£18,540')).toBeTruthy();
+    expect(screen.getByText('46%')).toBeTruthy();
+    expect(screen.getByText('Order SO-1180')).toBeTruthy();
+
+    await fireEvent.click(screen.getByRole('radio', { name: 'Week' }));
+
+    expect(screen.getByText('£286,400')).toBeTruthy();
+    expect(screen.queryByText('£48,210')).toBeNull();
+    expect(screen.getByText('£129,780')).toBeTruthy();
+    expect(screen.queryByText('£18,540')).toBeNull();
+    expect(screen.getByText('44%')).toBeTruthy();
+    expect(screen.queryByText('46%')).toBeNull();
+    expect(screen.getByText('Order SO-1240')).toBeTruthy();
+    expect(screen.queryByText('Order SO-1180')).toBeNull();
+    expect(screen.getByText(/Showing this week/)).toBeTruthy();
   });
 });
 
