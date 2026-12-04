@@ -16,10 +16,14 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 - `AppShell` now owns uniform page padding on every side, so scenes and docs pages align with the shell bar without their own bottom padding.
 - `Switch` uses pill geometry and a round thumb independent of the active corner preset, and the checked thumb now reaches the track edge.
+- `Button` gains a `block` option. The Intake Checks action uses it so the button spans the card body.
+- `Stepper` draws one rail from the first marker to the last. The horizontal track now spans the content width and fills to the current step.
 
 ### Fixed
 
 - The Intake discrepancy alert now says "1 line needs review" instead of "1 lines need review".
+- The Intake Checks panel uses one gap and a full-width action, so the stat tiles, alert and button share the same margins.
+- Clicking an Orders run row opens that run's detail. The detail loads the clicked run's data instead of a fixed sample.
 
 No component, runtime dependency, design token or colour pair was added. The component count stays 52. Both new scenes are illustrative and are not exported from the package.
 
