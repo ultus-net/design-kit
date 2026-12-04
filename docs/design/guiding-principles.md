@@ -16,8 +16,9 @@ choice; it is debt that shows up as a crooked page later.
 These principles cover the docs pages and the example scenes. The navigation
 rail is anchored to the left edge and is the named exception to block centring.
 The content column beside it caps at `--fw-breakpoint-design` (1400px) and
-centres in the remaining width. A reading page puts its header and prose on one
-centred 78ch measure. Example scenes use `AppShell`, which caps at
+centres in the remaining width. Every kit page shares one frame: the header and
+top-level blocks fill that column, and prose caps at 78ch from the same start
+edge. Example scenes use `AppShell`, which caps at
 `--fw-breakpoint-max` and centres. When a rule says "page", it means both.
 
 ## The rules
@@ -36,7 +37,8 @@ centred 78ch measure. Example scenes use `AppShell`, which caps at
 - Every page header adds 32px below itself: `--fw-space-5` plus
   `--fw-space-3`. The docs shell expresses it as one margin. A scene expresses
   it as the root gap plus the header margin.
-- Top-level blocks on a page use `--fw-space-5`.
+- Top-level blocks repeat the header gap: 32px, `--fw-space-5` plus
+  `--fw-space-3`.
 - Scene headers carry `margin-block-end: var(--fw-space-3)` on top of the scene
   root gap. Every scene header text wrapper caps at `max-width: 60ch`.
 - Internal reading rhythm (prose section gaps, component gaps) is a separate
@@ -50,8 +52,10 @@ centred 78ch measure. Example scenes use `AppShell`, which caps at
   centring.
 - The docs content column caps at `--fw-breakpoint-design` and centres in the
   remaining width.
-- A reading page puts its page header and prose on one centred 78ch measure.
-- The examples gallery centres its 60ch header and 48rem grid.
+- Every kit page fills the content column with its header and top-level
+  blocks. No page owns a narrower or centred frame.
+- Prose caps at 78ch from the page start edge, so a reading column stays
+  readable without moving the page frame.
 - `AppShell` is the scene reference: `min(100%, --fw-breakpoint-max)` with
   `margin: 0 auto`.
 - Left-aligned prose and form columns remain valid when their start edge aligns
@@ -114,6 +118,9 @@ centred 78ch measure. Example scenes use `AppShell`, which caps at
 - `npm test` also asserts every kit page imports `PageHeader`, the global scale
   sets display-3 for `h2` and display-4 for `h3`, and inline code stays on the
   0.875em ratio.
+- `npm test` also asserts the header and top-level blocks share
+  `--docs-page-gap`, prose caps at 78ch with no auto margin, and no kit page
+  declares its own `.block` frame or nav border.
 - `npm run check` reports zero errors and zero warnings.
 - `npm run contrast` and `npm run tokens` are unchanged.
 
@@ -125,9 +132,13 @@ At 1440 and 420, light and dark, plus the 900 and 767 breakpoint edges:
   in the remaining width;
 - page left padding equals page right padding, within 1px;
 - card text insets equal left and right, within 1px;
-- the header-to-content gap is 32px on every page, within 1px;
-- the reading page header and prose share a centre, within 1px;
-- the gallery block is centred, within 1px;
+- the header-to-content gap and the top-level block gap are 32px on every
+  page, within 1px;
+- every page header and top-level block shares the content column's start and
+  end edges, within 1px;
+- prose stops at 78ch from the page start edge, within 1px;
+- every navigation item shares one box; the active item does not shift its
+  text, within 1px;
 - the Intake Checks and Lines to count cards share a bottom edge, within 1px;
 - the DatePicker popover centre equals the field-row centre, within 1px;
 - page headers, section headings, body copy and inline code match the type

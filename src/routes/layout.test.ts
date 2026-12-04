@@ -20,4 +20,14 @@ describe('docs layout', () => {
   it('lets example scenes use the full width', () => {
     expect(cssBlock(layout, '.docs--scene .docs__content')).toContain('padding: 0');
   });
+
+  it('gives every navigation item one box', () => {
+    const link = cssBlock(layout, '.docs__nav a');
+    expect(link).toContain('padding: var(--fw-space-2) var(--fw-space-3)');
+    expect(link).not.toContain('border-left');
+
+    const active = cssBlock(layout, ".docs__nav a[aria-current='page']");
+    expect(active).toContain('box-shadow: inset 3px 0 0 var(--fw-accent)');
+    expect(active).not.toContain('border-left');
+  });
 });

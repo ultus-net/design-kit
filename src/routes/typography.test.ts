@@ -39,4 +39,25 @@ describe('kit page typography', () => {
   it('sets inline code on one ratio', () => {
     expect(cssBlock(appCss, 'code, pre')).toContain('font-size: 0.875em');
   });
+
+  it('gives every kit page one frame and one rhythm', () => {
+    expect(appCss).toContain(
+      '--docs-page-gap: calc(var(--fw-space-5) + var(--fw-space-3))'
+    );
+    expect(cssBlock(appCss, '.page-head')).toContain(
+      'margin-block-end: var(--docs-page-gap)'
+    );
+    expect(cssBlock(appCss, '.block')).toContain('margin-block-end: var(--docs-page-gap)');
+
+    const prose = cssBlock(appCss, '.prose');
+    expect(prose).toContain('max-width: 78ch');
+    expect(prose).not.toContain('margin-inline');
+    expect(appCss).not.toContain(':has(+ .prose)');
+    expect(appCss).not.toContain('.page-head + .prose');
+
+    for (const [path, source] of kitPages) {
+      expect(source, path).not.toMatch(/\.block\s*\{/);
+      expect(source, path).not.toContain('margin-inline: auto');
+    }
+  });
 });

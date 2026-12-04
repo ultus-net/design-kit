@@ -79,20 +79,9 @@
 {/each}
 
 <style>
-  .block {
-    display: grid;
-    gap: var(--fw-space-3);
-    margin-bottom: var(--fw-space-8);
-  }
-
   .block.active {
     border-left: 2px solid var(--fw-accent);
     padding-left: var(--fw-space-4);
-  }
-
-  .block h2 {
-    font-size: var(--fw-font-size-display-3);
-    line-height: var(--fw-line-height-display-3);
   }
 
   .samples {

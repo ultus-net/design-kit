@@ -135,7 +135,7 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--fw-space-4);
-    margin-top: var(--fw-space-5);
+    margin-top: var(--docs-page-gap);
   }
 
   .card-copy {
@@ -149,7 +149,7 @@
   .notes {
     display: grid;
     gap: var(--fw-space-3);
-    margin-top: var(--fw-space-5);
+    margin-top: var(--docs-page-gap);
     padding-top: var(--fw-space-5);
     border-top: 1px solid var(--fw-border);
   }

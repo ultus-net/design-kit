@@ -3,13 +3,11 @@
   import PageHeader from '../_PageHeader.svelte';
 </script>
 
-<div class="examples-head">
-  <PageHeader
-    eyebrow="Examples"
-    title="Composed pages"
-    lede="Illustrative scenes built from public components only. They show how the pieces fit together and are not exported from the package."
-  />
-</div>
+<PageHeader
+  eyebrow="Examples"
+  title="Composed pages"
+  lede="Illustrative scenes built from public components only. They show how the pieces fit together and are not exported from the package."
+/>
 
 <div class="examples-grid">
   <Card title="Operations">
@@ -55,16 +53,10 @@
 </div>
 
 <style>
-  .examples-head {
-    max-width: 60ch;
-    margin-inline: auto;
-  }
-
   .examples-grid {
     display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--fw-space-4);
-    max-width: 48rem;
-    margin-inline: auto;
   }
 
   .examples-card__body {

@@ -67,7 +67,7 @@
   </ul>
 </section>
 
-<section class="prose">
+<section class="block prose">
   <h2>Usage notes</h2>
   <ul>
     <li>Bricolage Grotesque and JetBrains Mono are licensed under the SIL Open Font License 1.1.</li>
@@ -78,17 +78,6 @@
 </section>
 
 <style>
-  .block {
-    display: grid;
-    gap: var(--fw-space-3);
-    margin-bottom: var(--fw-space-8);
-  }
-
-  .block h2 {
-    font-size: var(--fw-font-size-display-3);
-    line-height: var(--fw-line-height-display-3);
-  }
-
   .assets {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));

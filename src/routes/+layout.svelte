@@ -191,7 +191,7 @@
 
   .docs__nav a[aria-current='page'] {
     background: var(--fw-raised);
-    border-left: 3px solid var(--fw-accent);
+    box-shadow: inset 3px 0 0 var(--fw-accent);
     font-weight: var(--fw-weight-semibold);
   }
 

@@ -14,8 +14,10 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 ### Fixed
 
 - Every example scene header shares the same `margin-block-end` and `max-width`, so the header-to-content gap is identical across Operations, Intake, Settings, Orders and Sales.
-- The docs pages follow the same space rules as the scenes. The navigation rail stays anchored to the left edge, the content column caps at `--fw-breakpoint-design` and centres in the remaining width, and a reading page centres its header and prose on one 78ch measure. Scene pages render without the inner cap, so the `AppShell` top banner spans the viewport. The home hero and card grid no longer stretch past the content edge on a wide viewport.
-- The examples gallery centres its 60ch header and 48rem grid.
+- Every kit page shares one frame. The navigation rail stays anchored to the left edge, the content column caps at `--fw-breakpoint-design` and centres in the remaining width, and the page header and top-level blocks fill that column. Prose caps at 78ch from the same start edge. Scene pages render without the inner cap, so the `AppShell` top banner spans the viewport.
+- The header-to-content gap and the top-level block gap are one value, `--docs-page-gap` (32px). The home hero, card grid and notes, and the Profiles switcher repeat the same gap, so no page drifts from the rhythm.
+- Navigation items share one box. The active item uses an inset box-shadow instead of a left border, so selecting a page does not shift its label.
+- The examples gallery uses `PageHeader` and a full-width card grid. The gallery no longer owns a centred 60ch header or 48rem frame.
 - The kit pages now share one type scale. The home card copy and What ships list were body-xs and are now body-s. The examples gallery uses `PageHeader` instead of a display-2 custom header. `h3` no longer falls back to 18.72px on Typography and Cheatsheet. Asset cards and the spacing scale use body-xs.
 - `Alert` compensates its 3px status accent with 2px less start padding, so both border-to-content insets measure 17px. `DatePicker` anchors its calendar to the field row, and a non-dismissible `Tag` uses equal inline insets.
 - The Intake Checks card fills the left column height, so its bottom edge lines up with the Lines to count card. The stat tiles, alert and action now share one even gap instead of collecting the spare height in one void.
