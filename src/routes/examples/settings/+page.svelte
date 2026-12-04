@@ -333,7 +333,6 @@
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: var(--fw-space-5);
-    padding-block-end: var(--fw-space-10);
   }
 
   .settings-brand__divider {

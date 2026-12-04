@@ -81,7 +81,7 @@
     padding: var(--fw-space-1);
     border: none;
     background: transparent;
-    border-radius: var(--fw-radius-full);
+    border-radius: var(--fw-space-5);
     cursor: pointer;
   }
 
@@ -100,7 +100,7 @@
     width: var(--fw-space-8);
     height: var(--fw-space-5);
     padding: var(--fw-space-1);
-    border-radius: var(--fw-radius-full);
+    border-radius: var(--fw-space-5);
     background: var(--fw-border-strong);
     transition: background var(--fw-motion-fast) var(--fw-motion-ease);
   }
@@ -116,13 +116,13 @@
   .fw-switch__thumb {
     width: var(--fw-space-4);
     height: var(--fw-space-4);
-    border-radius: var(--fw-radius-full);
+    border-radius: 50%;
     background: var(--fw-raised);
     transition: transform var(--fw-motion-fast) var(--fw-motion-ease);
   }
 
   .fw-switch__control[aria-checked='true'] .fw-switch__thumb {
-    transform: translateX(var(--fw-space-3));
+    transform: translateX(var(--fw-space-4));
   }
 
   .fw-switch__hint {

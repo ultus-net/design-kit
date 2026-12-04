@@ -62,6 +62,9 @@
   const unitsShort = $derived(
     differences.reduce((total, line) => total + Math.max(0, line.ordered - line.counted), 0)
   );
+  const reviewLabel = $derived(
+    differences.length === 1 ? '1 line needs review' : `${differences.length} lines need review`
+  );
 
   const status = $derived<{ variant: Tone; label: string }>(
     posted
@@ -162,27 +165,31 @@
 
       <div class="intake-side" id="checks">
         <Card title="Checks">
-          <div class="intake-stats">
-            <Stat label="Lines matched" value={`${matched}/${lines.length}`} delta="Against the note" tone={differences.length ? 'warning' : 'success'} />
-            <Stat label="Units short" value={unitsShort} delta={unitsShort ? 'Raise a claim' : 'No claim'} tone={unitsShort ? 'warning' : 'success'} />
-            <Stat label="Dock" value={dock} delta="Receiving bay" tone="neutral" />
+          <div class="intake-checks">
+            <div class="intake-stats">
+              <Stat label="Lines matched" value={`${matched}/${lines.length}`} delta="Against the note" tone={differences.length ? 'warning' : 'success'} />
+              <Stat label="Units short" value={unitsShort} delta={unitsShort ? 'Raise a claim' : 'No claim'} tone={unitsShort ? 'warning' : 'success'} />
+              <Stat label="Dock" value={dock} delta="Receiving bay" tone="neutral" />
+            </div>
+
+            {#if posted}
+              <Alert variant="success" title="Intake posted">
+                The count is locked and stock has been updated.
+              </Alert>
+            {:else if differences.length}
+              <Alert variant="warning" title={reviewLabel}>
+                Adjust the counts or post with a variance. The variance stays on the record.
+              </Alert>
+            {:else}
+              <Alert variant="success" title="Every line matches">
+                The count matches the delivery note, so the intake can be posted.
+              </Alert>
+            {/if}
+
+            <Button block disabled={posted} onclick={() => (confirmOpen = true)}>
+              Post intake
+            </Button>
           </div>
-
-          {#if posted}
-            <Alert variant="success" title="Intake posted">
-              The count is locked and stock has been updated.
-            </Alert>
-          {:else if differences.length}
-            <Alert variant="warning" title={`${differences.length} lines need review`}>
-              Adjust the counts or post with a variance. The variance stays on the record.
-            </Alert>
-          {:else}
-            <Alert variant="success" title="Every line matches">
-              The count matches the delivery note, so the intake can be posted.
-            </Alert>
-          {/if}
-
-          <Button disabled={posted} onclick={() => (confirmOpen = true)}>Post intake</Button>
         </Card>
       </div>
     </div>
@@ -202,7 +209,6 @@
   .intake {
     display: grid;
     gap: var(--fw-space-5);
-    padding-block-end: var(--fw-space-10);
   }
 
   .intake-brand__divider {
@@ -301,10 +307,14 @@
     padding-block-end: var(--fw-space-3);
   }
 
+  .intake-checks {
+    display: grid;
+    gap: var(--fw-space-4);
+  }
+
   .intake-stats {
     display: grid;
-    gap: var(--fw-space-3);
-    margin-block-end: var(--fw-space-4);
+    gap: var(--fw-space-4);
   }
 
   @media (max-width: 900px) {
