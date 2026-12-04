@@ -32,6 +32,7 @@
 
   interface Run {
     id: string;
+    reference: string;
     time: string;
     sender: string;
     subject: string;
@@ -102,6 +103,7 @@
   const runs: Run[] = [
     {
       id: 'r1',
+      reference: 'PO-2048',
       time: '09:42',
       sender: 'orders@omoro-paper.example',
       subject: 'PO-2048 blueprint grid',
@@ -111,6 +113,7 @@
     },
     {
       id: 'r2',
+      reference: 'PO-2047',
       time: '09:38',
       sender: 'sales@northwind.example',
       subject: 'PO-2047 drafting film',
@@ -120,6 +123,7 @@
     },
     {
       id: 'r3',
+      reference: 'PO-2046',
       time: '09:31',
       sender: 'buyer@oxide.example',
       subject: 'PO-2046 oxide wash',
@@ -129,6 +133,7 @@
     },
     {
       id: 'r4',
+      reference: 'PO-2045',
       time: '09:24',
       sender: 'accounts@ledger.example',
       subject: 'PO-2045 ledger tape',
@@ -139,6 +144,7 @@
     },
     {
       id: 'r5',
+      reference: 'PO-2044',
       time: '09:18',
       sender: 'ops@whiteprint.example',
       subject: 'PO-2044 whiteprint roll',
@@ -208,41 +214,49 @@
     { id: 'complete', label: 'Complete', description: 'Run closed' }
   ];
 
-  const summaryItems = [
-    { term: 'Created', description: '2026-12-04 09:31' },
-    { term: 'Updated', description: '2026-12-04 09:36' },
-    { term: 'PO', description: 'PO-2046' },
-    { term: 'Lines', description: '12' },
-    { term: 'Sales order', description: 'SO-1180' },
-    { term: 'Ticket', description: 'TCK-88' },
-    { term: 'Customer', description: 'Oxide Supply' },
-    { term: 'Sender', description: 'buyer@oxide.example' },
-    { term: 'Subject', description: 'PO-2046 oxide wash' }
-  ];
-
-  const outputItems = [
-    { term: 'Result', description: 'Posted with review' },
-    { term: 'Posted lines', description: '8' },
-    { term: 'Failed lines', description: '4' },
-    { term: 'Cancelled lines', description: '0' }
-  ];
-
   const eventItems = [
     { id: 'ingest', title: 'Email ingested' },
     { id: 'match', title: 'Product match' },
     { id: 'post', title: 'Posted' }
   ];
 
+  const pipelineStage: Record<string, string> = {
+    Posted: 'complete',
+    Review: 'match',
+    Rejected: 'post',
+    Cancelled: 'ingest'
+  };
+
   let tab = $state('dashboard');
   let range = $state('today');
   let showCancelled = $state(false);
   let openEvents = $state(['ingest']);
+  let selectedId = $state('r3');
 
   const stats = $derived(windows[range]);
   const visibleRuns = $derived(
     showCancelled ? runs : runs.filter((run) => run.result !== 'Cancelled')
   );
   const reviewRuns = runs.filter((run) => run.result === 'Review').length;
+  const selected = $derived(runs.find((run) => run.id === selectedId) ?? runs[0]);
+  const needsReview = $derived(selected.result === 'Review');
+  const summaryItems = $derived([
+    { term: 'Reference', description: selected.reference },
+    { term: 'Time', description: selected.time },
+    { term: 'Sender', description: selected.sender },
+    { term: 'Subject', description: selected.subject },
+    { term: 'Result', description: selected.result }
+  ]);
+  const outputItems = $derived([
+    { term: 'Result', description: selected.result },
+    { term: 'Comment', description: selected.comment }
+  ]);
+
+  function openRun(event: MouseEvent, run: Run) {
+    event.preventDefault();
+    selectedId = run.id;
+    tab = 'run';
+  }
 </script>
 
 {#snippet brand()}
@@ -254,7 +268,7 @@
 {/snippet}
 
 {#snippet pipelineAction()}
-  <Badge variant="warning">4 lines need review</Badge>
+  {#if needsReview}<Badge variant="warning">4 lines need review</Badge>{/if}
 {/snippet}
 
 <AppShell brand={brand} actions={shellActions}>
@@ -331,10 +345,18 @@
                   </thead>
                   <tbody>
                     {#each visibleRuns as run (run.id)}
-                      <tr>
+                      <tr class="orders-row">
                         <td><span class="orders-time">{run.time}</span></td>
                         <td>{run.sender}</td>
-                        <td>{run.subject}</td>
+                        <td>
+                          <a
+                            class="orders-row__open"
+                            href="#runs"
+                            onclick={(event) => openRun(event, run)}
+                          >
+                            {run.subject}
+                          </a>
+                        </td>
                         <td><Badge variant={run.tone}>{run.result}</Badge></td>
                         <td class="orders-comment">{run.comment}</td>
                       </tr>
@@ -350,7 +372,7 @@
               <Button variant="secondary" size="sm" onclick={() => (tab = 'dashboard')}>
                 Back to dashboard
               </Button>
-              <p class="orders-detail-bar__ref">Run 2046</p>
+              <p class="orders-detail-bar__ref">Run {selected.reference}</p>
             </div>
 
             <div class="orders-detail-grid">
@@ -370,7 +392,11 @@
             </Card>
 
             <Card title="Pipeline" actions={pipelineAction}>
-              <Stepper label="Run pipeline" steps={pipelineSteps} current="complete" />
+              <Stepper
+                label="Run pipeline"
+                steps={pipelineSteps}
+                current={pipelineStage[selected.result] ?? 'ingest'}
+              />
             </Card>
 
             <Card title="Events">
@@ -380,54 +406,58 @@
                     <DescriptionList
                       layout="inline"
                       items={[
-                        { term: 'Received', description: '2026-12-04 09:31' },
-                        { term: 'Sender', description: 'buyer@oxide.example' },
-                        { term: 'Subject', description: 'PO-2046 oxide wash' },
-                        { term: 'Attachments', description: 'PO-2046.pdf' }
+                        { term: 'Received', description: `2026-12-04 ${selected.time}` },
+                        { term: 'Sender', description: selected.sender },
+                        { term: 'Subject', description: selected.subject },
+                        { term: 'Attachments', description: `${selected.reference}.pdf` }
                       ]}
                     />
                   {:else if id === 'match'}
                     <DescriptionList
                       layout="inline"
                       items={[
-                        { term: 'Matched', description: '8 of 12 lines' },
-                        { term: 'Needs review', description: '4 lines' },
+                        {
+                          term: 'Matched',
+                          description: needsReview ? '8 of 12 lines' : 'All lines matched'
+                        },
+                        { term: 'Needs review', description: needsReview ? '4 lines' : 'None' },
                         { term: 'Method', description: 'Supplier catalogue rule' },
                         { term: 'Rule', description: 'Oxide products by code' }
                       ]}
                     />
-                    <div class="orders-match">
-                      <Table caption="Product matches">
-                        <thead>
-                          <tr>
-                            <th scope="col">Item</th>
-                            <th scope="col">Input</th>
-                            <th scope="col">Matched</th>
-                            <th scope="col">Status</th>
-                            <th scope="col" class="is-numeric">Qty</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {#each matches as match (match.id)}
+                    {#if needsReview}
+                      <div class="orders-match">
+                        <Table caption="Product matches">
+                          <thead>
                             <tr>
-                              <td>{match.item}</td>
-                              <td><span class="orders-time">{match.input}</span></td>
-                              <td>{match.matched}</td>
-                              <td><Badge variant={match.tone}>{match.status}</Badge></td>
-                              <td class="is-numeric">{match.qty}</td>
+                              <th scope="col">Item</th>
+                              <th scope="col">Input</th>
+                              <th scope="col">Matched</th>
+                              <th scope="col">Status</th>
+                              <th scope="col" class="is-numeric">Qty</th>
                             </tr>
-                          {/each}
-                        </tbody>
-                      </Table>
-                    </div>
+                          </thead>
+                          <tbody>
+                            {#each matches as match (match.id)}
+                              <tr>
+                                <td>{match.item}</td>
+                                <td><span class="orders-time">{match.input}</span></td>
+                                <td>{match.matched}</td>
+                                <td><Badge variant={match.tone}>{match.status}</Badge></td>
+                                <td class="is-numeric">{match.qty}</td>
+                              </tr>
+                            {/each}
+                          </tbody>
+                        </Table>
+                      </div>
+                    {/if}
                   {:else}
                     <DescriptionList
                       layout="inline"
                       items={[
-                        { term: 'Result', description: 'Posted with review' },
-                        { term: 'Posted', description: '8 lines' },
-                        { term: 'Failed', description: '4 lines' },
-                        { term: 'Posted at', description: '2026-12-04 09:36' }
+                        { term: 'Result', description: selected.result },
+                        { term: 'Comment', description: selected.comment },
+                        { term: 'Time', description: `2026-12-04 ${selected.time}` }
                       ]}
                     />
                   {/if}
@@ -531,6 +561,37 @@
     font-family: var(--fw-font-body);
     font-size: var(--fw-font-size-body-xs);
     line-height: var(--fw-line-height-body-xs);
+  }
+
+  .orders-row {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .orders-row:hover {
+    background: var(--fw-sunken);
+  }
+
+  .orders-row__open {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .orders-row__open:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* Stretch the anchor over the row so the whole row is a native link. */
+  .orders-row__open::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .orders-row__open:focus-visible {
+    outline: 2px solid var(--fw-focus);
+    outline-offset: 2px;
   }
 
   .orders-time {

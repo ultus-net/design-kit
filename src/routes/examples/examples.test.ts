@@ -316,16 +316,17 @@ describe('orders example', () => {
     ).toBeTruthy();
   });
 
-  it('opens the run detail, the events accordion and returns to the dashboard', async () => {
+  it('opens the run detail from a row and returns to the dashboard', async () => {
     render(Orders);
 
-    await fireEvent.click(screen.getByRole('tab', { name: 'Run detail' }));
+    await fireEvent.click(screen.getByRole('link', { name: 'PO-2046 oxide wash' }));
 
-    expect(screen.getByText('Run 2046')).toBeTruthy();
-    expect(screen.getByText('TCK-88')).toBeTruthy();
+    expect(screen.getByRole('tab', { name: 'Run detail' }).getAttribute('aria-selected')).toBe(
+      'true'
+    );
+    expect(screen.getByText('Run PO-2046')).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Run pipeline' })).toBeTruthy();
     expect(screen.getByText('4 lines need review')).toBeTruthy();
-    expect(screen.getByRole('table', { name: 'Product matches' })).toBeTruthy();
 
     const matchSummary = screen.getByText('Product match');
     expect(matchSummary.getAttribute('aria-expanded')).toBe('false');
@@ -334,11 +335,43 @@ describe('orders example', () => {
     await tick();
 
     expect(matchSummary.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByRole('table', { name: 'Product matches' })).toBeTruthy();
 
     await fireEvent.click(screen.getByRole('button', { name: 'Back to dashboard' }));
 
     expect(screen.getByRole('table', { name: "Today's runs" })).toBeTruthy();
-    expect(screen.queryByText('Run 2046')).toBeNull();
+    expect(screen.queryByText('Run PO-2046')).toBeNull();
+  });
+
+  it('shows the clicked run in the detail, not a fixed sample', async () => {
+    render(Orders);
+
+    await fireEvent.click(screen.getByRole('link', { name: 'PO-2048 blueprint grid' }));
+
+    expect(screen.getByText('Run PO-2048')).toBeTruthy();
+    expect(screen.queryByText('Run PO-2046')).toBeNull();
+    expect(screen.getByText('PO-2048')).toBeTruthy();
+    expect(screen.queryByText('4 lines need review')).toBeNull();
+  });
+
+  it('opens every visible run with its own reference', async () => {
+    render(Orders);
+
+    const visibleRuns = [
+      ['PO-2048 blueprint grid', 'Run PO-2048'],
+      ['PO-2047 drafting film', 'Run PO-2047'],
+      ['PO-2046 oxide wash', 'Run PO-2046'],
+      ['PO-2045 ledger tape', 'Run PO-2045']
+    ];
+
+    for (const [subject, reference] of visibleRuns) {
+      await fireEvent.click(screen.getByRole('link', { name: subject }));
+
+      expect(screen.getByText(reference)).toBeTruthy();
+      expect(screen.getByRole('list', { name: 'Run pipeline' })).toBeTruthy();
+
+      await fireEvent.click(screen.getByRole('button', { name: 'Back to dashboard' }));
+    }
   });
 });
 

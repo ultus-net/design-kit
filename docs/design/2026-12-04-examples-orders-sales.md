@@ -102,6 +102,8 @@ Route: `/examples/orders`.
 ### Interactions
 
 - Dashboard and Run detail switch through `Tabs`.
+- Clicking a run row opens the Run detail with that run's data, including its
+  pipeline stage. Every run row carries a real stretched anchor.
 - The report window segment changes every dashboard figure and the table note.
 - "Show cancelled" adds or removes the cancelled run.
 - "Back to dashboard" returns to the first tab.
