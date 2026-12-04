@@ -67,7 +67,7 @@
     gap: var(--fw-space-3) var(--fw-space-5);
     width: min(100%, var(--fw-breakpoint-max));
     margin: 0 auto;
-    padding: var(--fw-space-3) var(--fw-space-4);
+    padding: var(--fw-space-3) var(--fw-space-6);
   }
 
   .fw-shell__brand {
@@ -110,16 +110,16 @@
   .fw-shell__main {
     width: min(100%, var(--fw-breakpoint-max));
     margin: 0 auto;
-    padding: var(--fw-space-6) var(--fw-space-4);
+    padding: var(--fw-space-6);
   }
 
   @media (max-width: 767px) {
     .fw-shell__bar {
-      padding: var(--fw-space-2) var(--fw-space-3);
+      padding: var(--fw-space-2) var(--fw-space-4);
     }
 
     .fw-shell__main {
-      padding: var(--fw-space-5) var(--fw-space-3);
+      padding: var(--fw-space-4);
     }
   }
 </style>

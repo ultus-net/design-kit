@@ -205,7 +205,6 @@
   .intake {
     display: grid;
     gap: var(--fw-space-5);
-    padding-block-end: var(--fw-space-10);
   }
 
   .intake-brand__divider {
