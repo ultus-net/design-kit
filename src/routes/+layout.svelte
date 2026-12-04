@@ -55,6 +55,7 @@
     { href: '/components', label: 'Components' },
     { href: '/examples', label: 'Examples' },
     { href: '/assets', label: 'Assets' },
+    { href: '/principles', label: 'Principles' },
     { href: '/guidelines', label: 'Guidelines' },
     { href: '/cheatsheet', label: 'Cheatsheet' }
   ];
@@ -116,7 +117,13 @@
   {/if}
 
   <div class="docs__content">
-    {@render children()}
+    {#if isScene}
+      {@render children()}
+    {:else}
+      <div class="docs__inner">
+        {@render children()}
+      </div>
+    {/if}
   </div>
 </div>
 
@@ -184,7 +191,7 @@
 
   .docs__nav a[aria-current='page'] {
     background: var(--fw-raised);
-    border-left: 3px solid var(--fw-accent);
+    box-shadow: inset 3px 0 0 var(--fw-accent);
     font-weight: var(--fw-weight-semibold);
   }
 
@@ -220,6 +227,13 @@
   .docs__content {
     min-width: 0;
     padding: var(--fw-space-8) var(--fw-space-7) var(--fw-space-12);
+  }
+
+  /* The navigation rail stays anchored left. Content is the centred block. */
+  .docs__inner {
+    width: 100%;
+    max-width: var(--fw-breakpoint-design);
+    margin-inline: auto;
   }
 
   @media (max-width: 900px) {

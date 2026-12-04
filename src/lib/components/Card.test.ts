@@ -39,4 +39,10 @@ describe('Card', () => {
     expect(container.querySelector('.fw-card__header')).toBeNull();
     expect(screen.getByText('42 calls')).toBeTruthy();
   });
+
+  it('fills the available height when asked', () => {
+    const { container } = render(Card, { props: { fill: true, children: body } });
+
+    expect(container.querySelector('.fw-card')?.classList.contains('fw-card--fill')).toBe(true);
+  });
 });

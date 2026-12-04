@@ -11,6 +11,7 @@
     { href: '/spacing', title: 'Spacing', body: 'The 4px rhythm, corner presets, breakpoints and motion.' },
     { href: '/components', title: 'Components', body: 'Fifty-two Svelte 5 components built on tokens only.' },
     { href: '/assets', title: 'Assets', body: 'Self-hosted font files and their licence.' },
+    { href: '/principles', title: 'Principles', body: 'The binding space and symmetry rules every page and component follows.' },
     { href: '/guidelines', title: 'Guidelines', body: 'The rules, the surfaces and the tells that mark generated work.' }
   ];
 </script>
@@ -25,8 +26,8 @@
     <Badge variant="success">Version {tokens.meta.version}</Badge>
     <h2>Every profile, both modes, every corner preset</h2>
     <p>
-      Blueprint, oxide and ledger are hand-authored in both modes. The contrast gate measures all 186
-      pairs and refuses a regression in any of them.
+      Blueprint, oxide, ledger and huntsman are hand-authored in both modes. The contrast gate
+      measures all 248 pairs and refuses a regression in any of them.
     </p>
     <div class="hero__actions">
       <Button href="/components">Browse components</Button>
@@ -64,7 +65,7 @@
     <li>Every profile in one <code>tokens.css</code>, selected with the <code>data-profile</code> attribute.</li>
     <li>Every corner preset, switchable with the <code>data-corners</code> attribute.</li>
     <li>Fifty-two Svelte 5 components, including a dense table and a native dialog.</li>
-    <li><code>npm run contrast</code> asserting 186 pairs across every profile and exiting non-zero on a failure.</li>
+    <li><code>npm run contrast</code> asserting 248 pairs across every profile and exiting non-zero on a failure.</li>
     <li><code>npm test</code> covering the token schema and the interactive components.</li>
   </ul>
 </section>
@@ -94,7 +95,7 @@
 
   .hero__copy p {
     color: var(--fw-text-muted);
-    max-width: 58ch;
+    max-width: 68ch;
   }
 
   .hero__actions {
@@ -134,29 +135,23 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--fw-space-4);
-    margin-top: var(--fw-space-6);
+    margin-top: var(--docs-page-gap);
   }
 
   .card-copy {
     color: var(--fw-text-muted);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   .card-link {
     margin-top: var(--fw-space-3);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   .notes {
     display: grid;
     gap: var(--fw-space-3);
-    margin-top: var(--fw-space-8);
+    margin-top: var(--docs-page-gap);
     padding-top: var(--fw-space-5);
     border-top: 1px solid var(--fw-border);
-  }
-
-  .notes h2 {
-    font-size: var(--fw-font-size-display-3);
   }
 
   .notes ul {
@@ -165,7 +160,6 @@
     margin: 0;
     padding-left: var(--fw-space-5);
     color: var(--fw-text-muted);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   @media (max-width: 900px) {

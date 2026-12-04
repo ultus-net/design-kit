@@ -4,6 +4,25 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+### Added
+
+- A `huntsman` palette profile, with light and dark modes. Hunter Forest and Hunterston Navy carry the surfaces, Crisp Thistle is the paper, Peat Charcoal is the dark anchor, Horn Crimson is the signal and Royal Huntsman Gold is the secondary accent. The contrast gate measures 248 pairs across four profiles and exits non-zero on a miss.
+- `Card` gains a `fill` option. It lays the card out as a flex column and lets the body grow, so a card can share a row height with its tallest neighbour.
+- Guiding principles at `/principles`, with the source record in `docs/design/guiding-principles.md`. The rules bind the docs pages and every example scene to equal insets by default, one vertical rhythm per page, centred content blocks, end-aligned sibling cards, overlays centred on the named anchor, named and compensated asymmetries, and one type scale per page role.
+- A kit type scale, recorded as principle 7: every kit page uses `PageHeader`, section headings use display-3 and display-4, narrative and card copy use body-s, supporting data uses body-xs, and inline code keeps the 0.875em mono ratio. A test asserts the shared header and heading scale across the kit pages.
+
+### Fixed
+
+- Every example scene header shares the same `margin-block-end` and `max-width`, so the header-to-content gap is identical across Operations, Intake, Settings, Orders and Sales.
+- Every kit page shares one frame. The navigation rail stays anchored to the left edge, the content column caps at `--fw-breakpoint-design` and centres in the remaining width, and the page header and top-level blocks fill that column. Prose caps at 78ch from the same start edge. Scene pages render without the inner cap, so the `AppShell` top banner spans the viewport.
+- The header-to-content gap and the top-level block gap are one value, `--docs-page-gap` (32px). The home hero, card grid and notes, and the Profiles switcher repeat the same gap, so no page drifts from the rhythm.
+- Navigation items share one box. The active item uses an inset box-shadow instead of a left border, so selecting a page does not shift its label.
+- The active profile and corner blocks keep the content start edge. The switcher is the single active indicator, and no block indents its heading, table or samples.
+- The examples gallery uses `PageHeader` and a full-width card grid. The gallery no longer owns a centred 60ch header or 48rem frame.
+- The kit pages now share one type scale. The home card copy and What ships list were body-xs and are now body-s. The examples gallery uses `PageHeader` instead of a display-2 custom header. `h3` no longer falls back to 18.72px on Typography and Cheatsheet. Asset cards and the spacing scale use body-xs.
+- `Alert` compensates its 3px status accent with 2px less start padding, so both border-to-content insets measure 17px. `DatePicker` anchors its calendar to the field row, and a non-dismissible `Tag` uses equal inline insets.
+- The Intake Checks card fills the left column height, so its bottom edge lines up with the Lines to count card. The stat tiles, alert and action now share one even gap instead of collecting the spare height in one void.
+
 ## [0.18.0] - 2026-12-04
 
 ### Added

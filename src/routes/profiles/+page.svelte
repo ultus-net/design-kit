@@ -30,7 +30,7 @@
 </div>
 
 {#each entries as [id, profile] (id)}
-  <section class="block" class:active={chrome.profile === id}>
+  <section class="block">
     <h2>{profile.label}</h2>
     <p>{profile.source}</p>
     <ul class="anchors">
@@ -95,7 +95,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: var(--fw-space-2);
-    margin-bottom: var(--fw-space-8);
+    margin-block-end: var(--docs-page-gap);
   }
 
   .switcher button {
@@ -112,22 +112,6 @@
     border-color: var(--fw-accent);
     background: var(--fw-accent);
     color: var(--fw-on-accent);
-  }
-
-  .block {
-    display: grid;
-    gap: var(--fw-space-3);
-    margin-bottom: var(--fw-space-8);
-  }
-
-  .block.active {
-    border-left: 2px solid var(--fw-accent);
-    padding-left: var(--fw-space-4);
-  }
-
-  .block h2 {
-    font-size: var(--fw-font-size-display-3);
-    line-height: var(--fw-line-height-display-3);
   }
 
   .block h3 {

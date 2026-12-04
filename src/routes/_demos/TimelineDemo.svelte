@@ -18,7 +18,7 @@
       id: 'passed',
       title: 'Contrast gate passed',
       time: '10:42:07',
-      body: '186 colour pairs across every profile and mode.'
+      body: '248 colour pairs across every profile and mode.'
     },
     {
       id: 'published',

@@ -6,6 +6,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -25,6 +26,16 @@ h4 {
   font-family: var(--fw-font-display);
   font-weight: var(--fw-weight-regular);
   line-height: 1.15;
+}
+
+h2 {
+  font-size: var(--fw-font-size-display-3);
+  line-height: var(--fw-line-height-display-3);
+}
+
+h3 {
+  font-size: var(--fw-font-size-display-4);
+  line-height: var(--fw-line-height-display-4);
 }
 
 p {
@@ -57,10 +68,21 @@ svg {
   color: var(--fw-text);
 }
 
+:root {
+  /* The header-to-content gap and the top-level block gap are one value. */
+  --docs-page-gap: calc(var(--fw-space-5) + var(--fw-space-3));
+}
+
 .page-head {
   display: grid;
   gap: var(--fw-space-3);
-  margin-bottom: var(--fw-space-7);
+  margin-block-end: var(--docs-page-gap);
+}
+
+.block {
+  display: grid;
+  gap: var(--fw-space-3);
+  margin-block-end: var(--docs-page-gap);
 }
 
 .eyebrow {
@@ -86,14 +108,10 @@ svg {
 
 .prose h2 {
   margin-top: var(--fw-space-5);
-  font-size: var(--fw-font-size-display-3);
-  line-height: var(--fw-line-height-display-3);
 }
 
 .prose h3 {
   margin-top: var(--fw-space-4);
-  font-size: var(--fw-font-size-display-4);
-  line-height: var(--fw-line-height-display-4);
 }
 
 .prose ul,

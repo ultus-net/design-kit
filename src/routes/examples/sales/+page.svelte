@@ -313,12 +313,13 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--fw-space-4);
+    margin-block-end: var(--fw-space-3);
   }
 
   .sales-head__text {
     display: grid;
     gap: var(--fw-space-2);
-    max-width: 58ch;
+    max-width: 60ch;
   }
 
   .sales-head__title {
