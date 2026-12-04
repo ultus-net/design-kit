@@ -60,5 +60,12 @@ describe('kit page typography', () => {
       expect(source, path).not.toContain('.block.active');
       expect(source, path).not.toContain('margin-inline: auto');
     }
+
+    const examples = pages['./examples/+page.svelte'] ?? '';
+    const gallery = cssBlock(examples, '.examples-grid');
+    expect(gallery).toContain('grid-template-columns');
+    expect(gallery).not.toContain('max-width');
+    expect(gallery).not.toContain('margin-inline');
+    expect(examples).not.toContain('examples-head');
   });
 });
