@@ -144,7 +144,16 @@ describe('intake example', () => {
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Intake progress' })).toBeTruthy();
     expect(screen.getByRole('spinbutton', { name: 'Blueprint grid' })).toBeTruthy();
-    expect(screen.getByText(/lines need review/)).toBeTruthy();
+    expect(screen.getByText('1 line needs review')).toBeTruthy();
+  });
+
+  it('pluralises the discrepancy alert when two lines differ', async () => {
+    render(Intake);
+
+    const film = screen.getByRole('spinbutton', { name: 'Drafting film' });
+    await fireEvent.input(film, { target: { value: '5' } });
+
+    expect(screen.getByText('2 lines need review')).toBeTruthy();
   });
 
   it('clears the discrepancy alert when every count matches', async () => {

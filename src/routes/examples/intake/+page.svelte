@@ -62,6 +62,9 @@
   const unitsShort = $derived(
     differences.reduce((total, line) => total + Math.max(0, line.ordered - line.counted), 0)
   );
+  const reviewLabel = $derived(
+    differences.length === 1 ? '1 line needs review' : `${differences.length} lines need review`
+  );
 
   const status = $derived<{ variant: Tone; label: string }>(
     posted
@@ -173,7 +176,7 @@
               The count is locked and stock has been updated.
             </Alert>
           {:else if differences.length}
-            <Alert variant="warning" title={`${differences.length} lines need review`}>
+            <Alert variant="warning" title={reviewLabel}>
               Adjust the counts or post with a variance. The variance stays on the record.
             </Alert>
           {:else}
