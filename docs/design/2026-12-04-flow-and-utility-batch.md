@@ -81,6 +81,9 @@ new colour pair. The component count moves 47 to 52.
   `current`.
 - A `current` id that matches no step leaves every step `upcoming` and sets no
   `aria-current`. The component never throws on unknown ids.
+- The horizontal rail spans the first marker to the last marker, so it ends on
+  the same margins as the content around it. The completed portion fills to the
+  current marker.
 - Display only. Navigation stays with the caller (`Button` in the example). The
   marker is `aria-hidden="true"` so the step label is the only announced text.
 

@@ -10,6 +10,7 @@
     type?: 'button' | 'submit' | 'reset';
     disabled?: boolean;
     loading?: boolean;
+    block?: boolean;
     href?: string;
     onclick?: (event: MouseEvent) => void;
     class?: string;
@@ -22,6 +23,7 @@
     type = 'button',
     disabled = false,
     loading = false,
+    block = false,
     href,
     onclick,
     class: className = '',
@@ -30,7 +32,14 @@
 
   const busy = $derived(disabled || loading);
   const classes = $derived(
-    ['fw-button', `fw-button--${variant}`, `fw-button--${size}`, loading ? 'is-loading' : '', className]
+    [
+      'fw-button',
+      `fw-button--${variant}`,
+      `fw-button--${size}`,
+      block ? 'fw-button--block' : '',
+      loading ? 'is-loading' : '',
+      className
+    ]
       .filter(Boolean)
       .join(' ')
   );
@@ -88,6 +97,10 @@
   .fw-button:focus-visible {
     outline: 2px solid var(--fw-focus);
     outline-offset: 2px;
+  }
+
+  .fw-button--block {
+    width: 100%;
   }
 
   .fw-button--sm {

@@ -58,4 +58,22 @@ describe('Stepper', () => {
 
     expect(container.firstElementChild?.classList.contains('fw-stepper--vertical')).toBe(true);
   });
+
+  it('exposes the current position so the rail can fill up to its marker', () => {
+    const { container } = render(Stepper, {
+      props: { label: 'Checkout', steps, current: 'review' }
+    });
+
+    const list = container.firstElementChild as HTMLElement;
+    expect(list.style.getPropertyValue('--fw-stepper-progress')).toBe('0.5');
+
+    const unknown = render(Stepper, {
+      props: { label: 'Checkout', steps, current: 'missing' }
+    });
+    expect(
+      (unknown.container.firstElementChild as HTMLElement).style.getPropertyValue(
+        '--fw-stepper-progress'
+      )
+    ).toBe('0');
+  });
 });

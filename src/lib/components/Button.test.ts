@@ -45,6 +45,13 @@ describe('Button', () => {
     expect(button.classList.contains('fw-button--lg')).toBe(true);
   });
 
+  it('stretches to its container when block is set', () => {
+    renderButton({ block: true });
+
+    const button = screen.getByRole('button');
+    expect(button.classList.contains('fw-button--block')).toBe(true);
+  });
+
   it('defaults to the medium size', () => {
     renderButton();
 

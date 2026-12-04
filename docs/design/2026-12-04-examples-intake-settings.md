@@ -88,9 +88,12 @@ Route: `/examples/intake`.
 - Three `Stat` tiles: lines counted, lines matched and units short.
 - An `Alert` in warning when any line differs, success when every line matches,
   and success again once posted.
-- `Button` "Post intake" opens an `AlertDialog` named "Post this intake?".
-  Confirm sets the posted flag, moves the stepper to Posted and shows the
-  success alert. Cancel changes nothing. A posted intake cannot be posted twice.
+- The stat tiles, alert and action use one gap and the same horizontal insets,
+  so the panel is symmetrical.
+- `Button` "Post intake" spans the card body and opens an `AlertDialog` named
+  "Post this intake?". Confirm sets the posted flag, moves the stepper to Posted
+  and shows the success alert. Cancel changes nothing. A posted intake cannot be
+  posted twice.
 
 ## Settings
 
