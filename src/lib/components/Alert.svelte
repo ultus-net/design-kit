@@ -22,6 +22,9 @@
 <style>
   .fw-alert {
     padding: var(--fw-space-4);
+    /* The 3px accent bar replaces 1px of the frame. Trim 2px of start padding
+       so both border-to-content insets measure 17px. */
+    padding-inline-start: calc(var(--fw-space-4) - 2px);
     border: 1px solid var(--fw-border);
     border-left: 3px solid currentColor;
     border-radius: var(--fw-radius-md);

@@ -103,7 +103,7 @@
     justify-content: start;
     align-items: center;
     gap: var(--fw-space-3);
-    font-size: var(--fw-font-size-body-xxs);
+    font-size: var(--fw-font-size-body-xs);
   }
 
   .bar {

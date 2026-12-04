@@ -6,10 +6,17 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
-- `Card` gains a `fill` option. It stretches the card to its container and lets the body grow, so a card can share a row height with its tallest neighbour.
+- `Card` gains a `fill` option. It lays the card out as a flex column and lets the body grow, so a card can share a row height with its tallest neighbour.
+- Guiding principles at `/principles`, with the source record in `docs/design/guiding-principles.md`. The rules bind the docs pages and every example scene to equal insets by default, one vertical rhythm per page, centred content blocks, end-aligned sibling cards, overlays centred on the named anchor, named and compensated asymmetries, and one type scale per page role.
+- A kit type scale, recorded as principle 7: every kit page uses `PageHeader`, section headings use display-3 and display-4, narrative and card copy use body-s, supporting data uses body-xs, and inline code keeps the 0.875em mono ratio. A test asserts the shared header and heading scale across the kit pages.
 
 ### Fixed
 
+- Every example scene header shares the same `margin-block-end` and `max-width`, so the header-to-content gap is identical across Operations, Intake, Settings, Orders and Sales.
+- The docs pages follow the same space rules as the scenes. The navigation rail stays anchored to the left edge, the content column caps at `--fw-breakpoint-design` and centres in the remaining width, and a reading page centres its header and prose on one 78ch measure. Scene pages render without the inner cap, so the `AppShell` top banner spans the viewport. The home hero and card grid no longer stretch past the content edge on a wide viewport.
+- The examples gallery centres its 60ch header and 48rem grid.
+- The kit pages now share one type scale. The home card copy and What ships list were body-xs and are now body-s. The examples gallery uses `PageHeader` instead of a display-2 custom header. `h3` no longer falls back to 18.72px on Typography and Cheatsheet. Asset cards and the spacing scale use body-xs.
+- `Alert` compensates its 3px status accent with 2px less start padding, so both border-to-content insets measure 17px. `DatePicker` anchors its calendar to the field row, and a non-dismissible `Tag` uses equal inline insets.
 - The Intake Checks card fills the left column height, so its bottom edge lines up with the Lines to count card. The stat tiles, alert and action now share one even gap instead of collecting the spare height in one void.
 
 ## [0.18.0] - 2026-12-04

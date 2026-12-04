@@ -345,6 +345,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--fw-space-4);
+    margin-block-end: var(--fw-space-3);
   }
 
   .settings-head__text {

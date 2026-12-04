@@ -107,7 +107,7 @@
     border: 1px solid var(--fw-border);
     border-radius: var(--fw-radius-md);
     background: var(--fw-raised);
-    font-size: var(--fw-font-size-body-xxs);
+    font-size: var(--fw-font-size-body-xs);
   }
 
   .preview {

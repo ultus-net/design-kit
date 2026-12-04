@@ -61,7 +61,6 @@
   .fw-card--fill {
     display: flex;
     flex-direction: column;
-    height: 100%;
   }
 
   .fw-card--fill .fw-card__body {

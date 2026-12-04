@@ -219,6 +219,7 @@
     align-items: flex-end;
     justify-content: space-between;
     gap: var(--fw-space-4);
+    margin-block-end: var(--fw-space-3);
   }
 
   .intake-head__text {
@@ -251,6 +252,10 @@
   .intake-main {
     display: grid;
     gap: var(--fw-space-4);
+  }
+
+  .intake-side {
+    display: grid;
   }
 
   .intake-fields {
@@ -306,6 +311,7 @@
     flex: 1;
     flex-direction: column;
     justify-content: space-between;
+    /* The gap is the floor; space-between spreads the surplus evenly. */
     gap: var(--fw-space-4);
   }
 

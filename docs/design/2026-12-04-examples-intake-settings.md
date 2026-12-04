@@ -88,8 +88,8 @@ Route: `/examples/intake`.
 - Three `Stat` tiles: lines counted, lines matched and units short.
 - An `Alert` in warning when any line differs, success when every line matches,
   and success again once posted.
-- The card uses `Card fill`, so it stretches to the left column height and its
-  bottom edge lines up with the Lines to count card.
+- The card uses `Card fill` inside a stretched side column, so it takes the
+  left column height and its bottom edge lines up with the Lines to count card.
 - The stat tiles, alert and action share one even gap and the same horizontal
   insets. `justify-content: space-between` spreads the spare height across the
   four gaps instead of collecting it in one void.

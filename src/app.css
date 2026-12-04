@@ -27,6 +27,16 @@ h4 {
   line-height: 1.15;
 }
 
+h2 {
+  font-size: var(--fw-font-size-display-3);
+  line-height: var(--fw-line-height-display-3);
+}
+
+h3 {
+  font-size: var(--fw-font-size-display-4);
+  line-height: var(--fw-line-height-display-4);
+}
+
 p {
   margin: 0;
 }
@@ -60,7 +70,17 @@ svg {
 .page-head {
   display: grid;
   gap: var(--fw-space-3);
-  margin-bottom: var(--fw-space-7);
+  margin-bottom: calc(var(--fw-space-5) + var(--fw-space-3));
+}
+
+/* Reading pages put the header and prose on one centred measure. */
+.page-head:has(+ .prose) {
+  max-width: 78ch;
+  margin-inline: auto;
+}
+
+.page-head + .prose {
+  margin-inline: auto;
 }
 
 .eyebrow {
@@ -86,14 +106,10 @@ svg {
 
 .prose h2 {
   margin-top: var(--fw-space-5);
-  font-size: var(--fw-font-size-display-3);
-  line-height: var(--fw-line-height-display-3);
 }
 
 .prose h3 {
   margin-top: var(--fw-space-4);
-  font-size: var(--fw-font-size-display-4);
-  line-height: var(--fw-line-height-display-4);
 }
 
 .prose ul,

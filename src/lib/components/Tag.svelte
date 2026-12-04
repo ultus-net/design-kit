@@ -8,7 +8,7 @@
   let { label, dismissible = false, onDismiss }: Props = $props();
 </script>
 
-<span class="fw-tag">
+<span class="fw-tag" class:fw-tag--dismissible={dismissible}>
   <span class="fw-tag__label">{label}</span>
   {#if dismissible}
     <button
@@ -27,7 +27,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--fw-space-1);
-    padding: 2px var(--fw-space-2) 2px var(--fw-space-3);
+    padding: 2px var(--fw-space-3);
     border: 1px solid var(--fw-border);
     border-radius: var(--fw-radius-pill);
     background: var(--fw-sunken);
@@ -36,6 +36,11 @@
     font-size: var(--fw-font-size-body-xxs);
     line-height: var(--fw-line-height-body-xxs);
     white-space: nowrap;
+  }
+
+  /* The dismiss control owns the trailing edge. */
+  .fw-tag--dismissible {
+    padding-inline-end: var(--fw-space-2);
   }
 
   .fw-tag__label {

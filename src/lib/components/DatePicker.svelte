@@ -165,9 +165,15 @@
   }
 
   .fw-datepicker__row {
+    position: relative;
     display: flex;
     gap: var(--fw-space-2);
     align-items: end;
+  }
+
+  /* Anchor the calendar to the field row, not the trigger button. */
+  .fw-datepicker__row :global(.fw-popover) {
+    position: static;
   }
 
   .fw-datepicker__field {

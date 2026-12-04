@@ -11,6 +11,7 @@
     { href: '/spacing', title: 'Spacing', body: 'The 4px rhythm, corner presets, breakpoints and motion.' },
     { href: '/components', title: 'Components', body: 'Fifty-two Svelte 5 components built on tokens only.' },
     { href: '/assets', title: 'Assets', body: 'Self-hosted font files and their licence.' },
+    { href: '/principles', title: 'Principles', body: 'The binding space and symmetry rules every page and component follows.' },
     { href: '/guidelines', title: 'Guidelines', body: 'The rules, the surfaces and the tells that mark generated work.' }
   ];
 </script>
@@ -94,7 +95,7 @@
 
   .hero__copy p {
     color: var(--fw-text-muted);
-    max-width: 58ch;
+    max-width: 68ch;
   }
 
   .hero__actions {
@@ -134,29 +135,23 @@
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: var(--fw-space-4);
-    margin-top: var(--fw-space-6);
+    margin-top: var(--fw-space-5);
   }
 
   .card-copy {
     color: var(--fw-text-muted);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   .card-link {
     margin-top: var(--fw-space-3);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   .notes {
     display: grid;
     gap: var(--fw-space-3);
-    margin-top: var(--fw-space-8);
+    margin-top: var(--fw-space-5);
     padding-top: var(--fw-space-5);
     border-top: 1px solid var(--fw-border);
-  }
-
-  .notes h2 {
-    font-size: var(--fw-font-size-display-3);
   }
 
   .notes ul {
@@ -165,7 +160,6 @@
     margin: 0;
     padding-left: var(--fw-space-5);
     color: var(--fw-text-muted);
-    font-size: var(--fw-font-size-body-xs);
   }
 
   @media (max-width: 900px) {

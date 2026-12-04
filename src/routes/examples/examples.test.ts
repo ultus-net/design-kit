@@ -419,7 +419,10 @@ describe('examples source audit', () => {
     expect(specifiers.length).toBeGreaterThan(0);
 
     for (const specifier of specifiers) {
-      expect(isAllowedSpecifier(specifier), `${name} imports ${specifier}`).toBe(true);
+      const allowed =
+        isAllowedSpecifier(specifier) ||
+        (name === 'examples/+page.svelte' && specifier === '../_PageHeader.svelte');
+      expect(allowed, `${name} imports ${specifier}`).toBe(true);
 
       if (specifier.startsWith('$lib/components/')) {
         const file = specifier.slice('$lib/components/'.length);
@@ -443,5 +446,27 @@ describe('examples source audit', () => {
       expect(token.startsWith('--fw-'), `${name} references ${token}`).toBe(true);
       expect(definedTokens.has(token), `${name} references defined ${token}`).toBe(true);
     }
+  });
+});
+
+describe('scene header rhythm', () => {
+  const scenes = [
+    { name: 'intake', source: intakeSource, head: '.intake-head', text: '.intake-head__text' },
+    { name: 'operations', source: operationsSource, head: '.ops-head', text: '.ops-head__text' },
+    { name: 'orders', source: ordersSource, head: '.orders-head', text: '.orders-head__text' },
+    { name: 'sales', source: salesSource, head: '.sales-head', text: '.sales-head__text' },
+    { name: 'settings', source: settingsSource, head: '.settings-head', text: '.settings-head__text' }
+  ];
+
+  function cssBlock(source: string, selector: string): string {
+    const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return new RegExp(`${escaped}\\s*\\{([^}]*)\\}`).exec(source)?.[1] ?? '';
+  }
+
+  it.each(scenes)('$name header shares the scene rhythm', ({ name, source, head, text }) => {
+    expect(cssBlock(source, head), `${name} header margin`).toContain(
+      'margin-block-end: var(--fw-space-3)'
+    );
+    expect(cssBlock(source, text), `${name} header width`).toContain('max-width: 60ch');
   });
 });
