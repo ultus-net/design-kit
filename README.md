@@ -4,7 +4,7 @@ A personal brand kit. Blueprint palette, brutalist construction: Prussian blue a
 
 ## Status
 
-Pre-1.0. Tokens, palette profiles, corner presets, fifty-two Svelte 5 components and the documentation site are in place. The gate is real: `npm run contrast` asserts 186 colour pairs across every profile and mode, and fails the build on any regression.
+Pre-1.0. Tokens, palette profiles, corner presets, fifty-two Svelte 5 components and the documentation site are in place. The gate is real: `npm run contrast` asserts 248 colour pairs across every profile and mode, and fails the build on any regression.
 
 Profiles select a palette family, modes select light or dark inside that family, and the two attributes compose.
 
@@ -13,7 +13,7 @@ Profiles select a palette family, modes select light or dark inside that family,
     npm install
     npm run dev       # tokens, then the docs site on http://localhost:5173
     npm run check     # svelte-check, zero errors and zero warnings
-    npm run contrast  # 186 pairs, 0 failures
+    npm run contrast  # 248 pairs, 0 failures
     npm test          # unit and component tests
     npm run build     # static site
 

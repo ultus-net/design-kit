@@ -26,8 +26,8 @@
     <Badge variant="success">Version {tokens.meta.version}</Badge>
     <h2>Every profile, both modes, every corner preset</h2>
     <p>
-      Blueprint, oxide and ledger are hand-authored in both modes. The contrast gate measures all 186
-      pairs and refuses a regression in any of them.
+      Blueprint, oxide, ledger and huntsman are hand-authored in both modes. The contrast gate
+      measures all 248 pairs and refuses a regression in any of them.
     </p>
     <div class="hero__actions">
       <Button href="/components">Browse components</Button>
@@ -65,7 +65,7 @@
     <li>Every profile in one <code>tokens.css</code>, selected with the <code>data-profile</code> attribute.</li>
     <li>Every corner preset, switchable with the <code>data-corners</code> attribute.</li>
     <li>Fifty-two Svelte 5 components, including a dense table and a native dialog.</li>
-    <li><code>npm run contrast</code> asserting 186 pairs across every profile and exiting non-zero on a failure.</li>
+    <li><code>npm run contrast</code> asserting 248 pairs across every profile and exiting non-zero on a failure.</li>
     <li><code>npm test</code> covering the token schema and the interactive components.</li>
   </ul>
 </section>

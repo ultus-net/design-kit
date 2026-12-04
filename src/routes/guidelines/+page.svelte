@@ -37,7 +37,7 @@
         </tr>
         <tr>
           <td data-label="Rule">A profile changes colour, never construction</td>
-          <td data-label="Enforced by">npm run contrast measures every profile in both modes, 186 pairs, and npm run tokens rejects a profile with a missing token or source.</td>
+          <td data-label="Enforced by">npm run contrast measures every profile in both modes, 248 pairs, and npm run tokens rejects a profile with a missing token or source.</td>
         </tr>
         <tr>
           <td data-label="Rule">A profile changes colour, shape changes radius</td>
@@ -105,9 +105,9 @@
 
   <h2>Profiles</h2>
   <p>
-    The kit ships these palette families: <code>blueprint</code>, <code>oxide</code> and
-    <code>ledger</code>. <code>blueprint</code> is the default, and the light mode is the reading
-    surface in every family.
+    The kit ships these palette families: <code>blueprint</code>, <code>oxide</code>,
+    <code>ledger</code> and <code>huntsman</code>. <code>blueprint</code> is the default, and the
+    light mode is the reading surface in every family.
   </p>
   <p>
     A profile is selected with <code>data-profile</code> on the document element. <code>data-mode</code>
@@ -147,7 +147,7 @@
 
   <h2>The gate</h2>
   <p>
-    npm run contrast computes every pair in the Node script and prints 186 pairs, 0 failures; it
+    npm run contrast computes every pair in the Node script and prints 248 pairs, 0 failures; it
     exits non-zero on any miss. The same run fails a profile that is missing a token, a label or a
     source, so a half-filled palette cannot land. npm run check must report zero errors and zero
     warnings before a change lands. Readers new to the vocabulary can start with the
