@@ -4,6 +4,14 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ## [Unreleased]
 
+### Added
+
+- `Card` gains a `fill` option. It stretches the card to its container and lets the body grow, so a card can share a row height with its tallest neighbour.
+
+### Fixed
+
+- The Intake Checks card fills the left column height, so its bottom edge lines up with the Lines to count card. The stat tiles, alert and action now share one even gap instead of collecting the spare height in one void.
+
 ## [0.18.0] - 2026-12-04
 
 ### Added

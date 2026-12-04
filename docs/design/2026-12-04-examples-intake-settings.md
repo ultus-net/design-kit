@@ -88,8 +88,11 @@ Route: `/examples/intake`.
 - Three `Stat` tiles: lines counted, lines matched and units short.
 - An `Alert` in warning when any line differs, success when every line matches,
   and success again once posted.
-- The stat tiles, alert and action use one gap and the same horizontal insets,
-  so the panel is symmetrical.
+- The card uses `Card fill`, so it stretches to the left column height and its
+  bottom edge lines up with the Lines to count card.
+- The stat tiles, alert and action share one even gap and the same horizontal
+  insets. `justify-content: space-between` spreads the spare height across the
+  four gaps instead of collecting it in one void.
 - `Button` "Post intake" spans the card body and opens an `AlertDialog` named
   "Post this intake?". Confirm sets the posted flag, moves the stepper to Posted
   and shows the success alert. Cancel changes nothing. A posted intake cannot be

@@ -5,13 +5,14 @@
     title?: string;
     actions?: Snippet;
     footer?: Snippet;
+    fill?: boolean;
     children: Snippet;
   }
 
-  let { title, actions, footer, children }: Props = $props();
+  let { title, actions, footer, fill = false, children }: Props = $props();
 </script>
 
-<section class="fw-card">
+<section class="fw-card" class:fw-card--fill={fill}>
   {#if title || actions}
     <header class="fw-card__header">
       {#if title}<h2 class="fw-card__title">{title}</h2>{/if}
@@ -55,5 +56,17 @@
   .fw-card__footer {
     padding: var(--fw-space-3) var(--fw-space-5);
     border-top: 1px solid var(--fw-border);
+  }
+
+  .fw-card--fill {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .fw-card--fill .fw-card__body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
   }
 </style>
