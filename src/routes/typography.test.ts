@@ -57,6 +57,7 @@ describe('kit page typography', () => {
 
     for (const [path, source] of kitPages) {
       expect(source, path).not.toMatch(/\.block\s*\{/);
+      expect(source, path).not.toContain('.block.active');
       expect(source, path).not.toContain('margin-inline: auto');
     }
   });

@@ -30,7 +30,7 @@
 </div>
 
 {#each entries as [id, profile] (id)}
-  <section class="block" class:active={chrome.profile === id}>
+  <section class="block">
     <h2>{profile.label}</h2>
     <p>{profile.source}</p>
     <ul class="anchors">
@@ -112,11 +112,6 @@
     border-color: var(--fw-accent);
     background: var(--fw-accent);
     color: var(--fw-on-accent);
-  }
-
-  .block.active {
-    border-left: 2px solid var(--fw-accent);
-    padding-left: var(--fw-space-4);
   }
 
   .block h3 {

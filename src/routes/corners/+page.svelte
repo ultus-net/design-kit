@@ -5,7 +5,6 @@
   import Card from '$lib/components/Card.svelte';
   import Input from '$lib/components/Input.svelte';
   import PageHeader from '../_PageHeader.svelte';
-  import { getChrome } from '../_chrome.svelte';
 
   interface CornerPreset {
     id: string;
@@ -13,8 +12,6 @@
     source: string;
     tokens: Record<string, { value: string; status: string }>;
   }
-
-  const chrome = getChrome();
 
   const presets = Object.entries(tokens.corners as Record<string, CornerPreset>).map(
     ([id, preset]) => ({ ...preset, id })
@@ -52,7 +49,7 @@
 </section>
 
 {#each presets as preset (preset.id)}
-  <section class="block" class:active={chrome.corners === preset.id}>
+  <section class="block">
     <h2>{preset.label}</h2>
     <p>{preset.source}</p>
     <div class="samples" data-corners={preset.id}>
@@ -79,11 +76,6 @@
 {/each}
 
 <style>
-  .block.active {
-    border-left: 2px solid var(--fw-accent);
-    padding-left: var(--fw-space-4);
-  }
-
   .samples {
     display: grid;
     gap: var(--fw-space-3);
