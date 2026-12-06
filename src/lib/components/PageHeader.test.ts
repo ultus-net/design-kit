@@ -13,8 +13,11 @@ const routeSources = import.meta.glob('../../routes/**/*.svelte', {
   eager: true
 }) as Record<string, string>;
 
-// The one-time migration set: every route that imported the private partial on
-// origin/main, pinned so a route cannot drop the header without failing.
+// The one-time migration set, exhaustively derived from
+// `git grep -l "_PageHeader" origin/main -- src/routes`: eleven nested pages
+// plus the root page. Source-level auditing matches the repo pattern in
+// `src/routes/examples/examples.test.ts:416`; rendering whole routes needs the
+// app shell and is covered by the PageHeader render tests above.
 const MIGRATED_ROUTES = [
   '../../routes/+page.svelte',
   '../../routes/assets/+page.svelte',
