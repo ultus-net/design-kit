@@ -480,11 +480,14 @@ describe('sign-in example', () => {
     expect(screen.queryByText(/sent a sign-in link/)).toBeNull();
   });
 
-  it('shows the SSO notice and returns to the form', async () => {
-    render(SignIn);
+  it('shows the SSO notice, stops at the redirect and returns to the form', async () => {
+    const { container } = render(SignIn);
+    const before = window.location.href;
 
     await fireEvent.click(screen.getByRole('button', { name: 'Continue with SSO' }));
-    expect(screen.getByText(/identity provider opens in a new window/)).toBeTruthy();
+    expect(screen.getByText(/stops at the redirect/)).toBeTruthy();
+    expect(window.location.href).toBe(before);
+    expect(container.querySelector('a[href^="http"]')).toBeNull();
 
     await fireEvent.click(screen.getByRole('button', { name: 'Use a different email' }));
     expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy();

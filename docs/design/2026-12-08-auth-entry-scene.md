@@ -49,6 +49,7 @@ adding a component.
 ## Acceptance
 
 - Six new tests: form render, empty rejection, personal-domain rejection,
-  company-address sent state, back path, SSO notice.
+  company-address sent state, back path, SSO notice. The examples source audit
+  adds three checks over the new page, so the suite grows by nine.
 - `npm test`, `npm run check`, `npm run contrast` and `npm run build` stay green.
 - Exports stay at 56; no token or dependency is added.
