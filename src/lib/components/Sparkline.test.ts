@@ -26,16 +26,20 @@ describe('Sparkline', () => {
     expect(line(container).getAttribute('points')).toBe('0,20 50,10 100,0');
   });
 
-  it('draws a flat midline for a single value or an empty series', () => {
-    const single = render(Sparkline, {
+  it('draws a flat midline for a single value', () => {
+    const { container } = render(Sparkline, {
       props: { values: [7], label: 'One', width: 100, height: 20 }
     });
-    expect(line(single.container).getAttribute('points')).toBe('0,10 100,10');
 
-    const empty = render(Sparkline, {
+    expect(line(container).getAttribute('points')).toBe('0,10 100,10');
+  });
+
+  it('draws a flat midline for an empty series', () => {
+    const { container } = render(Sparkline, {
       props: { values: [], label: 'None', width: 100, height: 20 }
     });
-    expect(line(empty.container).getAttribute('points')).toBe('0,10 100,10');
+
+    expect(line(container).getAttribute('points')).toBe('0,10 100,10');
   });
 
   it('drops non-finite values', () => {

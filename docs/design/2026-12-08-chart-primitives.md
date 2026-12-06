@@ -52,7 +52,7 @@ percent. Zero, negative and non-finite values render zero width rather than
 
 ## Acceptance
 
-- Nine new tests: four for `Sparkline`, five for `BarChart`.
+- Ten new tests: five for `Sparkline`, five for `BarChart`.
 - Exports 58; every count claim reads fifty-eight.
 - `npm test`, `npm run check`, `npm run contrast` and `npm run build` stay green.
 - Removing either component's central computation fails its sibling test.
