@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import TagInput from './TagInput.svelte';
+import BoundFields from './binding.fixture.svelte';
 
 describe('TagInput', () => {
   it('renders the label, the hint and the existing chips', () => {
@@ -65,6 +66,20 @@ describe('TagInput', () => {
     await fireEvent.click(screen.getByRole('button', { name: 'Remove apple' }));
     expect(onchange).toHaveBeenLastCalledWith([]);
     expect(screen.queryByText('apple')).toBeNull();
+  });
+
+  it('reflects an add and a remove through a parent binding', async () => {
+    render(BoundFields);
+
+    const input = screen.getByRole('textbox', { name: 'Bound tags' }) as HTMLInputElement;
+    expect(screen.getByTestId('tags').textContent).toBe('one');
+
+    await fireEvent.input(input, { target: { value: 'two' } });
+    await fireEvent.keyDown(input, { key: 'Enter' });
+    expect(screen.getByTestId('tags').textContent).toBe('one,two');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Remove one' }));
+    expect(screen.getByTestId('tags').textContent).toBe('two');
   });
 
   it('keeps aria-describedby unique across two instances', () => {

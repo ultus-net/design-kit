@@ -69,7 +69,7 @@ chip, and each chip's dismiss control removes that chip. Every mutation calls
 ## Acceptance
 
 - Exports 52 -> 56 and every count claim reads fifty-six.
-- Seventeen new tests; the four gates green.
+- Nineteen new tests; the four gates green.
 - `grep -rn "_PageHeader" src/` prints nothing.
 - Each new component's test fails when its markup is removed.
 - `/components` renders every new demo at 390 and 1440 without overflow.

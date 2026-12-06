@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import SearchField from './SearchField.svelte';
+import BoundFields from './binding.fixture.svelte';
 
 describe('SearchField', () => {
   it('renders a searchbox associated with its label and hint', () => {
@@ -31,6 +32,20 @@ describe('SearchField', () => {
     expect(input.value).toBe('');
     expect(screen.queryByRole('button', { name: 'Clear search' })).toBeNull();
     expect(onclear).toHaveBeenCalledTimes(1);
+  });
+
+  it('reflects a clear and a typed value through a parent binding', async () => {
+    render(BoundFields);
+
+    const input = screen.getByRole('searchbox', { name: 'Bound search' }) as HTMLInputElement;
+    expect(screen.getByTestId('query').textContent).toBe('alpha');
+
+    await fireEvent.input(input, { target: { value: 'beta' } });
+    expect(screen.getByTestId('query').textContent).toBe('beta');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(input.value).toBe('');
+    expect(screen.getByTestId('query').textContent).toBe('');
   });
 
   it('calls onsearch on Enter with the current value, and ignores other keys', async () => {
