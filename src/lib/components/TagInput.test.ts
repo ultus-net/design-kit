@@ -25,6 +25,7 @@ describe('TagInput', () => {
     await fireEvent.keyDown(input, { key: 'Enter' });
 
     expect(onchange).toHaveBeenLastCalledWith(['apple', 'banana']);
+    expect(onchange).toHaveBeenCalledTimes(1);
     expect(input.value).toBe('');
     expect(screen.getByText('banana')).toBeTruthy();
   });
@@ -38,6 +39,7 @@ describe('TagInput', () => {
     await fireEvent.keyDown(input, { key: ',' });
 
     expect(onchange).toHaveBeenLastCalledWith(['beta']);
+    expect(onchange).toHaveBeenCalledTimes(1);
     expect(input.value).toBe('');
   });
 
@@ -61,10 +63,12 @@ describe('TagInput', () => {
     const input = screen.getByRole('textbox') as HTMLInputElement;
     await fireEvent.keyDown(input, { key: 'Backspace' });
     expect(onchange).toHaveBeenLastCalledWith(['apple']);
+    expect(onchange).toHaveBeenCalledTimes(1);
     expect(screen.queryByText('banana')).toBeNull();
 
     await fireEvent.click(screen.getByRole('button', { name: 'Remove apple' }));
     expect(onchange).toHaveBeenLastCalledWith([]);
+    expect(onchange).toHaveBeenCalledTimes(2);
     expect(screen.queryByText('apple')).toBeNull();
   });
 
