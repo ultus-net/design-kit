@@ -50,6 +50,14 @@
     </p>
     <a href="/examples/sales">Open the Sales scene</a>
   </Card>
+  <Card title="Sign in">
+    <p class="examples-card__body">
+      A company-email entry: an <code>Input</code> gate rejects a personal domain, a
+      <code>Button</code> sends the link and an <code>Alert</code> reports the sent state, all inside
+      <code>AppShell</code>.
+    </p>
+    <a href="/examples/sign-in">Open the Sign in scene</a>
+  </Card>
 </div>
 
 <style>

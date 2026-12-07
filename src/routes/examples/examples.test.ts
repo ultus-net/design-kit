@@ -9,12 +9,14 @@ import Operations from './operations/+page.svelte';
 import Orders from './orders/+page.svelte';
 import Sales from './sales/+page.svelte';
 import Settings from './settings/+page.svelte';
+import SignIn from './sign-in/+page.svelte';
 import gallerySource from './+page.svelte?raw';
 import intakeSource from './intake/+page.svelte?raw';
 import operationsSource from './operations/+page.svelte?raw';
 import ordersSource from './orders/+page.svelte?raw';
 import salesSource from './sales/+page.svelte?raw';
 import settingsSource from './settings/+page.svelte?raw';
+import signInSource from './sign-in/+page.svelte?raw';
 
 function defineDialogMethods() {
   Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
@@ -61,7 +63,8 @@ const pages = [
   { name: 'examples/intake/+page.svelte', source: intakeSource },
   { name: 'examples/settings/+page.svelte', source: settingsSource },
   { name: 'examples/orders/+page.svelte', source: ordersSource },
-  { name: 'examples/sales/+page.svelte', source: salesSource }
+  { name: 'examples/sales/+page.svelte', source: salesSource },
+  { name: 'examples/sign-in/+page.svelte', source: signInSource }
 ];
 
 function importedSpecifiers(source: string): string[] {
@@ -86,7 +89,7 @@ describe('examples gallery', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Composed pages' })).toBeTruthy();
     expect(screen.getByText(/not exported/)).toBeTruthy();
-    expect(screen.getAllByRole('link', { name: /^Open the .+ scene$/ })).toHaveLength(5);
+    expect(screen.getAllByRole('link', { name: /^Open the .+ scene$/ })).toHaveLength(6);
 
     const operations = screen.getByRole('link', { name: /Open the Operations scene/ });
     expect(operations.getAttribute('href')).toBe('/examples/operations');
@@ -102,6 +105,9 @@ describe('examples gallery', () => {
 
     const sales = screen.getByRole('link', { name: /Open the Sales scene/ });
     expect(sales.getAttribute('href')).toBe('/examples/sales');
+
+    const signIn = screen.getByRole('link', { name: /Open the Sign in scene/ });
+    expect(signIn.getAttribute('href')).toBe('/examples/sign-in');
   });
 });
 
@@ -410,6 +416,81 @@ describe('sales example', () => {
     expect(screen.getByText('Order SO-1240')).toBeTruthy();
     expect(screen.queryByText('Order SO-1180')).toBeNull();
     expect(screen.getByText(/Showing this week/)).toBeTruthy();
+  });
+});
+
+describe('sign-in example', () => {
+  function emailField() {
+    return screen.getByRole('textbox', { name: 'Company email' }) as HTMLInputElement;
+  }
+
+  function submit() {
+    const form = document.querySelector('form');
+    if (!form) throw new Error('sign-in form is missing');
+    return fireEvent.submit(form);
+  }
+
+  it('renders the company-email form with a submit and an SSO action', () => {
+    render(SignIn);
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Sign in' })).toBeTruthy();
+    expect(emailField().type).toBe('email');
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Continue with SSO' })).toBeTruthy();
+  });
+
+  it('rejects an empty email without leaving the form', async () => {
+    render(SignIn);
+
+    await submit();
+
+    expect(screen.getByText('Enter your company email to continue.')).toBeTruthy();
+    expect(emailField()).toBeTruthy();
+    expect(screen.queryByText(/sent a sign-in link/)).toBeNull();
+  });
+
+  it('rejects a personal domain and keeps the entered address', async () => {
+    render(SignIn);
+
+    await fireEvent.input(emailField(), { target: { value: 'ada@gmail.com' } });
+    await submit();
+
+    expect(screen.getByText(/ending in @ultus\.net/)).toBeTruthy();
+    expect(emailField().value).toBe('ada@gmail.com');
+  });
+
+  it('accepts a company address and names it in the sent state', async () => {
+    render(SignIn);
+
+    await fireEvent.input(emailField(), { target: { value: ' Ada@Ultus.net ' } });
+    await submit();
+
+    expect(screen.getByText(/sent a sign-in link to ada@ultus\.net/)).toBeTruthy();
+    expect(screen.queryByRole('textbox', { name: 'Company email' })).toBeNull();
+  });
+
+  it('restores the form with the address after Use a different email', async () => {
+    render(SignIn);
+
+    await fireEvent.input(emailField(), { target: { value: 'ada@ultus.net' } });
+    await submit();
+    await fireEvent.click(screen.getByRole('button', { name: 'Use a different email' }));
+
+    expect(emailField().value).toBe('ada@ultus.net');
+    expect(screen.queryByText(/sent a sign-in link/)).toBeNull();
+  });
+
+  it('shows the SSO notice, stops at the redirect and returns to the form', async () => {
+    const { container } = render(SignIn);
+    const before = window.location.href;
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Continue with SSO' }));
+    expect(screen.getByText(/stops at the redirect/)).toBeTruthy();
+    expect(window.location.href).toBe(before);
+    expect(container.querySelector('a[href^="http"]')).toBeNull();
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Use a different email' }));
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy();
   });
 });
 
