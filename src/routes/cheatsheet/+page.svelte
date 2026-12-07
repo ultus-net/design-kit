@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 
   const terms = [
     ['Token', 'A named value, such as a colour, a radius or a spacing step', 'src/lib/tokens/tokens.json'],

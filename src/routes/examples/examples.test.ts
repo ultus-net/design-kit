@@ -419,9 +419,7 @@ describe('examples source audit', () => {
     expect(specifiers.length).toBeGreaterThan(0);
 
     for (const specifier of specifiers) {
-      const allowed =
-        isAllowedSpecifier(specifier) ||
-        (name === 'examples/+page.svelte' && specifier === '../_PageHeader.svelte');
+      const allowed = isAllowedSpecifier(specifier);
       expect(allowed, `${name} imports ${specifier}`).toBe(true);
 
       if (specifier.startsWith('$lib/components/')) {

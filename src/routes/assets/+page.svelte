@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 
   interface Asset {
     url: string;

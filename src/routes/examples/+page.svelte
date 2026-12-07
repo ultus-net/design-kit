@@ -1,6 +1,6 @@
 <script lang="ts">
   import Card from '$lib/components/Card.svelte';
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 </script>
 
 <PageHeader
