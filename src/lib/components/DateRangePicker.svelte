@@ -76,6 +76,7 @@
     const next: DateRange = { start: null, end: null };
     value = next;
     onSelect?.(next);
+    if (open) void closeAndFocusTrigger();
   }
 
   async function closeAndFocusTrigger() {

@@ -377,6 +377,23 @@ describe('MockTicketAdapter instances', () => {
     expect(await first.getTicket('t2')).toEqual(await second.getTicket('t2'));
   });
 
+  it('derives list order and filters from mutated state', async () => {
+    let minute = 0;
+    const adapter = makeAdapter(() => `2026-12-07T12:0${minute++}:00.000Z`);
+
+    expect(ids(await adapter.listTickets())).toEqual(['t2', 't1', 't4', 't3']);
+
+    await adapter.updateTicket('t3', { status: 'open' });
+    expect((await adapter.getTicket('t3')).status).toBe('open');
+    expect(ids(await adapter.listTickets())).toEqual(['t3', 't2', 't1', 't4']);
+    expect(ids(await adapter.listTickets({ status: ['open'] }))).toEqual(['t3', 't1']);
+
+    const reply = await adapter.addReply({ ticketId: 't1', body: 'Ship it', agentId: 'a1' });
+    const ticket = await adapter.getTicket('t1');
+    expect(ticket.messageIds).toContain(reply.id);
+    expect(ids(await adapter.listTickets())[0]).toBe('t1');
+  });
+
   it('builds a deterministic default fixture set without a clock', async () => {
     const first = new MockTicketAdapter();
     const second = new MockTicketAdapter();

@@ -105,14 +105,20 @@ describe('DateRangePicker', () => {
     expect(screen.queryByRole('grid')).toBeNull();
   });
 
-  it('clear returns to the empty state', async () => {
+  it('clear empties the range, closes the calendar and returns focus', async () => {
     const onSelect = vi.fn();
     renderPicker({ value: { start: '2026-12-10', end: '2026-12-14' }, onSelect });
 
+    const trigger = screen.getByRole('button', { name: 'Choose dates' });
+    await openCalendar();
     await fireEvent.click(screen.getByRole('button', { name: 'Clear Reporting period' }));
+    await tick();
+    await tick();
 
     expect(onSelect).toHaveBeenLastCalledWith({ start: null, end: null });
     expect(screen.getByText('No dates selected')).toBeTruthy();
+    expect(screen.queryByRole('grid')).toBeNull();
+    expect(document.activeElement).toBe(trigger);
 
     const clear = screen.getByRole('button', {
       name: 'Clear Reporting period'
@@ -122,6 +128,21 @@ describe('DateRangePicker', () => {
     await openCalendar();
     expect(document.querySelector('[role="gridcell"][aria-selected="true"]')).toBeNull();
     expect(document.querySelector('.fw-calendar__cell--in-range')).toBeNull();
+  });
+
+  it('treats a repeated day as a one-day range', async () => {
+    const onSelect = vi.fn();
+    renderPicker({ value: { start: null, end: null }, onSelect });
+
+    await openCalendar();
+    await fireEvent.click(screen.getByRole('button', { name: 'Thursday 10 December 2026' }));
+    await fireEvent.click(screen.getByRole('button', { name: 'Thursday 10 December 2026' }));
+    await tick();
+    await tick();
+
+    expect(onSelect).toHaveBeenLastCalledWith({ start: '2026-12-10', end: '2026-12-10' });
+    expect(screen.getByText('Thursday 10 December 2026')).toBeTruthy();
+    expect(screen.queryByRole('grid')).toBeNull();
   });
 
   it('disables days outside the min and max bounds', async () => {
