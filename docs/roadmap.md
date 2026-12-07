@@ -30,8 +30,21 @@ Nothing in flight. The next batch starts with its own design doc.
 
 ### 0.19.0: components batch
 
-Design pending. The deferred primitives are `Toolbar`, `AspectRatio`, `CodeBlock`
-and `CopyButton`; confirm the set before the design doc.
+`Toolbar`, `PageHeader`, `SearchField` and `TagInput`, and the private route
+header retired. Design: `docs/design/2026-12-08-dashboard-primitives-batch.md`.
+
+### 0.20.0: examples track
+
+The company-email sign-in entry that every internal flow sits behind, as a
+scene under `src/routes/examples/`. Design pending.
+
+### 0.21.0: components batch
+
+`Sparkline` and `BarChart`, dependency-free and token-only. Design pending.
+
+### Backlog
+
+`AspectRatio`, `CodeBlock` and `CopyButton`, from the deferred 0.19.0 set.
 
 ## Rules for adding a batch
 
