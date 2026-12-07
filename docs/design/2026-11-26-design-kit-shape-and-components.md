@@ -102,10 +102,15 @@ is:
 | `md` | alert, dialog, panels | 0px | 6px | 12px |
 | `lg` | large surfaces | 0px | 10px | 18px |
 | `pill` | reserved for badges and tags | 0px | 999px | 999px |
-| `full` | reserved for truly circular shapes | 0px | 9999px | 9999px |
+| `full` | reserved for truly circular shapes | 9999px | 9999px | 9999px |
 
 `sharp` is the default and emits into `:root`, so no attribute is needed and
 nothing changes for existing consumers.
+
+Revision 2026-12-07: `full` is a shape, not a corner. Zeroing it under sharp
+rendered spinners, radio dots, skeleton circles and step markers as squares, so
+`full` now stays `9999px` in every preset. The token gate rejects a non-circular
+full step, and the sharp default still zeroes every corner step.
 
 ### Component change
 

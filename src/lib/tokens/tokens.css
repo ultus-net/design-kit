@@ -33,7 +33,7 @@
   --fw-radius-md: 0px;
   --fw-radius-lg: 0px;
   --fw-radius-pill: 0px;
-  --fw-radius-full: 0px;
+  --fw-radius-full: 9999px;
 
   /* shadow */
   --fw-shadow-sm: none;
@@ -365,7 +365,7 @@
   --fw-radius-md: 0px;
   --fw-radius-lg: 0px;
   --fw-radius-pill: 0px;
-  --fw-radius-full: 0px;
+  --fw-radius-full: 9999px;
 }
 
 [data-corners="soft"] {

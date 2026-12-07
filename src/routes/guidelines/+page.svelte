@@ -45,7 +45,7 @@
         </tr>
         <tr>
           <td data-label="Rule">Radius comes from the active corner preset</td>
-          <td data-label="Enforced by">npm run tokens rejects a preset with a missing step or a non-zero sharp value; a literal radius in a component is a defect</td>
+          <td data-label="Enforced by">npm run tokens rejects a preset with a missing step, a non-zero sharp corner, or a full step that is not circular; a literal radius in a component is a defect</td>
         </tr>
         <tr>
           <td data-label="Rule">Text pairs at least 4.5:1</td>
