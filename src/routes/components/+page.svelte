@@ -11,6 +11,7 @@
   import AccordionDemo from '../_demos/AccordionDemo.svelte';
   import AlertDialogDemo from '../_demos/AlertDialogDemo.svelte';
   import AvatarDemo from '../_demos/AvatarDemo.svelte';
+  import BarChartDemo from '../_demos/BarChartDemo.svelte';
   import BreadcrumbsDemo from '../_demos/BreadcrumbsDemo.svelte';
   import CalendarDemo from '../_demos/CalendarDemo.svelte';
   import CheckboxDemo from '../_demos/CheckboxDemo.svelte';
@@ -42,6 +43,7 @@
   import SeparatorDemo from '../_demos/SeparatorDemo.svelte';
   import SkeletonDemo from '../_demos/SkeletonDemo.svelte';
   import SliderDemo from '../_demos/SliderDemo.svelte';
+  import SparklineDemo from '../_demos/SparklineDemo.svelte';
   import SpinnerDemo from '../_demos/SpinnerDemo.svelte';
   import StepperDemo from '../_demos/StepperDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
@@ -69,7 +71,7 @@
 
 <PageHeader
   title="Components"
-  lede="Fifty-six Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Fifty-eight Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -247,6 +249,12 @@
 </section>
 
 <section class="block">
+  <h2>BarChart</h2>
+  <p class="note">A labelled bar list over labelled values, with proportional widths against the largest value or an explicit <code>max</code>, and an optional value formatter.</p>
+  <BarChartDemo />
+</section>
+
+<section class="block">
   <h2>Accordion</h2>
   <p class="note">Native details and summary items, one-open or multiple, with aria-expanded on each summary.</p>
   <AccordionDemo />
@@ -379,6 +387,12 @@
   <h2>Progress</h2>
   <p class="note">A <code>role="progressbar"</code> bar with ARIA values, a custom max and an indeterminate state that omits <code>aria-valuenow</code>, <code>aria-valuemin</code> and <code>aria-valuemax</code>.</p>
   <ProgressDemo />
+</section>
+
+<section class="block">
+  <h2>Sparkline</h2>
+  <p class="note">A labelled <code>role="img"</code> polyline over a numeric series, normalised to its viewBox, with a flat midline for a single value and four tone variants.</p>
+  <SparklineDemo />
 </section>
 
 <section class="block">
