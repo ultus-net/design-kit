@@ -99,8 +99,14 @@ describe('tokens.json', () => {
       }
     }
 
-    for (const leaf of Object.values(document.corners.sharp.tokens)) {
-      expect(leaf.value).toBe('0px');
+    for (const [name, leaf] of Object.entries(document.corners.sharp.tokens)) {
+      expect(leaf.value, name).toBe(name === 'radius-full' ? '9999px' : '0px');
+    }
+  });
+
+  it('keeps the full radius circular in every preset', () => {
+    for (const [key, preset] of Object.entries(document.corners)) {
+      expect(preset.tokens['radius-full'].value, key).toBe('9999px');
     }
   });
 });

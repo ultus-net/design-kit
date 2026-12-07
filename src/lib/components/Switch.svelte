@@ -116,7 +116,7 @@
   .fw-switch__thumb {
     width: var(--fw-space-4);
     height: var(--fw-space-4);
-    border-radius: 50%;
+    border-radius: var(--fw-radius-full);
     background: var(--fw-raised);
     transition: transform var(--fw-motion-fast) var(--fw-motion-ease);
   }

@@ -29,7 +29,8 @@
   <h2>Radii</h2>
   <p>
     Radius comes from the active corner preset. <code>sharp</code> is the default and writes no
-    attribute. Pick another preset on <a href="/corners">the corners page</a>.
+    attribute. The full radius stays circular in every preset, because a spinner or radio dot is a
+    shape rather than a corner. Pick another preset on <a href="/corners">the corners page</a>.
   </p>
 </section>
 

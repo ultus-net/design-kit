@@ -99,9 +99,22 @@ for (const [id, preset] of Object.entries(tokens.corners ?? {})) {
   }
 }
 
+// `radius-full` names a circle, not a corner. A zero radius cannot round a
+// spinner, so the full step stays circular in every preset.
+const CIRCLE_STEP = 'radius-full';
+const CIRCLE_VALUE = '9999px';
+
 for (const [name, entry] of Object.entries(defaultCorners?.tokens ?? {})) {
+  if (name === CIRCLE_STEP) continue;
   if (entry.value !== '0px') {
     failures.push(`corners.${defaultCornersId}.${name}: default value must be 0px`);
+  }
+}
+
+for (const [id, preset] of Object.entries(tokens.corners ?? {})) {
+  const circle = preset.tokens?.[CIRCLE_STEP];
+  if (circle?.value !== CIRCLE_VALUE) {
+    failures.push(`corners.${id}.${CIRCLE_STEP}: must be ${CIRCLE_VALUE} to stay circular`);
   }
 }
 
