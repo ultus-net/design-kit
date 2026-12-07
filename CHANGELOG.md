@@ -6,6 +6,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
+- `SplitPane`, a three-pane mailbox layout with labelled sidebar, list and detail regions that scroll independently. Above the breakpoint all three render; below it the list comes first, a row opens the detail with a back control, and focus moves into the detail and back to the list.
 - `Toolbar`, a labelled `role="toolbar"` with one roving tab stop across the buttons, links and selects it contains. Arrow keys move with wrap, Home and End jump, a disabled action is skipped, and a nested input keeps its arrow keys.
 - `PageHeader`, the public form of the private route partial: eyebrow, title, lede and an optional actions snippet, with a `level` prop for an embedded heading.
 - `SearchField`, a labelled native search input with a bindable value, an optional hint, a clear control that appears only when there is a query, and an `onsearch` callback on Enter.
