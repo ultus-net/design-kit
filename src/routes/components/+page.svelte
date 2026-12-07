@@ -73,7 +73,7 @@
 
 <PageHeader
   title="Components"
-  lede="Fifty-nine Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Sixty Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
