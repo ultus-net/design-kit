@@ -31,7 +31,7 @@
 
   function commit(next: string[]) {
     values = next;
-    onchange?.(values);
+    onchange?.(next);
   }
 
   function add(raw: string) {

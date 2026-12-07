@@ -13,6 +13,11 @@ const middleDisabled = createRawSnippet(() => ({
     '<div><button type="button">First</button><button type="button" disabled>Disabled</button><button type="button">Third</button></div>'
 }));
 
+const withInput = createRawSnippet(() => ({
+  render: () =>
+    '<div><button type="button">First</button><input aria-label="Nested filter" /></div>'
+}));
+
 describe('Toolbar', () => {
   it('renders a labelled toolbar with one roving tab stop', async () => {
     render(Toolbar, { props: { label: 'Actions', children: threeButtons } });
@@ -66,5 +71,17 @@ describe('Toolbar', () => {
 
     await fireEvent.keyDown(third, { key: 'ArrowLeft' });
     expect(document.activeElement).toBe(first);
+  });
+
+  it('leaves arrow keys to a nested input', async () => {
+    render(Toolbar, { props: { label: 'Actions', children: withInput } });
+    await tick();
+
+    const input = screen.getByRole('textbox', { name: 'Nested filter' });
+    input.focus();
+    await fireEvent.keyDown(input, { key: 'ArrowRight' });
+
+    expect(document.activeElement).toBe(input);
+    expect(screen.getByRole('button', { name: 'First' }).getAttribute('tabindex')).toBe('0');
   });
 });

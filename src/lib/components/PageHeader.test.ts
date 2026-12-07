@@ -2,11 +2,16 @@ import { createRawSnippet } from 'svelte';
 import { render, screen } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import PageHeader from './PageHeader.svelte';
-import gallerySource from '../../routes/examples/+page.svelte?raw';
 
 const actions = createRawSnippet(() => ({
   render: () => '<button type="button">New order</button>'
 }));
+
+const routeSources = import.meta.glob('../../routes/**/*.svelte', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+}) as Record<string, string>;
 
 describe('PageHeader', () => {
   it('renders the eyebrow, the level-one title and the lede', () => {
@@ -28,8 +33,15 @@ describe('PageHeader', () => {
     expect(screen.getByRole('button', { name: 'New order' })).toBeTruthy();
   });
 
-  it('is the public import the examples gallery uses', () => {
-    expect(gallerySource).toContain('$lib/components/PageHeader.svelte');
-    expect(gallerySource).not.toContain('_PageHeader');
+  it('is imported from the public path by every route that renders it', () => {
+    const users = Object.entries(routeSources).filter(([, source]) =>
+      source.includes('<PageHeader')
+    );
+
+    expect(users.length).toBeGreaterThan(0);
+    for (const [file, source] of users) {
+      expect(source, file).toContain("import PageHeader from '$lib/components/PageHeader.svelte'");
+      expect(source, file).not.toMatch(/_PageHeader/);
+    }
   });
 });

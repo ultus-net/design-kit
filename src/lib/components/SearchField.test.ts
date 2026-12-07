@@ -51,4 +51,18 @@ describe('SearchField', () => {
     await fireEvent.keyDown(input, { key: 'Escape' });
     expect(onsearch).toHaveBeenCalledTimes(2);
   });
+
+  it('keeps aria-describedby unique across two instances', () => {
+    render(SearchField, { props: { label: 'First search', hint: 'First hint' } });
+    render(SearchField, { props: { label: 'Second search', hint: 'Second hint' } });
+
+    const first = screen.getByRole('searchbox', { name: 'First search' });
+    const second = screen.getByRole('searchbox', { name: 'Second search' });
+
+    expect(first.getAttribute('aria-describedby')).toBeTruthy();
+    expect(second.getAttribute('aria-describedby')).toBeTruthy();
+    expect(first.getAttribute('aria-describedby')).not.toBe(
+      second.getAttribute('aria-describedby')
+    );
+  });
 });

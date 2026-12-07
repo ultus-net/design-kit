@@ -66,4 +66,18 @@ describe('TagInput', () => {
     expect(onchange).toHaveBeenLastCalledWith([]);
     expect(screen.queryByText('apple')).toBeNull();
   });
+
+  it('keeps aria-describedby unique across two instances', () => {
+    render(TagInput, { props: { label: 'First tags', hint: 'First hint' } });
+    render(TagInput, { props: { label: 'Second tags', hint: 'Second hint' } });
+
+    const first = screen.getByRole('textbox', { name: 'First tags' });
+    const second = screen.getByRole('textbox', { name: 'Second tags' });
+
+    expect(first.getAttribute('aria-describedby')).toBeTruthy();
+    expect(second.getAttribute('aria-describedby')).toBeTruthy();
+    expect(first.getAttribute('aria-describedby')).not.toBe(
+      second.getAttribute('aria-describedby')
+    );
+  });
 });
