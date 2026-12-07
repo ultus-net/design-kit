@@ -45,6 +45,7 @@
   import SliderDemo from '../_demos/SliderDemo.svelte';
   import SparklineDemo from '../_demos/SparklineDemo.svelte';
   import SpinnerDemo from '../_demos/SpinnerDemo.svelte';
+  import SplitPaneDemo from '../_demos/SplitPaneDemo.svelte';
   import StepperDemo from '../_demos/StepperDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
   import TableDemo from '../_demos/TableDemo.svelte';
@@ -71,7 +72,7 @@
 
 <PageHeader
   title="Components"
-  lede="Fifty-eight Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Fifty-nine Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -291,6 +292,12 @@
   <h2>ScrollArea</h2>
   <p class="note">A named <code>role="region"</code> with a keyboard tab stop, an optional max height, and token-styled scrollbars in both engines.</p>
   <ScrollAreaDemo />
+</section>
+
+<section class="block">
+  <h2>SplitPane</h2>
+  <p class="note">Three labelled regions with their own scroll containers. Above 767px all three render; below it the list comes first and a row opens the detail with a back control.</p>
+  <SplitPaneDemo />
 </section>
 
 <section class="block">

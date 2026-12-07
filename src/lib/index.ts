@@ -42,6 +42,7 @@ export { default as Skeleton } from './components/Skeleton.svelte';
 export { default as Slider } from './components/Slider.svelte';
 export { default as Sparkline } from './components/Sparkline.svelte';
 export { default as Spinner } from './components/Spinner.svelte';
+export { default as SplitPane } from './components/SplitPane.svelte';
 export { default as Stat } from './components/Stat.svelte';
 export { default as Stepper } from './components/Stepper.svelte';
 export { default as Switch } from './components/Switch.svelte';
