@@ -6,10 +6,18 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
+- `Toolbar`, a labelled `role="toolbar"` with one roving tab stop across the buttons, links and selects it contains. Arrow keys move with wrap, Home and End jump, a disabled action is skipped, and a nested input keeps its arrow keys.
+- `PageHeader`, the public form of the private route partial: eyebrow, title, lede and an optional actions snippet, with a `level` prop for an embedded heading.
+- `SearchField`, a labelled native search input with a bindable value, an optional hint, a clear control that appears only when there is a query, and an `onsearch` callback on Enter.
+- `TagInput`, a labelled chip field over a bindable string array. Enter or a comma adds a trimmed value, duplicates are ignored, Backspace removes the last chip, and each chip has a dismiss control.
 - A `huntsman` palette profile, with light and dark modes. Hunter Forest and Hunterston Navy carry the surfaces, Crisp Thistle is the paper, Peat Charcoal is the dark anchor, Horn Crimson is the signal and Royal Huntsman Gold is the secondary accent. The contrast gate measures 248 pairs across four profiles and exits non-zero on a miss.
 - `Card` gains a `fill` option. It lays the card out as a flex column and lets the body grow, so a card can share a row height with its tallest neighbour.
 - Guiding principles at `/principles`, with the source record in `docs/design/guiding-principles.md`. The rules bind the docs pages and every example scene to equal insets by default, one vertical rhythm per page, centred content blocks, end-aligned sibling cards, overlays centred on the named anchor, named and compensated asymmetries, and one type scale per page role.
 - A kit type scale, recorded as principle 7: every kit page uses `PageHeader`, section headings use display-3 and display-4, narrative and card copy use body-s, supporting data uses body-xs, and inline code keeps the 0.875em mono ratio. A test asserts the shared header and heading scale across the kit pages.
+
+### Changed
+
+- The private `src/routes/_PageHeader.svelte` partial is deleted. Every route and the examples gallery import the public `PageHeader`, and the examples source audit no longer carries a private-import exception.
 
 ### Fixed
 

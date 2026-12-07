@@ -1,5 +1,5 @@
 <script lang="ts">
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 
   const usage = `:root {
   background: var(--fw-page);

@@ -1,6 +1,6 @@
 <script lang="ts">
   import tokens from '$lib/tokens/tokens.json';
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 
   const spacing = Object.entries(tokens.primitives.space);
   const breakpoints = Object.entries(tokens.primitives.breakpoint);

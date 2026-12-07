@@ -7,7 +7,7 @@
   import Input from '$lib/components/Input.svelte';
   import Select from '$lib/components/Select.svelte';
   import Stat from '$lib/components/Stat.svelte';
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
   import AccordionDemo from '../_demos/AccordionDemo.svelte';
   import AlertDialogDemo from '../_demos/AlertDialogDemo.svelte';
   import AvatarDemo from '../_demos/AvatarDemo.svelte';
@@ -32,10 +32,12 @@
   import MeterDemo from '../_demos/MeterDemo.svelte';
   import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
   import PaginationDemo from '../_demos/PaginationDemo.svelte';
+  import PageHeaderDemo from '../_demos/PageHeaderDemo.svelte';
   import PopoverDemo from '../_demos/PopoverDemo.svelte';
   import ProgressDemo from '../_demos/ProgressDemo.svelte';
   import RadioGroupDemo from '../_demos/RadioGroupDemo.svelte';
   import ScrollAreaDemo from '../_demos/ScrollAreaDemo.svelte';
+  import SearchFieldDemo from '../_demos/SearchFieldDemo.svelte';
   import SegmentedControlDemo from '../_demos/SegmentedControlDemo.svelte';
   import SeparatorDemo from '../_demos/SeparatorDemo.svelte';
   import SkeletonDemo from '../_demos/SkeletonDemo.svelte';
@@ -46,9 +48,11 @@
   import TableDemo from '../_demos/TableDemo.svelte';
   import TabsDemo from '../_demos/TabsDemo.svelte';
   import TagDemo from '../_demos/TagDemo.svelte';
+  import TagInputDemo from '../_demos/TagInputDemo.svelte';
   import TextareaDemo from '../_demos/TextareaDemo.svelte';
   import TimelineDemo from '../_demos/TimelineDemo.svelte';
   import ToastDemo from '../_demos/ToastDemo.svelte';
+  import ToolbarDemo from '../_demos/ToolbarDemo.svelte';
   import TooltipDemo from '../_demos/TooltipDemo.svelte';
   import TreeViewDemo from '../_demos/TreeViewDemo.svelte';
   import VisuallyHiddenDemo from '../_demos/VisuallyHiddenDemo.svelte';
@@ -65,7 +69,7 @@
 
 <PageHeader
   title="Components"
-  lede="Fifty-two Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Fifty-six Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -79,6 +83,16 @@
 {#snippet shellActions()}
   <Button size="sm" href="/guidelines">Guidelines</Button>
 {/snippet}
+
+<section class="block">
+  <h2>PageHeader</h2>
+  <p class="note">
+    The eyebrow, title, lede and an optional actions snippet. Every documentation page and this
+    component page render their own header with it; the sample sets <code>level=2</code> so the
+    page keeps one level-one heading.
+  </p>
+  <PageHeaderDemo />
+</section>
 
 <section class="block">
   <h2>Button</h2>
@@ -121,6 +135,15 @@
     />
     <Input label="Project key" value="blueprint-021" error="This key already exists." />
   </div>
+</section>
+
+<section class="block">
+  <h2>SearchField</h2>
+  <p class="note">
+    A labelled native search input with a bindable value, an optional hint, a clear control that
+    appears only when there is a query, and an <code>onsearch</code> callback on Enter.
+  </p>
+  <SearchFieldDemo />
 </section>
 
 <section class="block">
@@ -169,6 +192,16 @@
   <h2>SegmentedControl</h2>
   <p class="note">A radiogroup of buttons with roving tabindex, arrow, Home and End keys, and an optional form value.</p>
   <SegmentedControlDemo />
+</section>
+
+<section class="block">
+  <h2>Toolbar</h2>
+  <p class="note">
+    A labelled <code>role="toolbar"</code> with one roving tab stop. Arrow keys move between the
+    buttons, links and selects it contains, Home and End jump to the ends, and a disabled action
+    is skipped. Events from a nested input keep their own arrow keys.
+  </p>
+  <ToolbarDemo />
 </section>
 
 <section class="block">
@@ -364,6 +397,16 @@
   <h2>Tag</h2>
   <p class="note">A neutral chip with a label and an optional dismiss button named <code>{'Remove {label}'}</code>. Dismissing a tag calls the caller's callback.</p>
   <TagDemo />
+</section>
+
+<section class="block">
+  <h2>TagInput</h2>
+  <p class="note">
+    A labelled chip field over a bindable string array. Enter or a comma adds a trimmed value,
+    duplicates are ignored, Backspace on an empty input removes the last chip, and each chip's
+    dismiss control removes it.
+  </p>
+  <TagInputDemo />
 </section>
 
 <section class="block">

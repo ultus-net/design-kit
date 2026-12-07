@@ -1,6 +1,6 @@
 <script lang="ts">
   import tokens from '$lib/tokens/tokens.json';
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
 
   const displaySizes = Object.entries(tokens.primitives['font-size']).filter(([name]) =>
     name.startsWith('display-')

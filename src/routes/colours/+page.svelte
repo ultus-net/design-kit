@@ -1,6 +1,6 @@
 <script lang="ts">
   import tokens from '$lib/tokens/tokens.json';
-  import PageHeader from '../_PageHeader.svelte';
+  import PageHeader from '$lib/components/PageHeader.svelte';
   import { contrastRatio, ratioText, themePairs, type Mode } from '../_page';
 
   const profiles = Object.entries(tokens.profiles);
