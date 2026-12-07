@@ -15,6 +15,7 @@ export { default as CommandPalette } from './components/CommandPalette.svelte';
 export { default as ContextMenu } from './components/ContextMenu.svelte';
 export { default as DataGrid } from './components/DataGrid.svelte';
 export { default as DatePicker } from './components/DatePicker.svelte';
+export { default as DateRangePicker } from './components/DateRangePicker.svelte';
 export { default as DescriptionList } from './components/DescriptionList.svelte';
 export { default as Dialog } from './components/Dialog.svelte';
 export { default as Drawer } from './components/Drawer.svelte';

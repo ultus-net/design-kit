@@ -20,13 +20,25 @@
   interface Props {
     label: string;
     value?: string;
+    /** Inclusive range endpoints. When set, these drive selection and highlight. */
+    rangeStart?: string;
+    rangeEnd?: string;
     weekStartsOn?: 0 | 1;
     min?: string;
     max?: string;
     onSelect?: (iso: string) => void;
   }
 
-  let { label, value = $bindable(''), weekStartsOn = 1, min, max, onSelect }: Props = $props();
+  let {
+    label,
+    value = $bindable(''),
+    rangeStart,
+    rangeEnd,
+    weekStartsOn = 1,
+    min,
+    max,
+    onSelect
+  }: Props = $props();
 
   const today: CivilDate = (() => {
     const now = new Date();
@@ -40,9 +52,23 @@
 
   const minIso = $derived(normaliseIso(min));
   const maxIso = $derived(normaliseIso(max));
+  const rangeStartIso = $derived(normaliseIso(rangeStart));
+  const rangeEndIso = $derived(normaliseIso(rangeEnd));
 
   function isoOf(date: CivilDate): string {
     return toIsoDate(date.year, date.month, date.day);
+  }
+
+  function isSelected(iso: string): boolean {
+    if (rangeStartIso || rangeEndIso) return iso === rangeStartIso || iso === rangeEndIso;
+    return iso === value;
+  }
+
+  function isBetween(iso: string): boolean {
+    if (!rangeStartIso || !rangeEndIso) return false;
+    const low = compareIsoDates(rangeStartIso, rangeEndIso) <= 0 ? rangeStartIso : rangeEndIso;
+    const high = low === rangeStartIso ? rangeEndIso : rangeStartIso;
+    return compareIsoDates(iso, low) > 0 && compareIsoDates(iso, high) < 0;
   }
 
   function inRange(date: CivilDate): boolean {
@@ -198,7 +224,12 @@
       {#each weeks as week, weekIndex (weekIndex)}
         <tr>
           {#each week as day (day.iso)}
-            <td class="fw-calendar__cell" role="gridcell" aria-selected={day.iso === value}>
+            <td
+              class="fw-calendar__cell"
+              class:fw-calendar__cell--in-range={isBetween(day.iso)}
+              role="gridcell"
+              aria-selected={isSelected(day.iso)}
+            >
               <button
                 type="button"
                 class="fw-calendar__day"
@@ -297,6 +328,10 @@
   .fw-calendar__cell {
     padding: 1px;
     text-align: center;
+  }
+
+  .fw-calendar__cell--in-range {
+    background: var(--fw-accent-tint);
   }
 
   .fw-calendar__day {
