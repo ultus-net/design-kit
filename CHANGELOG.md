@@ -6,6 +6,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
+- A typed ticket adapter contract and deterministic mock for the example ticket scene. The mock filters tickets, merges partial updates, appends replies and internal notes, throws typed `TicketAdapterError`s, and needs no network or credentials.
 - `Toolbar`, a labelled `role="toolbar"` with one roving tab stop across the buttons, links and selects it contains. Arrow keys move with wrap, Home and End jump, a disabled action is skipped, and a nested input keeps its arrow keys.
 - `PageHeader`, the public form of the private route partial: eyebrow, title, lede and an optional actions snippet, with a `level` prop for an embedded heading.
 - `SearchField`, a labelled native search input with a bindable value, an optional hint, a clear control that appears only when there is a query, and an `onsearch` callback on Enter.
