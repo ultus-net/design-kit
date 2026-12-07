@@ -20,6 +20,7 @@
   import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
   import DataGridDemo from '../_demos/DataGridDemo.svelte';
   import DatePickerDemo from '../_demos/DatePickerDemo.svelte';
+  import DateRangePickerDemo from '../_demos/DateRangePickerDemo.svelte';
   import DescriptionListDemo from '../_demos/DescriptionListDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
@@ -470,6 +471,12 @@
   <h2>DatePicker</h2>
   <p class="note">An ISO text field with a parsed date and a calendar in a popover. Days outside the <code>min</code> and <code>max</code> bounds are disabled, selecting a day returns focus to the field, and Escape closes the calendar. No date library.</p>
   <DatePickerDemo />
+</section>
+
+<section class="block">
+  <h2>DateRangePicker</h2>
+  <p class="note">Two ISO dates in one calendar. The first pick sets the start, the second sets the end and closes the calendar, and an earlier second pick reorders the pair. Days between the endpoints are tinted, <code>min</code> and <code>max</code> bound the whole range, and Clear returns to the empty state.</p>
+  <DateRangePickerDemo />
 </section>
 
 <section class="block">

@@ -18,6 +18,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 - `Card` gains a `fill` option. It lays the card out as a flex column and lets the body grow, so a card can share a row height with its tallest neighbour.
 - Guiding principles at `/principles`, with the source record in `docs/design/guiding-principles.md`. The rules bind the docs pages and every example scene to equal insets by default, one vertical rhythm per page, centred content blocks, end-aligned sibling cards, overlays centred on the named anchor, named and compensated asymmetries, and one type scale per page role.
 - A kit type scale, recorded as principle 7: every kit page uses `PageHeader`, section headings use display-3 and display-4, narrative and card copy use body-s, supporting data uses body-xs, and inline code keeps the 0.875em mono ratio. A test asserts the shared header and heading scale across the kit pages.
+- `DateRangePicker`, a two-date range over `Calendar` in a `Popover`. The first pick sets the start, the second sets the end and closes the calendar, and an earlier second pick reorders the pair. The endpoints are selected, the days between are tinted, `min` and `max` bound the whole range, and Clear returns to the empty state. `Calendar` gains optional `rangeStart` and `rangeEnd` props, so existing single-date use is unchanged.
 
 ### Changed
 
