@@ -1,5 +1,6 @@
 <script lang="ts">
   import DataGrid from '$lib/components/DataGrid.svelte';
+  import SegmentedControl from '$lib/components/SegmentedControl.svelte';
   import type { DataGridColumn, DataGridRow, SortState } from '$lib/components/data-grid-model';
 
   const columns: DataGridColumn[] = [
@@ -22,20 +23,43 @@
 
   let sort = $state<SortState | null>(null);
   let selected = $state('o2');
+  let page = $state(1);
+  let size = $state('3');
+
+  const sizeOptions = [
+    { value: '3', label: '3 rows' },
+    { value: '6', label: '6 rows' }
+  ];
 </script>
 
 <div class="demo-stack">
-  <DataGrid label="Recent orders" {columns} {rows} bind:sort bind:selected />
+  <SegmentedControl
+    label="Rows per page"
+    bind:value={size}
+    options={sizeOptions}
+    name="data-grid-size"
+    onchange={() => (page = 1)}
+  />
+  <DataGrid
+    label="Recent orders"
+    {columns}
+    {rows}
+    bind:sort
+    bind:selected
+    bind:page
+    pageSize={Number(size)}
+  />
   <p class="readout">
     Selected: <strong>{referenceById.get(selected) ?? 'None'}</strong>
+    · Page {page}
     {#if sort}
       · Sorted by {sort.key}, {sort.direction === 'asc' ? 'ascending' : 'descending'}
     {/if}
   </p>
   <p class="note">
-    Click a sortable header to cycle ascending, descending and unsorted. Arrow keys move across
-    cells, Home and End reach the row ends, Ctrl with Home or End reaches the grid edges, and Space
-    selects the row.
+    Click a sortable header to cycle ascending, descending and unsorted; a sort returns to page 1.
+    Arrow keys move across cells, Home and End reach the row ends, Ctrl with Home or End reaches the
+    grid edges, PageDown and PageUp change the page, and Space selects the row.
   </p>
 </div>
 
