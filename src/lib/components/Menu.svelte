@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, type Snippet } from 'svelte';
 
   interface Item {
     id: string;
@@ -10,12 +10,16 @@
     label: string;
     items: Item[];
     onSelect?: (id: string) => void;
+    trigger?: Snippet;
+    header?: Snippet;
   }
 
   let {
     label,
     items,
-    onSelect
+    onSelect,
+    trigger,
+    header
   }: Props = $props();
 
   let open = $state(false);
@@ -133,7 +137,11 @@
     onkeydown={handleTriggerKeydown}
     bind:this={triggerElement}
   >
-    {label}
+    {#if trigger}
+      {@render trigger()}
+    {:else}
+      {label}
+    {/if}
   </button>
   {#if open}
     <div
@@ -145,6 +153,9 @@
       bind:this={popup}
       onkeydown={handleMenuKeydown}
     >
+      {#if header}
+        {@render header()}
+      {/if}
       {#each items as item (item.id)}
         <button
           type="button"

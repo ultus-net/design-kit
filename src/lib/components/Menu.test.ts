@@ -2,6 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
 import Menu from './Menu.svelte';
+import MenuSlots from './menu-slots.fixture.svelte';
 
 interface Item {
   id: string;
@@ -159,5 +160,18 @@ describe('Menu', () => {
 
     expect(screen.queryByRole('menu')).toBeNull();
     expect(document.activeElement).toBe(trigger);
+  });
+
+  it('renders the trigger and header snippets when provided', async () => {
+    render(MenuSlots);
+
+    expect(screen.getByTestId('trigger-slot')).toBeTruthy();
+    expect(screen.queryByTestId('header-slot')).toBeNull();
+
+    await fireEvent.click(screen.getByRole('button'));
+    await tick();
+
+    expect(screen.getByTestId('header-slot')).toBeTruthy();
+    expect(screen.getAllByRole('menuitem')).toHaveLength(2);
   });
 });
