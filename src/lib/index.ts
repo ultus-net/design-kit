@@ -58,3 +58,4 @@ export { default as Toolbar } from './components/Toolbar.svelte';
 export { default as Tooltip } from './components/Tooltip.svelte';
 export { default as TreeView } from './components/TreeView.svelte';
 export { default as VisuallyHidden } from './components/VisuallyHidden.svelte';
+export * from './data-view';
