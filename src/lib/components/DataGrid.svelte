@@ -170,10 +170,13 @@
         move(rowIndex, columnIndex - 1);
         return;
       case 'PageDown':
+        // Without paging the native page scroll stays in charge.
+        if (!paged) return;
         event.preventDefault();
         changePage(currentPage + 1);
         return;
       case 'PageUp':
+        if (!paged) return;
         event.preventDefault();
         changePage(currentPage - 1);
         return;

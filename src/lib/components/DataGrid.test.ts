@@ -365,4 +365,12 @@ describe('DataGrid', () => {
     expect(tabAt(container)).toBe('o3:item');
     expect(document.activeElement).toBe(cellAt(container, 'o3', 'item'));
   });
+
+  it('leaves PageDown to the browser when paging is off', async () => {
+    const { container } = renderGrid();
+    const cell = tabCell(container);
+    expect(cell).not.toBeNull();
+
+    expect(await fireEvent.keyDown(cell as HTMLElement, { key: 'PageDown' })).toBe(true);
+  });
 });
