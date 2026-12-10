@@ -11,6 +11,7 @@
   import Stat from '$lib/components/Stat.svelte';
   import Table from '$lib/components/Table.svelte';
   import Timeline from '$lib/components/Timeline.svelte';
+  import UserMenu from '$lib/components/UserMenu.svelte';
 
   type Tone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 'review';
 
@@ -52,6 +53,18 @@
     { value: 'month', label: 'Month' }
   ];
 
+  const sections = [
+    { id: 'queue', label: 'Queue' },
+    { id: 'capacity', label: 'Capacity' },
+    { id: 'events', label: 'Events' }
+  ];
+
+  const accountItems = [
+    { id: 'profile', label: 'Profile' },
+    { id: 'settings', label: 'Settings' },
+    { id: 'signout', label: 'Sign out' }
+  ];
+
   const orders: Order[] = [
     { reference: 'FW-1042', item: 'Blueprint grid', status: 'Shipped', tone: 'success', qty: 2, total: '£1,280' },
     { reference: 'FW-1043', item: 'Prussian ground', status: 'Picking', tone: 'info', qty: 10, total: '£640' },
@@ -78,6 +91,7 @@
 
   let range = $state('today');
   let page = $state(1);
+  let activeSection = $state('queue');
 
   const stats = $derived(windows[range]);
   const pageCount = Math.ceil(orders.length / pageSize);
@@ -88,17 +102,29 @@
   <a href="/examples">Design Kit <span class="ops-brand__divider">/</span> Operations</a>
 {/snippet}
 
-{#snippet shellNav()}
-  <a href="#queue">Queue</a>
-  <a href="#capacity">Capacity</a>
-  <a href="#events">Events</a>
+{#snippet shellSidebar()}
+  {#each sections as section (section.id)}
+    <a
+      href="#{section.id}"
+      aria-current={activeSection === section.id ? 'location' : undefined}
+      onclick={() => (activeSection = section.id)}
+    >
+      {section.label}
+    </a>
+  {/each}
 {/snippet}
 
 {#snippet shellActions()}
   <Button variant="secondary" size="sm" href="#queue">Review queue</Button>
+  <UserMenu name="Ada Lovelace" email="ada@example.com" items={accountItems} />
 {/snippet}
 
-<AppShell brand={brand} nav={shellNav} actions={shellActions}>
+<AppShell
+  brand={brand}
+  sidebar={shellSidebar}
+  sidebarLabel="Operations sections"
+  actions={shellActions}
+>
   <div class="ops">
     <Breadcrumbs items={[{ label: 'Examples', href: '/examples' }, { label: 'Operations' }]} />
 

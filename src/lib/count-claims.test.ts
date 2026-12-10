@@ -99,6 +99,7 @@ describe('count claims', () => {
     expect(claimsIn(readme)).toHaveLength(2);
     expect(claimsIn(homePage)).toHaveLength(2);
     expect(claimsIn(componentsPage)).toHaveLength(1);
+    expect([...claimsIn(readme), ...claimsIn(homePage), ...claimsIn(componentsPage)]).toHaveLength(5);
   });
 
   it('every claim equals the derived count', () => {

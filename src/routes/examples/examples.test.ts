@@ -119,13 +119,30 @@ describe('operations example', () => {
     const main = screen.getByRole('main');
     expect(main.id).toBe('fw-main');
     expect(container.querySelector('main#fw-main')).toBe(main);
+    expect(screen.getByRole('navigation', { name: 'Operations sections' })).toBeTruthy();
     expect(screen.getByRole('navigation', { name: 'Breadcrumbs' })).toBeTruthy();
+    expect(screen.getByRole('link', { name: 'Review queue' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Ada Lovelace' })).toBeTruthy();
     expect(screen.getByRole('table', { name: 'Orders in flight' })).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Orders in flight' })).toBeTruthy();
     expect(screen.getByRole('meter', { name: 'Pick rate' })).toBeTruthy();
     expect(screen.getByRole('meter', { name: 'Pack rate' })).toBeTruthy();
     expect(screen.getByRole('progressbar', { name: 'Shift progress' })).toBeTruthy();
     expect(screen.getByRole('list', { name: 'Recent operations events' })).toBeTruthy();
+  });
+
+  it('marks the selected sidebar section as the current location', async () => {
+    render(Operations);
+
+    const queue = screen.getByRole('link', { name: 'Queue' });
+    expect(queue.getAttribute('aria-current')).toBe('location');
+
+    await fireEvent.click(screen.getByRole('link', { name: 'Capacity' }));
+
+    expect(screen.getByRole('link', { name: 'Capacity' }).getAttribute('aria-current')).toBe(
+      'location'
+    );
+    expect(queue.getAttribute('aria-current')).toBeNull();
   });
 
   it('updates the stat window from the segmented control', async () => {
