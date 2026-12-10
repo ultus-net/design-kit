@@ -82,8 +82,9 @@
   <a href="/">Design Kit</a>
 {/snippet}
 
-{#snippet shellNav()}
-  <a href="/components">Components</a>
+{#snippet shellSidebar()}
+  <a href="/components" aria-current="location">Components</a>
+  <a href="/guidelines">Guidelines</a>
 {/snippet}
 
 {#snippet shellActions()}
@@ -518,9 +519,18 @@
 
 <section class="block">
   <h2>AppShell</h2>
-  <p class="note">Brand, nav and actions are snippets. The demo is content-height rather than viewport-height.</p>
+  <p class="note">
+    Brand, nav, sidebar and actions are snippets. The sidebar stacks above the content below the
+    shell breakpoint. The demo is content-height rather than viewport-height.
+  </p>
   <div class="shell">
-    <AppShell height="content" brand={shellBrand} nav={shellNav} actions={shellActions}>
+    <AppShell
+      height="content"
+      brand={shellBrand}
+      sidebar={shellSidebar}
+      sidebarLabel="Component sections"
+      actions={shellActions}
+    >
       <p>Page content sits on the page surface inside the shell.</p>
     </AppShell>
   </div>
