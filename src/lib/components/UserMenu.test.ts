@@ -36,8 +36,12 @@ describe('UserMenu', () => {
     expect(screen.queryByRole('menu')).toBeNull();
   });
 
-  it('opens on click with the name and email header and one menuitem per item', async () => {
-    renderUserMenu();
+  it('opens on click with the avatar, name and email header and one menuitem per item', async () => {
+    const { container } = renderUserMenu();
+
+    expect(container.querySelector('.fw-user-menu__avatar img')?.getAttribute('src')).toBe(
+      '/favicon.svg'
+    );
 
     const trigger = screen.getByRole('button', { name: 'Ada Lovelace' });
     await fireEvent.click(trigger);
@@ -47,6 +51,7 @@ describe('UserMenu', () => {
 
     const menu = screen.getByRole('menu', { name: 'Ada Lovelace' });
     expect(trigger.getAttribute('aria-controls')).toBe(menu.id);
+    expect(container.querySelector('.fw-user-menu__header-name')?.textContent).toBe('Ada Lovelace');
     expect(screen.getByText('ada@example.com')).toBeTruthy();
     expect(screen.getAllByRole('menuitem')).toHaveLength(accountItems.length);
   });

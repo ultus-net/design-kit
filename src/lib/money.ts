@@ -58,11 +58,23 @@ export function parseMoney(text: string, currency: string, locale = DEFAULT_LOCA
   let cleaned = text.trim();
   if (cleaned === '') throw new MoneyError('invalid', 'Enter an amount.');
 
-  if (symbol) cleaned = cleaned.split(symbol).join('');
   cleaned = cleaned.replace(/\s/g, '');
 
-  if (cleaned.startsWith(minus) || cleaned.startsWith('-') || cleaned.startsWith('\u2212')) {
-    throw new MoneyError('negative', 'Amount cannot be negative.');
+  const isNegative = (value: string) =>
+    value.startsWith(minus) || value.startsWith('-') || value.startsWith('\u2212');
+
+  if (isNegative(cleaned)) throw new MoneyError('negative', 'Amount cannot be negative.');
+
+  // Strip at most one currency symbol, leading or trailing, and reject any
+  // symbol left over, so a repeated or misplaced symbol is not silently dropped.
+  if (symbol) {
+    if (cleaned.startsWith(symbol)) {
+      cleaned = cleaned.slice(symbol.length);
+      if (isNegative(cleaned)) throw new MoneyError('negative', 'Amount cannot be negative.');
+    } else if (cleaned.endsWith(symbol)) {
+      cleaned = cleaned.slice(0, -symbol.length);
+    }
+    if (cleaned.includes(symbol)) throw new MoneyError('invalid', 'Enter a valid amount.');
   }
 
   if (group) cleaned = cleaned.split(group).join('');

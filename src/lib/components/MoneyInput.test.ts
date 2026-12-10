@@ -60,6 +60,25 @@ describe('MoneyInput', () => {
     expect(screen.getByTestId('amount').textContent).toBe('123456');
   });
 
+  it('keeps an invalid draft until change and never emits onchange for it', async () => {
+    const onchange = vi.fn();
+    render(MoneyInput, {
+      props: { label: 'Deal value', value: 123456, currency: 'USD', locale: 'en-US', onchange }
+    });
+
+    const control = screen.getByRole('textbox', { name: 'Deal value' }) as HTMLInputElement;
+
+    await fireEvent.input(control, { target: { value: 'abc' } });
+
+    expect(control.value).toBe('abc');
+    expect(screen.getByText('Enter a valid amount.')).toBeTruthy();
+
+    await fireEvent.change(control);
+
+    expect(onchange).not.toHaveBeenCalled();
+    expect(control.value).toBe('$1,234.56');
+  });
+
   it('rejects a negative amount rather than coercing it', async () => {
     render(MoneyInput, {
       props: { label: 'Deal value', value: 1000, currency: 'USD', locale: 'en-US' }

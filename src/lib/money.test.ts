@@ -56,6 +56,12 @@ describe('money', () => {
   it('rejects a negative value as negative', () => {
     expect(errorCode(() => parseMoney('-5.00', 'USD', 'en-US'))).toBe('negative');
     expect(errorCode(() => parseMoney('-$5.00', 'USD', 'en-US'))).toBe('negative');
+    expect(errorCode(() => parseMoney('$-5.00', 'USD', 'en-US'))).toBe('negative');
+  });
+
+  it('rejects a repeated or misplaced currency symbol as invalid', () => {
+    expect(errorCode(() => parseMoney('$$1,234.56', 'USD', 'en-US'))).toBe('invalid');
+    expect(errorCode(() => parseMoney('1,234.56$5', 'USD', 'en-US'))).toBe('invalid');
   });
 
   it('parses the locale symbol, grouping and decimal separator', () => {
