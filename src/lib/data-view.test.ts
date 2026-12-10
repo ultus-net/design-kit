@@ -153,4 +153,65 @@ describe('saved view', () => {
       captureError(() => fromSavedView(JSON.stringify({ version: 1, query: {} }))).code
     ).toBe('invalid_payload');
   });
+
+  it('rejects a query with the wrong field shapes', () => {
+    const bad: Record<string, unknown>[] = [
+      { query: 'x' },
+      { query: { search: 4 } },
+      { query: { filters: {} } },
+      { query: { filters: [{ key: 'status', values: 'open' }] } },
+      { query: { filters: [{ key: '', values: [] }] } },
+      { query: { sort: { key: 'created', direction: 'sideways' } } },
+      { query: { page: -1 } },
+      { query: { page: 1.5 } }
+    ];
+
+    for (const entry of bad) {
+      const error = captureError(() =>
+        fromSavedView(JSON.stringify({ version: 1, name: 'View', ...entry }))
+      );
+      expect(error, JSON.stringify(entry)).toBeInstanceOf(DataViewError);
+      expect(error.code, JSON.stringify(entry)).toBe('invalid_payload');
+    }
+  });
+
+  it('keeps a valid query intact after validation', () => {
+    const query: ListQuery = {
+      search: 'ada',
+      filters: [{ key: 'status', values: ['open', 'pending'] }],
+      sort: { key: 'created', direction: 'desc' },
+      page: 2,
+      pageSize: 50
+    };
+
+    expect(fromSavedView(JSON.stringify(toSavedView('Leads', query)))).toEqual({
+      version: 1,
+      name: 'Leads',
+      query
+    });
+  });
+});
+
+describe('stableKey hardening', () => {
+  it('stays stable across nested key order and nested arrays', () => {
+    const left = { b: [{ y: 2, x: 1 }], a: { d: 4, c: [3, { f: 6, e: 5 }] } };
+    const right = { a: { c: [3, { e: 5, f: 6 }], d: 4 }, b: [{ x: 1, y: 2 }] };
+
+    expect(stableKey(left)).toBe(stableKey(right));
+  });
+
+  it('treats a __proto__ key as data and does not pollute prototypes', () => {
+    const polluted = JSON.parse('{"__proto__":{"polluted":true}}');
+    const withKey = stableKey(polluted);
+
+    expect(withKey).not.toBe(stableKey({}));
+    expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+  });
+
+  it('rejects a value with no JSON projection', () => {
+    const error = captureError(() => stableKey(() => 1));
+
+    expect(error).toBeInstanceOf(DataViewError);
+    expect(error.code).toBe('invalid_payload');
+  });
 });

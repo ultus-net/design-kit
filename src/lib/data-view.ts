@@ -116,6 +116,74 @@ export class DataViewError extends Error {
   }
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function parseCountValue(value: unknown): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== 'number' || !Number.isSafeInteger(value) || value < 0) {
+    throw new DataViewError('invalid_payload', 'Saved view page values must be non-negative integers.');
+  }
+  return value;
+}
+
+function parseQuery(input: unknown): ListQuery {
+  if (!isRecord(input)) {
+    throw new DataViewError('invalid_payload', 'Saved view query must be an object.');
+  }
+
+  const query: ListQuery = {};
+
+  if (input.search !== undefined) {
+    if (typeof input.search !== 'string') {
+      throw new DataViewError('invalid_payload', 'Saved view search must be a string.');
+    }
+    if (input.search.trim() !== '') query.search = input.search;
+  }
+
+  if (input.filters !== undefined) {
+    if (!Array.isArray(input.filters)) {
+      throw new DataViewError('invalid_payload', 'Saved view filters must be an array.');
+    }
+
+    const filters = input.filters.map((entry) => {
+      if (
+        !isRecord(entry) ||
+        typeof entry.key !== 'string' ||
+        entry.key === '' ||
+        !Array.isArray(entry.values) ||
+        entry.values.some((value) => typeof value !== 'string')
+      ) {
+        throw new DataViewError('invalid_payload', 'Saved view filter is malformed.');
+      }
+      return { key: entry.key, values: [...entry.values] as string[] };
+    });
+
+    if (filters.length > 0) query.filters = filters;
+  }
+
+  if (input.sort !== undefined && input.sort !== null) {
+    if (
+      !isRecord(input.sort) ||
+      typeof input.sort.key !== 'string' ||
+      input.sort.key === '' ||
+      (input.sort.direction !== 'asc' && input.sort.direction !== 'desc')
+    ) {
+      throw new DataViewError('invalid_payload', 'Saved view sort is malformed.');
+    }
+    query.sort = { key: input.sort.key, direction: input.sort.direction };
+  }
+
+  const page = parseCountValue(input.page);
+  if (page !== undefined) query.page = page;
+
+  const pageSize = parseCountValue(input.pageSize);
+  if (pageSize !== undefined) query.pageSize = pageSize;
+
+  return query;
+}
+
 export interface SavedView {
   version: 1;
   name: string;
@@ -147,14 +215,10 @@ export function fromSavedView(json: string): SavedView {
     throw new DataViewError('invalid_payload', 'Saved view name is required.');
   }
 
-  if (typeof record.query !== 'object' || record.query === null) {
-    throw new DataViewError('invalid_payload', 'Saved view query must be an object.');
-  }
-
   return {
     version: 1,
     name: record.name,
-    query: record.query as ListQuery
+    query: parseQuery(record.query)
   };
 }
 
@@ -163,7 +227,9 @@ function sortKeys(value: unknown): unknown {
 
   if (typeof value === 'object' && value !== null) {
     const record = value as Record<string, unknown>;
-    const sorted: Record<string, unknown> = {};
+    // A null prototype keeps a "__proto__" key as data instead of mutating the
+    // object's prototype.
+    const sorted: Record<string, unknown> = Object.create(null);
     for (const key of Object.keys(record).sort()) {
       sorted[key] = sortKeys(record[key]);
     }
@@ -174,7 +240,11 @@ function sortKeys(value: unknown): unknown {
 }
 
 export function stableKey(value: unknown): string {
-  const text = JSON.stringify(sortKeys(value)) ?? 'undefined';
+  const projected = sortKeys(value);
+  const text = JSON.stringify(projected);
+  if (text === undefined) {
+    throw new DataViewError('invalid_payload', 'stableKey needs a JSON-serialisable value.');
+  }
 
   let hash = 0x811c9dc5;
   for (let index = 0; index < text.length; index += 1) {
@@ -187,7 +257,12 @@ export function stableKey(value: unknown): string {
 
 export interface OptimisticStore<T> {
   readonly state: T;
+  /**
+   * Replaces the state and returns a stable idempotency key for the new value.
+   * Retrying the same value produces the same key.
+   */
   apply(next: T): string;
+  /** Restores the state captured by the last apply. A second call is a no-op. */
   rollback(): T;
 }
 
