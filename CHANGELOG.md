@@ -6,6 +6,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
+- `AppShell` gains an optional `sidebar` snippet, rendered as a labelled `<nav>` before the main landmark, with `sidebarLabel` for its accessible name. A shell without a sidebar keeps the current layout, the sidebar stacks above the content below the shell breakpoint, the frame stays fluid so a narrow viewport does not overflow, and the Operations scene now runs in the sidebar shell with account actions.
 - `data-view`, a framework-free contract for CRM list state: typed list queries and pages, query-string round-tripping that encodes filter values, clamped paging, versioned saved views, a stable idempotency key and an optimistic store with rollback.
 - `UserMenu`, an account entry point that composes `Avatar` and `Menu`. The trigger shows the avatar and the name with `aria-haspopup="menu"` and `aria-expanded`, the popup header carries the name and email, and the items and their selection callback come from props. Enter or Space opens, arrows move, Escape closes with focus back on the trigger, and a click outside closes.
 - `MoneyInput` and `formatMoney`/`parseMoney`, a currency amount field over ISO 4217 minor units. Fraction digits come from `Intl.NumberFormat`, invalid and negative input throws a typed `MoneyError`, and format then parse round-trips without float drift.
