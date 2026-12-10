@@ -32,6 +32,7 @@
   import LinkDemo from '../_demos/LinkDemo.svelte';
   import MenuDemo from '../_demos/MenuDemo.svelte';
   import MeterDemo from '../_demos/MeterDemo.svelte';
+  import MoneyInputDemo from '../_demos/MoneyInputDemo.svelte';
   import NumberInputDemo from '../_demos/NumberInputDemo.svelte';
   import PaginationDemo from '../_demos/PaginationDemo.svelte';
   import PageHeaderDemo from '../_demos/PageHeaderDemo.svelte';
@@ -74,7 +75,7 @@
 
 <PageHeader
   title="Components"
-  lede="Sixty-one Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Sixty-two Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -185,6 +186,16 @@
   <h2>NumberInput</h2>
   <p class="note">A number input with stepped buttons that clamp at the bounds, plus a clamp on a typed value.</p>
   <NumberInputDemo />
+</section>
+
+<section class="block">
+  <h2>MoneyInput</h2>
+  <p class="note">
+    A labelled amount field with an ISO 4217 currency selection, a bindable minor-unit value and
+    locale-aware display. Parsing rejects invalid or negative input with an inline error and keeps
+    the previous value.
+  </p>
+  <MoneyInputDemo />
 </section>
 
 <section class="block">

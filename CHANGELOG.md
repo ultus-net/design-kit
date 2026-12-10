@@ -8,6 +8,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 - `data-view`, a framework-free contract for CRM list state: typed list queries and pages, query-string round-tripping that encodes filter values, clamped paging, versioned saved views, a stable idempotency key and an optimistic store with rollback.
 - `UserMenu`, an account entry point that composes `Avatar` and `Menu`. The trigger shows the avatar and the name with `aria-haspopup="menu"` and `aria-expanded`, the popup header carries the name and email, and the items and their selection callback come from props. Enter or Space opens, arrows move, Escape closes with focus back on the trigger, and a click outside closes.
+- `MoneyInput` and `formatMoney`/`parseMoney`, a currency amount field over ISO 4217 minor units. Fraction digits come from `Intl.NumberFormat`, invalid and negative input throws a typed `MoneyError`, and format then parse round-trips without float drift.
 - `Toolbar`, a labelled `role="toolbar"` with one roving tab stop across the buttons, links and selects it contains. Arrow keys move with wrap, Home and End jump, a disabled action is skipped, and a nested input keeps its arrow keys.
 - `PageHeader`, the public form of the private route partial: eyebrow, title, lede and an optional actions snippet, with a `level` prop for an embedded heading.
 - `SearchField`, a labelled native search input with a bindable value, an optional hint, a clear control that appears only when there is a query, and an `onsearch` callback on Enter.
