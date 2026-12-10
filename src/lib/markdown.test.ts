@@ -79,4 +79,31 @@ describe('markdown', () => {
     const table = renderMarkdown('| a | b |\n| - | - |');
     expect(table).not.toContain('<table');
   });
+
+  it('cannot break out of the href attribute with quotes or angle brackets', () => {
+    const html = renderMarkdown('[x](https://a.example/"><script>alert(1)</script>)');
+
+    expect(html).not.toContain('<script');
+    expect(html).not.toContain('onmouseover');
+    expect(html).toContain('&quot;&gt;&lt;script&gt;');
+    expect(html.match(/href="[^"]*"/)?.[0]).not.toContain('<');
+  });
+
+  it('escapes markup inside link text and keeps nested emphasis', () => {
+    const html = renderMarkdown('[<img src=x onerror=alert(1)>](https://example.com)');
+    expect(html).not.toContain('<img');
+    expect(html).toContain('&lt;img src=x onerror=alert(1)&gt;');
+
+    expect(renderMarkdown('[**bold**](https://example.com)')).toBe(
+      '<p><a href="https://example.com" rel="noopener noreferrer"><strong>bold</strong></a></p>'
+    );
+  });
+
+  it('rejects a data url and leaves an unclosed construct as literal text', () => {
+    expect(renderMarkdown('[x](data:text/html;base64,PHNjcmlwdD4=)')).toBe('<p>x</p>');
+    expect(renderMarkdown('**bold')).toBe('<p>**bold</p>');
+    expect(renderMarkdown('[label](https://example.com')).toBe(
+      '<p>[label](https://example.com</p>'
+    );
+  });
 });

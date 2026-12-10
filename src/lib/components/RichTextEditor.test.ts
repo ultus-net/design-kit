@@ -211,6 +211,32 @@ describe('RichTextEditor', () => {
     expect(oninput).toHaveBeenCalledTimes(1);
   });
 
+  it('ignores every command and shortcut while disabled', async () => {
+    const { textarea } = setup({ value: 'hello', disabled: true });
+    select(textarea, 0, 5);
+
+    for (const name of ['Bold', 'Italic', 'Link', 'Bullet list', 'Quote', 'Code']) {
+      await fireEvent.click(screen.getByRole('button', { name }));
+    }
+    await fireEvent.keyDown(textarea, { key: 'b', ctrlKey: true });
+    await tick();
+
+    expect(textarea.disabled).toBe(true);
+    expect(textarea.value).toBe('hello');
+  });
+
+  it('leaves the value and the caret untouched when the clipboard is empty', async () => {
+    const { textarea } = setup({ value: 'hello' });
+    select(textarea, 1, 3);
+
+    await fireEvent.paste(textarea, { clipboardData: { getData: () => '' } });
+    await tick();
+
+    expect(textarea.value).toBe('hello');
+    expect(textarea.selectionStart).toBe(1);
+    expect(textarea.selectionEnd).toBe(3);
+  });
+
   it('renders an escaped preview and restores the mounted source with the same value', async () => {
     const { container, textarea } = setup({
       value: '<script>alert(1)</script>\n\n**bold** and [docs](https://example.com)'

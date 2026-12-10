@@ -373,4 +373,15 @@ describe('DataGrid', () => {
 
     expect(await fireEvent.keyDown(cell as HTMLElement, { key: 'PageDown' })).toBe(true);
   });
+
+  it('does not announce a page reset on mount', async () => {
+    const onPageChange = vi.fn();
+    renderGrid({ page: 2, pageSize: 2, onPageChange });
+
+    await tick();
+    await tick();
+
+    expect(onPageChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page');
+  });
 });
