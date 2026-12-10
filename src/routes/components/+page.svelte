@@ -39,6 +39,7 @@
   import PopoverDemo from '../_demos/PopoverDemo.svelte';
   import ProgressDemo from '../_demos/ProgressDemo.svelte';
   import RadioGroupDemo from '../_demos/RadioGroupDemo.svelte';
+  import RichTextEditorDemo from '../_demos/RichTextEditorDemo.svelte';
   import ScrollAreaDemo from '../_demos/ScrollAreaDemo.svelte';
   import SearchFieldDemo from '../_demos/SearchFieldDemo.svelte';
   import SegmentedControlDemo from '../_demos/SegmentedControlDemo.svelte';
@@ -75,7 +76,7 @@
 
 <PageHeader
   title="Components"
-  lede="Sixty-two Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Sixty-three Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -174,6 +175,16 @@
   <h2>Textarea</h2>
   <p class="note">A native textarea with typed rows, label, hint and error wiring.</p>
   <TextareaDemo />
+</section>
+
+<section class="block">
+  <h2>RichTextEditor</h2>
+  <p class="note">
+    A Markdown editor over a native textarea: a toolbar and shortcuts wrap the selection, paste
+    accepts plain text only, a preview renders the strict allowlist escaped, and maxLength counts
+    and announces the limit.
+  </p>
+  <RichTextEditorDemo />
 </section>
 
 <section class="block">
