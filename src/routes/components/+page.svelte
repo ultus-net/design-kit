@@ -59,6 +59,7 @@
   import ToolbarDemo from '../_demos/ToolbarDemo.svelte';
   import TooltipDemo from '../_demos/TooltipDemo.svelte';
   import TreeViewDemo from '../_demos/TreeViewDemo.svelte';
+  import UserMenuDemo from '../_demos/UserMenuDemo.svelte';
   import VisuallyHiddenDemo from '../_demos/VisuallyHiddenDemo.svelte';
 
   let email = $state('dispatch@example.com');
@@ -73,7 +74,7 @@
 
 <PageHeader
   title="Components"
-  lede="Sixty Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Sixty-one Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -365,6 +366,12 @@
   <h2>Menu</h2>
   <p class="note">A trigger button with a <code>role="menu"</code> popup, arrow and Home/End navigation, Enter or click to select, and Escape or Tab to close with focus back on the trigger.</p>
   <MenuDemo />
+</section>
+
+<section class="block">
+  <h2>UserMenu</h2>
+  <p class="note">An account entry point that composes <code>Avatar</code> and <code>Menu</code>: the trigger shows the avatar and the name, the popup header carries the name and email, and the items and their selection callback come from props.</p>
+  <UserMenuDemo />
 </section>
 
 <section class="block">
