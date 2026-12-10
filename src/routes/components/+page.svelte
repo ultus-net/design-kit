@@ -20,6 +20,7 @@
   import ContextMenuDemo from '../_demos/ContextMenuDemo.svelte';
   import DataGridDemo from '../_demos/DataGridDemo.svelte';
   import DatePickerDemo from '../_demos/DatePickerDemo.svelte';
+  import DateRangePickerDemo from '../_demos/DateRangePickerDemo.svelte';
   import DescriptionListDemo from '../_demos/DescriptionListDemo.svelte';
   import DialogDemo from '../_demos/DialogDemo.svelte';
   import DrawerDemo from '../_demos/DrawerDemo.svelte';
@@ -45,6 +46,7 @@
   import SliderDemo from '../_demos/SliderDemo.svelte';
   import SparklineDemo from '../_demos/SparklineDemo.svelte';
   import SpinnerDemo from '../_demos/SpinnerDemo.svelte';
+  import SplitPaneDemo from '../_demos/SplitPaneDemo.svelte';
   import StepperDemo from '../_demos/StepperDemo.svelte';
   import SwitchDemo from '../_demos/SwitchDemo.svelte';
   import TableDemo from '../_demos/TableDemo.svelte';
@@ -71,7 +73,7 @@
 
 <PageHeader
   title="Components"
-  lede="Fifty-eight Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
+  lede="Sixty Svelte 5 components built on tokens only. Props are typed, markup is plain, and no component requires Tailwind."
 />
 
 {#snippet shellBrand()}
@@ -294,6 +296,12 @@
 </section>
 
 <section class="block">
+  <h2>SplitPane</h2>
+  <p class="note">Three labelled regions with their own scroll containers. Above 767px all three render; below it the list comes first and a row opens the detail with a back control.</p>
+  <SplitPaneDemo />
+</section>
+
+<section class="block">
   <h2>Separator</h2>
   <p class="note">A horizontal or vertical rule that keeps its separator role by default, or hides from assistive technology in decorative mode.</p>
   <SeparatorDemo />
@@ -463,6 +471,12 @@
   <h2>DatePicker</h2>
   <p class="note">An ISO text field with a parsed date and a calendar in a popover. Days outside the <code>min</code> and <code>max</code> bounds are disabled, selecting a day returns focus to the field, and Escape closes the calendar. No date library.</p>
   <DatePickerDemo />
+</section>
+
+<section class="block">
+  <h2>DateRangePicker</h2>
+  <p class="note">Two ISO dates in one calendar. The first pick sets the start, the second sets the end and closes the calendar, and an earlier second pick reorders the pair. Days between the endpoints are tinted, <code>min</code> and <code>max</code> bound the whole range, and Clear returns to the empty state.</p>
+  <DateRangePickerDemo />
 </section>
 
 <section class="block">

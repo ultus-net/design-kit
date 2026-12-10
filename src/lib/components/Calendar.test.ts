@@ -57,6 +57,22 @@ describe('Calendar', () => {
     expect(tabStop(container)?.getAttribute('data-iso')).toBe('2026-12-04');
   });
 
+  it('keeps value-driven selection when no range props are set', () => {
+    const { container } = renderCalendar({ value: '2026-12-03' });
+
+    const selected = [...container.querySelectorAll('[role="gridcell"][aria-selected="true"]')];
+    expect(selected.map((cell) => cell.textContent?.trim())).toEqual(['3']);
+    expect(container.querySelectorAll('.fw-calendar__cell--in-range')).toHaveLength(0);
+  });
+
+  it('marks both range endpoints as selected and highlights the days between', () => {
+    const { container } = renderCalendar({ rangeStart: '2026-12-03', rangeEnd: '2026-12-06' });
+
+    const selected = [...container.querySelectorAll('[role="gridcell"][aria-selected="true"]')];
+    expect(selected.map((cell) => cell.textContent?.trim())).toEqual(['3', '6']);
+    expect(container.querySelectorAll('.fw-calendar__cell--in-range')).toHaveLength(2);
+  });
+
   it('moves the roving tab stop with the arrow keys', async () => {
     const { container } = renderCalendar();
     const grid = screen.getByRole('grid', { name: 'Delivery date' });
