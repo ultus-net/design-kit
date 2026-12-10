@@ -6,6 +6,7 @@ All notable changes to this package. The format follows Keep a Changelog, and ve
 
 ### Added
 
+- `DataGrid` gains optional paging: bindable `page` and `pageSize`, a client-side slice of the sorted rows, a `Pagination` control below the grid and an `onPageChange` callback. A sort change returns to page 1, PageDown and PageUp move a page, an out-of-range page clamps to the last page before render, and the focus model follows the new page. A grid without `pageSize` renders every row as before.
 - `data-view`, a framework-free contract for CRM list state: typed list queries and pages, query-string round-tripping that encodes filter values, clamped paging, versioned saved views, a stable idempotency key and an optimistic store with rollback.
 - `UserMenu`, an account entry point that composes `Avatar` and `Menu`. The trigger shows the avatar and the name with `aria-haspopup="menu"` and `aria-expanded`, the popup header carries the name and email, and the items and their selection callback come from props. Enter or Space opens, arrows move, Escape closes with focus back on the trigger, and a click outside closes.
 - `MoneyInput` and `formatMoney`/`parseMoney`, a currency amount field over ISO 4217 minor units. Fraction digits come from `Intl.NumberFormat`, invalid and negative input throws a typed `MoneyError`, and format then parse round-trips without float drift.

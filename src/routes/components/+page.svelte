@@ -510,8 +510,10 @@
   <p class="note">
     A <code>role="grid"</code> table with sortable headers that cycle ascending, descending and
     unsorted, one selected row, and a single roving tab stop across body cells. Arrows, Home and
-    End, and Ctrl with Home or End move focus, and Space selects the row. Sorting is stable and
-    caller-owned, with no table library.
+    End, and Ctrl with Home or End move focus, PageDown and PageUp change the page, and Space
+    selects the row. Paging is optional through a bindable <code>page</code> and
+    <code>pageSize</code>, renders a <code>Pagination</code> control, and returns to page 1 on a
+    sort. Sorting is stable and caller-owned, with no table library.
   </p>
   <DataGridDemo />
 </section>
