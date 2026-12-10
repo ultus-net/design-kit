@@ -229,14 +229,14 @@ describe('RichTextEditor', () => {
     expect(region?.innerHTML).toContain('<strong>bold</strong>');
     expect(region?.querySelector('a')?.getAttribute('rel')).toBe('noopener noreferrer');
     expect(preview.getAttribute('aria-pressed')).toBe('true');
-    expect(container.querySelector('.fw-rich-text__source')?.hasAttribute('hidden')).toBe(true);
+    expect(container.querySelector<HTMLElement>('.fw-rich-text__source')?.style.display).toBe('none');
     expect(textarea.value).toContain('<script>alert(1)</script>');
 
     await fireEvent.click(preview);
     await tick();
 
     expect(preview.getAttribute('aria-pressed')).toBe('false');
-    expect(container.querySelector('.fw-rich-text__source')?.hasAttribute('hidden')).toBe(false);
+    expect(container.querySelector<HTMLElement>('.fw-rich-text__source')?.style.display).toBe('');
     expect(textarea.value).toContain('<script>alert(1)</script>');
     expect(document.activeElement).toBe(textarea);
   });

@@ -277,7 +277,9 @@
     </Toolbar>
   {/if}
 
-  <div class="fw-rich-text__source" hidden={preview}>
+  <!-- The source stays mounted while previewing, so the native undo stack and
+       the caret survive the toggle. An inline display beats the class rule. -->
+  <div class="fw-rich-text__source" style:display={preview ? 'none' : null}>
     <textarea
       id={textareaId}
       class="fw-rich-text__control"
