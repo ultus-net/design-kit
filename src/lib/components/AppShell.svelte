@@ -5,11 +5,21 @@
     brand: Snippet;
     children: Snippet;
     nav?: Snippet;
+    sidebar?: Snippet;
+    sidebarLabel?: string;
     actions?: Snippet;
     height?: 'viewport' | 'content';
   }
 
-  let { brand, children, nav, actions, height = 'viewport' }: Props = $props();
+  let {
+    brand,
+    children,
+    nav,
+    sidebar,
+    sidebarLabel = 'Sections',
+    actions,
+    height = 'viewport'
+  }: Props = $props();
 </script>
 
 <div class="fw-shell" class:fw-shell--content={height === 'content'}>
@@ -21,9 +31,14 @@
       {#if actions}<div class="fw-shell__actions">{@render actions()}</div>{/if}
     </div>
   </header>
-  <main class="fw-shell__main" id="fw-main">
-    {@render children()}
-  </main>
+  <div class="fw-shell__body" class:fw-shell__body--with-sidebar={sidebar}>
+    {#if sidebar}
+      <nav class="fw-shell__sidebar" aria-label={sidebarLabel}>{@render sidebar()}</nav>
+    {/if}
+    <main class="fw-shell__main" id="fw-main">
+      {@render children()}
+    </main>
+  </div>
 </div>
 
 <style>
@@ -107,6 +122,40 @@
     gap: var(--fw-space-2);
   }
 
+  .fw-shell__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(100%, var(--fw-breakpoint-max));
+    margin: 0 auto;
+  }
+
+  .fw-shell__body--with-sidebar {
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+  }
+
+  .fw-shell__sidebar {
+    display: grid;
+    align-content: start;
+    gap: var(--fw-space-1);
+    padding: var(--fw-space-6);
+    border-inline-end: 1px solid var(--fw-border);
+    background: var(--fw-raised);
+  }
+
+  .fw-shell__sidebar :global(a) {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 var(--fw-space-2);
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .fw-shell__sidebar :global(a[aria-current]) {
+    background: var(--fw-accent-tint);
+    color: var(--fw-text);
+  }
+
   .fw-shell__main {
     width: min(100%, var(--fw-breakpoint-max));
     margin: 0 auto;
@@ -116,6 +165,16 @@
   @media (max-width: 767px) {
     .fw-shell__bar {
       padding: var(--fw-space-2) var(--fw-space-4);
+    }
+
+    .fw-shell__body--with-sidebar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .fw-shell__sidebar {
+      padding: var(--fw-space-4);
+      border-inline-end: 0;
+      border-block-end: 1px solid var(--fw-border);
     }
 
     .fw-shell__main {

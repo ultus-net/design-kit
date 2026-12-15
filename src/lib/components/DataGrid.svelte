@@ -1,6 +1,8 @@
 <script lang="ts">
   import { tick, untrack } from 'svelte';
+  import Pagination from './Pagination.svelte';
   import {
+    paginateRows,
     sortRows,
     type DataGridColumn,
     type DataGridRow,
@@ -15,8 +17,11 @@
     selected?: string;
     dense?: boolean;
     stickyHead?: boolean;
+    page?: number;
+    pageSize?: number;
     onSort?: (sort: SortState | null) => void;
     onSelect?: (id: string) => void;
+    onPageChange?: (page: number) => void;
   }
 
   let {
@@ -27,11 +32,20 @@
     selected = $bindable(''),
     dense = false,
     stickyHead = false,
+    page = $bindable(1),
+    pageSize = $bindable(undefined),
     onSort,
-    onSelect
+    onSelect,
+    onPageChange
   }: Props = $props();
 
   const sortedRows = $derived(sortRows(rows, sort));
+  const paged = $derived(
+    pageSize !== undefined && pageSize > 0 ? paginateRows(sortedRows, page, pageSize) : null
+  );
+  const visibleRows = $derived(paged?.rows ?? sortedRows);
+  const pageCount = $derived(paged?.pageCount ?? 1);
+  const currentPage = $derived(paged?.page ?? 1);
 
   interface Position {
     rowId: string;
@@ -41,17 +55,24 @@
   // Read the initial set once so the tab stop is right on first render.
   let focused = $state<Position>(
     untrack(() => {
-      const row = sortedRows.find((candidate) => candidate.id === selected) ?? sortedRows[0];
+      const row = visibleRows.find((candidate) => candidate.id === selected) ?? visibleRows[0];
       return { rowId: row?.id ?? '', columnKey: columns[0]?.key ?? '' };
     })
   );
 
   let root: HTMLDivElement;
+  let focusWasInside = false;
 
-  // A sort or a row change can remove the focused row or column. Fall back to
-  // the first row at the same column, then to the first cell.
+  // Capture focus before the DOM updates, so a removed cell can restore it.
+  $effect.pre(() => {
+    void visibleRows;
+    focusWasInside = Boolean(root) && root.contains(document.activeElement);
+  });
+
+  // A sort, a page or a row change can remove the focused row or column. Fall
+  // back to the first row at the same column, then to the first cell.
   $effect(() => {
-    const rowIds = sortedRows.map((row) => row.id);
+    const rowIds = visibleRows.map((row) => row.id);
     const columnKeys = columns.map((column) => column.key);
     if (rowIds.length === 0 || columnKeys.length === 0) return;
 
@@ -60,7 +81,25 @@
     const columnKey = columnKeys.includes(current.columnKey) ? current.columnKey : columnKeys[0];
     if (rowId !== current.rowId || columnKey !== current.columnKey) {
       focused = { rowId, columnKey };
+      if (focusWasInside) {
+        focusWasInside = false;
+        void focusCell({ rowId, columnKey });
+      }
     }
+  });
+
+  $effect(() => {
+    if (paged && page !== paged.page) page = paged.page;
+  });
+
+  let previousSort = untrack(() => sort);
+  $effect(() => {
+    const next = sort;
+    if (next?.key === previousSort?.key && next?.direction === previousSort?.direction) return;
+    previousSort = next;
+    if (!paged) return;
+    page = 1;
+    onPageChange?.(1);
   });
 
   function cellElement(position: Position): HTMLElement | null {
@@ -94,13 +133,21 @@
     onSort?.(next);
   }
 
+  function changePage(next: number): void {
+    if (!paged || !Number.isFinite(next)) return;
+    const target = Math.min(Math.max(1, Math.floor(next)), pageCount);
+    if (target === currentPage) return;
+    page = target;
+    onPageChange?.(target);
+  }
+
   function onCellKeydown(event: KeyboardEvent, row: DataGridRow, column: DataGridColumn): void {
-    const rowIndex = sortedRows.findIndex((candidate) => candidate.id === row.id);
+    const rowIndex = visibleRows.findIndex((candidate) => candidate.id === row.id);
     const columnIndex = columns.findIndex((candidate) => candidate.key === column.key);
     if (rowIndex < 0 || columnIndex < 0) return;
 
     const move = (nextRow: number, nextColumn: number): void => {
-      const targetRow = sortedRows[Math.min(Math.max(nextRow, 0), sortedRows.length - 1)];
+      const targetRow = visibleRows[Math.min(Math.max(nextRow, 0), visibleRows.length - 1)];
       const targetColumn = columns[Math.min(Math.max(nextColumn, 0), columns.length - 1)];
       void focusCell({ rowId: targetRow.id, columnKey: targetColumn.key });
     };
@@ -122,6 +169,17 @@
         event.preventDefault();
         move(rowIndex, columnIndex - 1);
         return;
+      case 'PageDown':
+        // Without paging the native page scroll stays in charge.
+        if (!paged) return;
+        event.preventDefault();
+        changePage(currentPage + 1);
+        return;
+      case 'PageUp':
+        if (!paged) return;
+        event.preventDefault();
+        changePage(currentPage - 1);
+        return;
       case 'Home':
         event.preventDefault();
         if (event.ctrlKey) move(0, 0);
@@ -129,7 +187,7 @@
         return;
       case 'End':
         event.preventDefault();
-        if (event.ctrlKey) move(sortedRows.length - 1, columns.length - 1);
+        if (event.ctrlKey) move(visibleRows.length - 1, columns.length - 1);
         else move(rowIndex, columns.length - 1);
         return;
       case ' ':
@@ -185,7 +243,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each sortedRows as row (row.id)}
+          {#each visibleRows as row (row.id)}
             <tr aria-selected={row.id === selected}>
               {#each columns as column (column.key)}
                 <td
@@ -208,6 +266,12 @@
   {/if}
 </div>
 
+{#if paged && visibleRows.length > 0}
+  <div class="fw-data-grid__pagination">
+    <Pagination page={currentPage} {pageCount} onPageChange={changePage} />
+  </div>
+{/if}
+
 <style>
   .fw-data-grid {
     border: 1px solid var(--fw-border);
@@ -217,6 +281,10 @@
 
   .fw-data-grid__scroll {
     overflow: auto;
+  }
+
+  .fw-data-grid__pagination {
+    margin-block-start: var(--fw-space-3);
   }
 
   .fw-data-grid table {

@@ -1,3 +1,5 @@
+import { clampPage } from '../data-view';
+
 export type Cell = string | number;
 
 export interface DataGridColumn {
@@ -42,4 +44,18 @@ export function sortRows(rows: DataGridRow[], sort: SortState | null): DataGridR
       return order !== 0 ? order * direction : a.index - b.index;
     })
     .map((entry) => entry.row);
+}
+
+export interface PageRows {
+  rows: DataGridRow[];
+  page: number;
+  pageCount: number;
+}
+
+export function paginateRows(rows: DataGridRow[], page: number, pageSize: number): PageRows {
+  const size = Number.isFinite(pageSize) && pageSize > 0 ? Math.max(1, Math.floor(pageSize)) : 1;
+  const pageCount = Math.max(1, Math.ceil(rows.length / size));
+  const current = clampPage(page, rows.length, size);
+  const start = (current - 1) * size;
+  return { rows: rows.slice(start, start + size), page: current, pageCount };
 }

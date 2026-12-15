@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { tick } from 'svelte';
 import { describe, expect, it, vi } from 'vitest';
+import BoundGrid from './data-grid-binding.fixture.svelte';
 import DataGrid from './DataGrid.svelte';
 import type { DataGridColumn, DataGridRow } from './data-grid-model';
 
@@ -269,5 +270,118 @@ describe('DataGrid', () => {
 
     expect(screen.getByText('No rows.')).toBeTruthy();
     expect(screen.queryByRole('grid')).toBeNull();
+  });
+
+  it('omits the pager when there are no rows', () => {
+    renderGrid({ rows: [], pageSize: 2 });
+
+    expect(screen.getByText('No rows.')).toBeTruthy();
+    expect(screen.queryByRole('navigation', { name: 'Pagination' })).toBeNull();
+  });
+
+  it('renders one page of rows and a Pagination control when paging is on', async () => {
+    const { container } = renderGrid({ page: 1, pageSize: 2 });
+
+    expect(rowOrder(container)).toEqual(['o1', 'o2']);
+    expect(screen.getByRole('navigation', { name: 'Pagination' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Page 1' }).getAttribute('aria-current')).toBe('page');
+
+    await fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+    await tick();
+
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+    expect(screen.getByRole('button', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('resets to page 1 when the sort changes and calls onPageChange', async () => {
+    const onPageChange = vi.fn();
+    const { container } = renderGrid({ page: 2, pageSize: 2, onPageChange });
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+
+    await fireEvent.click(screen.getByRole('button', { name: /Reference/ }));
+    await tick();
+    await tick();
+
+    expect(onPageChange).toHaveBeenLastCalledWith(1);
+    expect(rowOrder(container)).toEqual(['o3', 'o1']);
+    expect(screen.getByRole('button', { name: 'Page 1' }).getAttribute('aria-current')).toBe('page');
+  });
+
+  it('clamps an out-of-range page before rendering', async () => {
+    const { container, rerender } = renderGrid({ page: 1, pageSize: 2 });
+    expect(rowOrder(container)).toEqual(['o1', 'o2']);
+
+    await rerender({ page: 99 });
+
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+    expect(screen.getByRole('button', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page');
+    expect(cellAt(container, 'o1', 'reference')).toBeNull();
+  });
+
+  it('re-slices when pageSize changes and clamps the page', async () => {
+    const { container, rerender } = renderGrid({ page: 2, pageSize: 2 });
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+
+    await rerender({ page: 2, pageSize: 3 });
+    await tick();
+    expect(rowOrder(container)).toEqual(['o4']);
+
+    await rerender({ page: 2, pageSize: 4 });
+    await tick();
+    expect(rowOrder(container)).toEqual(['o1', 'o2', 'o3', 'o4']);
+  });
+
+  it('clamps and writes back an out-of-range bound page', async () => {
+    const { container } = render(BoundGrid);
+    await tick();
+    await tick();
+
+    expect(screen.getByTestId('page').textContent).toBe('2');
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+  });
+
+  it('keeps focus on the first row of the new page at the same column', async () => {
+    const { container, rerender } = renderGrid({ page: 1, pageSize: 2 });
+    await press(container, 'ArrowRight');
+    expect(tabAt(container)).toBe('o1:item');
+
+    await rerender({ page: 2 });
+    await tick();
+    await tick();
+
+    expect(tabAt(container)).toBe('o3:item');
+    expect(document.activeElement).toBe(cellAt(container, 'o3', 'item'));
+  });
+
+  it('pages with PageDown and keeps focus inside the grid', async () => {
+    const { container } = renderGrid({ page: 1, pageSize: 2 });
+    await press(container, 'ArrowRight');
+    expect(tabAt(container)).toBe('o1:item');
+
+    await press(container, 'PageDown');
+    await tick();
+
+    expect(rowOrder(container)).toEqual(['o3', 'o4']);
+    expect(tabAt(container)).toBe('o3:item');
+    expect(document.activeElement).toBe(cellAt(container, 'o3', 'item'));
+  });
+
+  it('leaves PageDown to the browser when paging is off', async () => {
+    const { container } = renderGrid();
+    const cell = tabCell(container);
+    expect(cell).not.toBeNull();
+
+    expect(await fireEvent.keyDown(cell as HTMLElement, { key: 'PageDown' })).toBe(true);
+  });
+
+  it('does not announce a page reset on mount', async () => {
+    const onPageChange = vi.fn();
+    renderGrid({ page: 2, pageSize: 2, onPageChange });
+
+    await tick();
+    await tick();
+
+    expect(onPageChange).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: 'Page 2' }).getAttribute('aria-current')).toBe('page');
   });
 });

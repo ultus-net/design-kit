@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { compareCells, sortRows, type DataGridRow } from './data-grid-model';
+import { compareCells, paginateRows, sortRows, type DataGridRow } from './data-grid-model';
 
 const rows: DataGridRow[] = [
   { id: 'o1', cells: { reference: 'FW-1042', item: 'Blueprint grid', qty: 2, total: 1280 } },
@@ -94,5 +94,30 @@ describe('sortRows', () => {
       'c',
       'a'
     ]);
+  });
+});
+
+describe('paginateRows', () => {
+  it('slices the requested page and reports the page count', () => {
+    const result = paginateRows(rows, 2, 2);
+
+    expect(ids(result.rows)).toEqual(['o3', 'o4']);
+    expect(result.page).toBe(2);
+    expect(result.pageCount).toBe(2);
+  });
+
+  it('clamps an out-of-range page to the last page before slicing', () => {
+    const result = paginateRows(rows, 9, 2);
+
+    expect(ids(result.rows)).toEqual(['o3', 'o4']);
+    expect(result.page).toBe(2);
+  });
+
+  it('keeps a page count of one for empty rows', () => {
+    const result = paginateRows([], 4, 2);
+
+    expect(result.rows).toEqual([]);
+    expect(result.page).toBe(1);
+    expect(result.pageCount).toBe(1);
   });
 });
